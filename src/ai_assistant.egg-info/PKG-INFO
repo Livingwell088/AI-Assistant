@@ -1,0 +1,14 @@
+Metadata-Version: 2.4
+Name: ai-assistant
+Version: 0.1.0
+Summary: Add your description here
+Requires-Python: >=3.9
+Description-Content-Type: text/markdown
+Requires-Dist: langchain>=0.3.30
+Requires-Dist: langchain-openai>=0.3.35
+Requires-Dist: langgraph>=0.6.11
+Requires-Dist: openai>=2.48.0
+Requires-Dist: pandas>=2.3.3
+Requires-Dist: python-dotenv>=1.2.1
+
+# AI-Assistant
