@@ -1,0 +1,86 @@
+[   
+    {
+        "faq": [
+        {
+            "question": "Do you deliver?",
+            "answer": "Yes, most places in Worcester under 4 miles."
+        },
+        {
+            "question": "Do you have parking?",
+            "answer": "Yes, parking on the street or if there isnt any at the time, use the parking lot a little down."
+        },
+        {
+            "question": "Is your restaurant dine-in or takeout only?",
+            "answer": "We offer dine-in, pickup, delivery, party orders/catering, and doordash"
+        },
+        {
+            "question": "Is there a delivery fee?",
+            "answer": "Delivery is usually $2.00 but may change due to weather, holiday, or distance."
+        },
+        {
+            "question": "Is there a minimum order?",
+            "answer": "No minimum for pickup or dine-in order. Delivery minimum is $15.00. Minimum to use credit, debit or tap payment is $10.00"
+        },
+        {
+            "question": "How long does delivery usually take?",
+            "answer": "We usually give a estimate of 45 minutes, but subject to change if busy, large order, or distance."
+        },
+        {
+            "question": "How long does pickup usually take?",
+            "answer": "Pickup is usually around 10 to 15 minutes."
+        },
+        {
+            "question": "Can I order online?",
+            "answer": "Yes, we currently only have Doordash"
+        },
+        {
+            "question": "Can I order over the phone?",
+            "answer": "Of course, that is the normal way customers order"
+        },
+        {
+            "question": "Can I schedule an order for later?",
+            "answer": "Yes, you can for a larger order."
+        },
+        {
+            "question": "Can I cancel my order?",
+            "answer": "Only if you called not too long ago becuase is usually done fairly quickly"
+        },
+        {
+            "question": "Can you make it less spicy?",
+            "answer": "Accommdations can be made on certian orders. Best to call and find out."
+        }
+    ],
+
+    "hours": [
+        {
+        "Sunday": "12:00 Noon - 10:30 PM",
+        "Monday": "11:00 AM - 10:30 PM",
+        "Tuesday": "11:00 AM - 10:30 PM",
+        "Wednesday": "11:00 AM - 10:30 PM",
+        "Thursday": "11:00 AM - 10:30 PM",
+        "Friday": "11:00 AM - 11:00 PM",
+        "Saturday": "11:00 AM - 11:00 PM",
+        "Thanksgiving": "Closed",
+        "Chrismas and Christmas Eve": "Normal Hours",
+        "New Years and New Years Eve": "Normal Hours",
+        "Other Holidays": "Normal Hours"
+        }
+    ],
+    "restaurant_info": [
+        {
+         "name": "Ming House",
+        "phone": "5087566888",
+        "address": "217A Chandler St, Worcester MA 01609",
+        "delivery_radius": "Most places in Worcester under 4 miles. Delivery fee may vary.",
+        "website": ["https://minghousema.com/", "http://www.minghousetakeout.com/"],
+        "online_ordering": ["https://www.doordash.com/store/ming-house-31558607/?srsltid=AfmBOoogGvXEBeBJuv52MZmduxd4zEAGrM72FaSdiBLcqN2Wzk0gxCOI"],
+        "payment_methods": ["Cash", "Credit Cards", "Debit Cards", "Tap Pay (Apple Pay, Google Pay, etc)"]   
+        }
+    ]
+        
+}
+    
+    
+
+    
+]

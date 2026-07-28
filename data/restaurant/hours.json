@@ -1,0 +1,16 @@
+[
+    {
+        "Sunday": "12:00 Noon - 10:30 PM",
+        "Monday": "11:00 AM - 10:30 PM",
+        "Tuesday": "11:00 AM - 10:30 PM",
+        "Wednesday": "11:00 AM - 10:30 PM",
+        "Thursday": "11:00 AM - 10:30 PM",
+        "Friday": "11:00 AM - 11:00 PM",
+        "Saturday": "11:00 AM - 11:00 PM",
+        "Thanksgiving": "Closed",
+        "Chrismas and Christmas Eve": "Normal Hours",
+        "New Years and New Years Eve": "Normal Hours",
+        "Other Holidays": "Normal Hours"
+
+    }
+]

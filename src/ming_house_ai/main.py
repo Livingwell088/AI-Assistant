@@ -1,4 +1,5 @@
-from assistant import ask_assistant
+from assistant import MingHouseAssistant
+from client import create_client
 
 
 
@@ -7,7 +8,10 @@ from assistant import ask_assistant
 
 
 def main() -> None:
-    print("Hello from ai-assistant!")
+
+    assistant = MingHouseAssistant(create_client())
+
+    print("Hello from Ming House AI Assistant!")
     print("Type 'Exit' to quit and close the assistant.")
 
     while(True):
@@ -22,7 +26,7 @@ def main() -> None:
             continue
 
         try:
-            answer = ask_assistant(question)
+            answer = assistant.ask(question)
             print(f"Assistant: {answer}")
 
         except Exception as e:

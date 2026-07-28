@@ -10,7 +10,8 @@ import numpy as np
 from typing import Any
 
 
-from assistant import create_client
+from client import create_client
+from prompts import SYSTEM_PROMPT
 
 
 MENU_FILE_PATH = Path("data/menu/menu.csv")
@@ -174,7 +175,50 @@ def retrieve(
     )
 
     return results[:top_k]
-    
+
+
+def format_context(results: list[dict[str, Any]]) -> str:
+    """Convert the retrieved menu items into prompt context"""
+
+    context_blocks = []
+
+    for result in results:
+        metadata = result["metadata"]
+
+        context_blocks.append(
+            "\n".join(
+                [
+                    f"Name: {metadata['name']}",
+                    f"Menu number: {metadata['number']}",
+                    f"Size: {metadata.get('size')}",
+                    f"Category: {metadata['category']}",
+                    f"Price: ${metadata['price']:.2f}",
+                    f"Spicy: {'Yes' if metadata['spicy'] else 'No'}",
+                    f"Available: {'Yes' if metadata['available'] else 'No'}",
+                ]
+            )
+        )
+    return "\n\n---\n\n".join(context_blocks)
+
+def generate_answer(
+        question: str,
+        results: list[dict[str, Any]]
+) -> str:
+    """Generate an answer using only retrieve menu item information"""
+
+    context = format_context(results)
+
+    response = client.responses.create(
+        model="gpt-4.1-mini",
+        instructions=SYSTEM_PROMPT,
+        input = f"""
+    Customer question: {question}
+
+    Menu Context: {context}
+"""
+    )
+
+    return response.output_text  
 
 def main() -> None:
     print("MAIN")
@@ -200,7 +244,7 @@ def main() -> None:
 
     else:
         index = load_index()
-        
+
         print("Type 'Exit' to quit and close the assistant.")
 
         while True:
@@ -220,18 +264,26 @@ def main() -> None:
                 top_k=top_k
             )
 
-            print("\nTOP {top_k} matches:")
-
-            for result in results:
-                metadata = result["metadata"]
-
-                print(
-                f"\nScore: {result['score']:.4f}"
-                f"\nName: {metadata['name']}"
-                f"\nNumber: {metadata['number']}"
-                f"\nSize: {metadata.get('size')}"
-                f"\nPrice: ${metadata['price']:.2f}"
+            answer = generate_answer(
+                question=question,
+                results=results
             )
+
+            print("\nAssistant: ")
+            print(answer)
+
+            # print("\nTOP {top_k} matches:")
+
+            # for result in results:
+            #     metadata = result["metadata"]
+
+            #     print(
+            #     f"\nScore: {result['score']:.4f}"
+            #     f"\nName: {metadata['name']}"
+            #     f"\nNumber: {metadata['number']}"
+            #     f"\nSize: {metadata.get('size')}"
+            #     f"\nPrice: ${metadata['price']:.2f}"
+            # )
 
 
 if __name__ == "__main__":

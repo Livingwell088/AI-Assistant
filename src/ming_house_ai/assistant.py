@@ -1,48 +1,54 @@
 import os
+from typing import Any
 
 from dotenv import load_dotenv, find_dotenv
 from openai import OpenAI
 import openai
 
+from menu_parser import format_context, load_index, retrieve
 from prompts import SYSTEM_PROMPT
 
+
+"""Should Coordinate Retrieval and Generation"""
 
 
 
 # client = OpenAI()
 
-def create_client() -> OpenAI:
-    """Create and return an authenticated OpenAI client."""
 
-    _ = load_dotenv(find_dotenv())  # read local .env file  
-    api_key = os.getenv("OPENAI_API_KEY")
+class MingHouseAssistant:
+    def __init__(self, client: OpenAI) -> None:
+        self.client = client
+        self.index = load_index()
 
-    if not api_key:
-        raise ValueError("OpenAI API key not found. Please set the OPENAI_API_KEY environment variable.")
+    def ask(self, question: str) -> str:
+        """Send a customer question to the AI assistant and return the response."""
 
-    # openai.api_key = os.getenv('OPENAI_API_KEY')
+        cleaned_question = question.strip()
 
-    return OpenAI(api_key=api_key)
+        if not cleaned_question:
+            raise ValueError("Question cannot be empty.")
+
+        results = retrieve(
+            question=cleaned_question,
+            index=self.index,
+            top_k=5
+        )
+
+        context = format_context(results)
 
 
 
-def ask_assistant(question: str) -> str:
+        response = self.client.responses.create(
+            model="gpt-4.1-mini",
+            instructions=SYSTEM_PROMPT,
+            input=f"""
 
-    """Send a customer question to the AI assistant and return the response."""
+    Customer question: {cleaned_question}
 
-    cleaned_question = question.strip()
+    Retrieved Ming House menu context: {context}
+"""
+        )
 
-    if not cleaned_question:
-        raise ValueError("Question cannot be empty.")
-
-    client = create_client()
-
-    response = client.responses.create(
-        model="gpt-4.1-mini",
-        instructions=SYSTEM_PROMPT,
-        input=cleaned_question,
-    )
-
-    return response.output_text
-
+        return response.output_text
 
