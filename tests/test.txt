@@ -1,0 +1,65 @@
+
+
+Good:
+0.5986548352894973
+0.593322777426781
+0.35164888964960517
+0.584335768971833
+0.579180379274743
+0.5591255486672599
+0.5531408158592117
+0.5461186150494876
+0.502255528150272
+
+
+Bad:
+0.5622064062685764
+0.5593192570990246
+0.5572745187279405
+0.302882199790478
+0.2802357067777522
+0.27200310758087703
+0.2469634531238878
+0.1993983922441988
+0.19923033511753468
+0.1948354284666784
+0.19081255000695627
+0.19081255000695627
+0.18882372827985566
+0.3147165110275246
+0.26644202123564176
+0.22564208567385166
+0.22065736594359103
+0.44588775852711604
+0.4265621569858096
+0.40498814621150175
+0.40001564248389515
+0.30246434693003554
+0.2957072304937872
+0.28805902117879534
+0.28314661556471765
+0.2747880182927538
+0.40628027117781423
+0.3739880303213265
+0.33120107140555416
+0.3245658153834856
+0.28701923629192466
+
+
+
+Hello from Ming House AI Assistant!
+Type 'Exit' to quit and close the assistant.
+Customer: Do you have shrimp fried rice?
+Assistant: Yes, Ming House offers Shrimp Fried Rice. It is available in two sizes:
+- Quart (Qt) for $11.05
+- Pint (Pt) for $7.75
+
+If you'd like, you can also order Fried Jumbo Shrimp (5 pieces) served with Shrimp Fried Rice, which is menu item A4 priced at $12.35.
+Customer: What time do you close Friday?
+Assistant: Ming House closes at 11:00 PM on Fridays.
+Customer: Can I order General Tso's Chicken online?
+Assistant: Yes, you can order General Tso's Chicken online through DoorDash. It is available under several menu categories at Ming House, such as Chefs Specialties (S10, $13.85), Lunch Special (L20, $10.25), Special Combination Plates (C17, $11.95), and All Day Special (D1 or E2). You can placeyour order on DoorDash at this link: https://www.doordash.com/store/ming-house-31558607/
+Customer: Do you sell pizza?
+Assistant: Ming House is a Chinese takeout restaurant and does not list pizza on the menu. If you're looking for Chinese food, I'd be happy to helpyou find something delicious to try!
+Customer: close
+Assistant: Exiting Now.

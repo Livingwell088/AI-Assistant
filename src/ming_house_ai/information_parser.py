@@ -5,8 +5,8 @@ from typing import Any
 
 import numpy as np
 
-from client import create_client
-from prompts import SYSTEM_PROMPT
+from .client import create_client
+from .prompts import SYSTEM_PROMPT
 
 
 INFO_JSON = Path("data/restaurant/restaurant_info.json")

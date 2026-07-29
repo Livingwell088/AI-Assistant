@@ -1,0 +1,42 @@
+Do you have General Tso's Chicken?
+    Finds the correct menu item.
+    Doesn't mention unrelated restaurant information.
+
+What shrimp dishes do you have?
+    Retrieves multiple shrimp dishes.
+    Doesn't hallucinate dishes.
+
+What time do you close on Friday?
+    Retrieves business hours.
+    Doesn't search the menu unnecessarily.
+
+Can I order over the phone?
+    Retrieves the FAQ.
+    Gives a concise answer.
+
+Can I order Sesame Chicken online?
+    Finds Sesame Chicken in the menu.
+    Finds online ordering information.
+    Combines both naturally.
+
+I'm looking for something spicy. What do you recommend?
+    Retrieves spicy menu items.
+    Doesn't recommend items that aren't in the menu.
+
+Do you sell pizza?
+    Correctly answers no (or says it isn't on the menu).
+    Doesn't invent pizza options.
+
+What's your phone number?
+    Retrieves contact information only.
+    Doesn't include unrelated menu items.
+
+Can you deliver to me?
+    Mentions the delivery radius.
+    Mentions any delivery fee or limitations if appropriate.
+
+I'd like to order General Tso's Chicken for delivery. Can I do that online, and how long will it take?
+    Finds the menu item.
+    Finds online ordering information.
+    Finds delivery time.
+    Combines all three into one coherent answer.

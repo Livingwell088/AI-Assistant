@@ -1,9 +1,33 @@
-from assistant import MingHouseAssistant
-from client import create_client
+from .assistant import MingHouseAssistant
+from .client import create_client
 
 
 
 
+
+def main_test(questions: list[str]):
+    assistant = MingHouseAssistant(create_client())
+    
+    print("Hello from Ming House AI Assistant!")
+    print("Type 'Exit' to quit and close the assistant.")
+
+    for question in questions:
+        print("Customer: " + str(question))
+
+        if question.lower() in ["exit", "quit", "bye", "close"]:
+            print("Assistant: Exiting Now.")
+            break
+
+        if not question:
+            print("Assistant: Please enter a valid question.")
+            continue
+
+        try:
+            answer = assistant.ask(question)
+            print(f"Assistant: {answer}\n\n")
+
+        except Exception as e:
+            print(f"Error: {e}")
 
 
 

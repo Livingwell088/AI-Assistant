@@ -10,8 +10,8 @@ import numpy as np
 from typing import Any
 
 
-from client import create_client
-from prompts import SYSTEM_PROMPT
+from .client import create_client
+from .prompts import SYSTEM_PROMPT
 
 
 MENU_FILE_PATH = Path("data/menu/menu.csv")
