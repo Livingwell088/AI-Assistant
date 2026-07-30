@@ -63,13 +63,13 @@
   ],
   "hours": {
     "regular": {
-      "Sunday": "12:00 PM - 10:30 PM",
-      "Monday": "11:00 AM - 10:30 PM",
-      "Tuesday": "11:00 AM - 10:30 PM",
-      "Wednesday": "11:00 AM - 10:30 PM",
-      "Thursday": "11:00 AM - 10:30 PM",
-      "Friday": "11:00 AM - 11:00 PM",
-      "Saturday": "11:00 AM - 11:00 PM"
+      "Sunday": "We open at 12:00 Noon and close at 10:30 PM",
+      "Monday": "We open at 11:00 AM and close at 10:30 PM",
+      "Tuesday": "We open at 11:00 AM and close at 10:30 PM",
+      "Wednesday": "We open at 11:00 AM and close at 10:30 PM",
+      "Thursday": "We open at 11:00 AM and close at 10:30 PM",
+      "Friday": "We open at 11:00 AM and close at 11:00 PM",
+      "Saturday": "We open at 11:00 AM and close at 11:00 PM"
     },
     "holidays": {
       "Thanksgiving": "Closed",
@@ -103,5 +103,100 @@
       "Apple Pay",
       "Google Pay"
     ]
-  }
+  },
+  "menu_information": [
+    {
+      "topic": "combination_plates",
+      "title": "Combination Plates",
+      "text": "Combination plates are served with pork fried rice and one egg roll"
+    },
+    {
+      "topic": "lunch_specials",
+      "title": "Lunch Specials",
+      "text": "Lunch Specials are served with pork fried rice and a choice between one egg roll or one can of soda. Lunch Specials are served only during lunch time from the time of opening to 3:00 PM."
+    },
+    {
+      "topic": "chef_specialties",
+      "title": "Chef's Specialties",
+      "text": "Chef's Specialties are served with a side of white rice. One size"
+    },
+    {
+      "topic": "all_day_specials",
+      "title": "All Day Specials",
+      "text": "All Day Specials have two types. There is a D# type with 3 sides with pork fried rice. There is a E# type with 2 sides with pork fried rice."
+    },
+    {
+      "topic": "soup",
+      "title": "Soup",
+      "text": "Soups are served with Fried Noodles. Soups comes in either a Pint (pt) size or a Quart (qt) size. "
+    },
+    {
+      "topic": "pork",
+      "title": "Pork",
+      "text": "The pork entrees are served with a side of white rice."
+    },
+    {
+      "topic": "poultry",
+      "title": "Poultry",
+      "text": "The poultry or chicken entrees are served with a side of white rice"
+    },
+    {
+      "topic": "beef",
+      "title": "Beef",
+      "text": "The beef entrees are served with a side of white rice"
+    },
+    {
+      "topic": "seafood",
+      "title": "Seafood",
+      "text": "The seafood or shrimp entrees are served with a side of white rice"
+    },
+    {
+      "topic": "egg_foo-young",
+      "title": "Egg Foo Young",
+      "text": "Egg foo youngs are served with a side of white rice"
+    },
+    {
+      "topic": "sweet_and_sour",
+      "title": "Sweet and Sour",
+      "text": "Sweet and sours are served with a side of white rice and a side of red sweet and sour sauce."
+    },
+    {
+      "topic": "vegetable",
+      "title": "Vegetable",
+      "text": "The vegetable orders are served with a side of white rice"
+    },
+    {
+      "topic": "moo_shu",
+      "title": "Moo Shu",
+      "text": "Moo shu are served with pancakes and a side of white rice"
+    },
+    {
+      "topic": "american_dishes",
+      "title": "American Dishes",
+      "text": "American dishes are served with a choice of french fries, plain fried rice, pork fried rice, chicken fried rice, vegetable fried rice, beef fried rice, shrimp fried rice or fried plantain"
+    },
+    {
+      "topic": "special_healthy_diet",
+      "title": "Special Healthy Diet",
+      "text": "Special Healthy Diet are all steamed and served with a side of white and brown sauce"
+    }
+  ],
+  "dish_descriptions": [
+    {
+      "dish": "Chow Mein",
+      "text": "Chow mein are not noodles. They are like a vegetables in a thickened sauce. Chow mein are served with fried noodles and a side of white rice."
+    },
+    {
+      "dish": "Lo Mein",
+      "text": "Lo Mein are the yellow soft noodles similar to spaghetti."
+    },
+    {
+      "dish": "Mei Fun",
+      "text": "Mei Fun are the thin, white, rice noodles"
+    },
+    {
+      "dish": "Egg Foo Young",
+      "text": "Egg Foo Young is a Chinese-style fried omelet made with eggs, vegetables, and your choice of protein, with a side with brown gravy."
+    }
+  ]
 }

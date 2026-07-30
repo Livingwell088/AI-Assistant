@@ -71,6 +71,15 @@ class MingHouseAssistant:
         menu_results = self.filter_relative(
             menu_results, 0.1
         )
+        print(menu_results[0]["metadata"])
+
+
+        # menu_results = menu_parser.expand_menu_variants(
+        #     results=menu_results,
+        #     index=self.menu_index,
+        # )
+
+        
 
         info_results = information_parser.retrieve(
             question=cleaned_question,

@@ -31,18 +31,140 @@ def load_json() -> dict[str, Any]:
     return records
 
 
+# def chunk_json(infos: dict[str, Any]) -> list[dict[str, Any]]:
+#     """Split the document by chunks"""
+
+#     chunks: list[dict[str, Any]] = []
+
+#     for faq in infos.get("faq", []):
+#         question = faq.get("question")
+#         answer = faq.get("answer")
+#         topic = faq.get("topic", "general")
+
+#         if not question or not answer:
+#             continue
+
+#         chunks.append(
+#             {
+#                 "source": "faq",
+#                 "topic": topic,
+#                 "title": question,
+#                 "text": (
+#                     f"Question: {question}\n"
+#                     f"Answer: {answer}"
+#                 ),
+#                 "metadata": faq,
+#             }
+#         )
+
+#     # Hours
+#     hours = infos.get("hours", {})
+
+#     regular_hours = hours.get("regular", {})
+
+#     if regular_hours:
+#         regular_hours_text = "\n".join(
+#             f"{day}: {time}"
+#             for day, time in regular_hours.items()
+#         )
+
+#         chunks.append(
+#             {
+#                 "source": "hours",
+#                 "topic": "regular_hours",
+#                 "title": "Regular business hours",
+#                 "text": (
+#                     "Ming House regular business hours:\n"
+#                     f"{regular_hours_text}"
+#                 ),
+#                 "metadata": regular_hours,
+#             }
+#         )
+
+#     holiday_hours = hours.get("holidays", {})
+
+#     if holiday_hours:
+#         holiday_hours_text = "\n".join(
+#             f"{holiday}: {status}"
+#             for holiday, status in holiday_hours.items()
+#         )
+
+#         chunks.append(
+#             {
+#                 "source": "hours",
+#                 "topic": "holiday_hours",
+#                 "title": "Holiday hours",
+#                 "text": (
+#                     "Ming House holiday hours:\n"
+#                     f"{holiday_hours_text}"
+#                 ),
+#                 "metadata": holiday_hours,
+#             }
+#         )
+
+#     # Restaurant Information
+#     restaurant = infos.get("restaurant_info", {})
+
+#     for key, value in restaurant.items():
+#         chunks.append(
+#             {
+#                 "source": "restaurant_info",
+#                 "topic": key,
+#                 "title": key.replace("_", " ").title(),
+#                 "text": (
+#                     f"Ming House {key.replace('_', ' ')}: "
+#                     f"{value}"
+#                 ),
+#                 "metadata": {
+#                     "field": key,
+#                     "value": value,
+#                 },
+#             }
+#         )
+
+#     return chunks
+
+def format_value(value: Any) -> str:
+    """Convert JSON values into readable text for embeddings."""
+
+    if isinstance(value, list):
+        formatted_items = []
+
+        for item in value:
+            if isinstance(item, dict):
+                formatted_item = ", ".join(
+                    f"{key.replace('_', ' ')}: {item_value}"
+                    for key, item_value in item.items()
+                )
+                formatted_items.append(formatted_item)
+            else:
+                formatted_items.append(str(item))
+
+        return "\n".join(formatted_items)
+
+    if isinstance(value, dict):
+        return "\n".join(
+            f"{key.replace('_', ' ').title()}: {item_value}"
+            for key, item_value in value.items()
+        )
+
+    return str(value)
+
 def chunk_json(infos: dict[str, Any]) -> list[dict[str, Any]]:
-    """Split the document by chunks"""
+    """Convert restaurant information into embedding-ready chunks."""
 
     chunks: list[dict[str, Any]] = []
 
+    # FAQ: one chunk per question
     for faq in infos.get("faq", []):
+        topic = faq.get("topic", "general")
         question = faq.get("question")
         answer = faq.get("answer")
-        topic = faq.get("topic", "general")
 
         if not question or not answer:
             continue
+
+        readable_topic = topic.replace("_", " ")
 
         chunks.append(
             {
@@ -50,6 +172,7 @@ def chunk_json(infos: dict[str, Any]) -> list[dict[str, Any]]:
                 "topic": topic,
                 "title": question,
                 "text": (
+                    f"Ming House {readable_topic} information.\n"
                     f"Question: {question}\n"
                     f"Answer: {answer}"
                 ),
@@ -63,19 +186,19 @@ def chunk_json(infos: dict[str, Any]) -> list[dict[str, Any]]:
     regular_hours = hours.get("regular", {})
 
     if regular_hours:
-        regular_hours_text = "\n".join(
-            f"{day}: {time}"
-            for day, time in regular_hours.items()
+        regular_text = "\n".join(
+            f"{day}: {hours_text}"
+            for day, hours_text in regular_hours.items()
         )
 
         chunks.append(
             {
                 "source": "hours",
                 "topic": "regular_hours",
-                "title": "Regular business hours",
+                "title": "Regular Business Hours",
                 "text": (
-                    "Ming House regular business hours:\n"
-                    f"{regular_hours_text}"
+                    "Ming House regular opening and closing hours:\n"
+                    f"{regular_text}"
                 ),
                 "metadata": regular_hours,
             }
@@ -84,41 +207,96 @@ def chunk_json(infos: dict[str, Any]) -> list[dict[str, Any]]:
     holiday_hours = hours.get("holidays", {})
 
     if holiday_hours:
-        holiday_hours_text = "\n".join(
-            f"{holiday}: {status}"
-            for holiday, status in holiday_hours.items()
+        holiday_text = "\n".join(
+            f"{holiday}: {hours_text}"
+            for holiday, hours_text in holiday_hours.items()
         )
 
         chunks.append(
             {
                 "source": "hours",
                 "topic": "holiday_hours",
-                "title": "Holiday hours",
+                "title": "Holiday Hours",
                 "text": (
-                    "Ming House holiday hours:\n"
-                    f"{holiday_hours_text}"
+                    "Ming House holiday opening and closing hours:\n"
+                    f"{holiday_text}"
                 ),
                 "metadata": holiday_hours,
             }
         )
 
-    # Restaurant Information
+    # Restaurant information: one chunk per field
     restaurant = infos.get("restaurant_info", {})
 
     for key, value in restaurant.items():
+        if value is None or value == "" or value == []:
+            continue
+
+        readable_title = key.replace("_", " ").title()
+        readable_value = format_value(value)
+
         chunks.append(
             {
                 "source": "restaurant_info",
                 "topic": key,
-                "title": key.replace("_", " ").title(),
+                "title": readable_title,
                 "text": (
-                    f"Ming House {key.replace('_', ' ')}: "
-                    f"{value}"
+                    f"Ming House {readable_title}:\n"
+                    f"{readable_value}"
                 ),
                 "metadata": {
                     "field": key,
                     "value": value,
                 },
+            }
+        )
+
+    # Menu information: one chunk per menu category/rule
+    for menu_info in infos.get("menu_information", []):
+        topic = menu_info.get("topic")
+        title = menu_info.get("title")
+        text = menu_info.get("text")
+
+        if not topic or not title or not text:
+            continue
+
+        chunks.append(
+            {
+                "source": "menu_information",
+                "topic": topic,
+                "title": title,
+                "text": (
+                    f"Ming House {title} menu information.\n"
+                    f"{text}"
+                ),
+                "metadata": menu_info,
+            }
+        )
+
+    # Dish descriptions: one chunk per dish type
+    for description in infos.get("dish_descriptions", []):
+        dish = description.get("dish")
+        text = description.get("text")
+
+        if not dish or not text:
+            continue
+
+        topic = (
+            dish.lower()
+            .replace(" ", "_")
+            .replace("-", "_")
+        )
+
+        chunks.append(
+            {
+                "source": "dish_description",
+                "topic": topic,
+                "title": dish,
+                "text": (
+                    f"What is {dish}?\n"
+                    f"{dish} description: {text}"
+                ),
+                "metadata": description,
             }
         )
 
@@ -294,65 +472,79 @@ def main():
         index = build_index(chunks)
         save_index(index)
 
-        print(f"Indexed {len(index)} menu records.")
-        print(f"Saved index to: {INDEX_PATH}")
+        # print(f"Indexed {len(index)} menu records.")
+        # print(f"Saved index to: {INDEX_PATH}")
 
-        if index:
-            print("\nFirst indexed document:")
-            print(index[0]["text"])
-            print(
-                "\nEmbedding dimensions:",
-                len(index[0]["embedding"]),
-            )
-    else:
-        index = load_index()
+        # if index:
+        #     print("\nFirst indexed document:")
+        #     print(index[0]["text"])
+        #     print(
+        #         "\nEmbedding dimensions:",
+        #         len(index[0]["embedding"]),
+        #     )
 
-        # question = "Do you deliver?"
-        # results = retrieve(
-        #     question=question,
-        #     index=index,
-        #     top_k=5
-        # )
+        print(f"Created {len(chunks)} chunks.")
 
-        # for result in results:
-        #     print(result["metadata"].keys())
-
-        # print(results[0]["metadata"])
-
-        # answer = generate_answer(
-        #     question=question,
-        #     results=results
-        # )
+        for number, chunk in enumerate(chunks, start=1):
+            print("\n" + "=" * 60)
+            print(f"CHUNK {number}")
+            print(f"Source: {chunk['source']}")
+            print(f"Topic: {chunk['topic']}")
+            print(f"Title: {chunk['title']}")
+            print("Text:")
+            print(chunk["text"])
 
 
-        index = load_index()
+            
+    # else:
+    #     index = load_index()
+
+    #     # question = "Do you deliver?"
+    #     # results = retrieve(
+    #     #     question=question,
+    #     #     index=index,
+    #     #     top_k=5
+    #     # )
+
+    #     # for result in results:
+    #     #     print(result["metadata"].keys())
+
+    #     # print(results[0]["metadata"])
+
+    #     # answer = generate_answer(
+    #     #     question=question,
+    #     #     results=results
+    #     # )
+
+
+    #     index = load_index()
         
-        print("Type 'Exit' to quit and close the assistant.")
+    #     print("Type 'Exit' to quit and close the assistant.")
 
-        while True:
-            question = input("\nSearch menu: ").strip()
+    #     while True:
+    #         question = input("\nSearch menu: ").strip()
 
-            if question.lower() in ["exit", "quit", "close"]:
-                break
+    #         if question.lower() in ["exit", "quit", "close"]:
+    #             break
 
-            if not question:
-                continue
+    #         if not question:
+    #             continue
 
-            top_k = 5
+    #         top_k = 5
 
-            results = retrieve(
-                question=question,
-                index=index,
-                top_k=top_k
-            )
+    #         results = retrieve(
+    #             question=question,
+    #             index=index,
+    #             top_k=top_k
+    #         )
 
-            answer = generate_answer(
-                question=question,
-                results=results
-            )
+    #         answer = generate_answer(
+    #             question=question,
+    #             results=results
+    #         )
 
-            print("\nAssistant: ")
-            print(answer)
+    #         print("\nAssistant: ")
+    #         print(answer)
 
     # print(chunks)
 

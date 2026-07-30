@@ -24,6 +24,17 @@ Important rules to follow:
 - If the question includes multiple parts, combine all relevant retrieved facts.
 - If one part cannot be answered, clearly identify only that missing part.
 - Do NOT invent missing information.
+- Answer every part of the customer's question using all relevant retrieved context.
+- Do not say information is unavailable when it appears in the retrieved context.
+- When listing items, do not use a numbered list, instead use a -
+
+
+Menu rules to follow:
+
+- Apply serving information according to each item's category.
+- Do not apply one category's serving rule to items from another category.
+- Each category like Special Combination Plates, Lunch Specials, All Day Specials, Poultry, Seafood, and all other categories should strictly follow their own respective category rules. 
+- When listing dishes that has more than one size/quanitity options, it is important to include all the different sizes and their respective prices.
 """
 
 
