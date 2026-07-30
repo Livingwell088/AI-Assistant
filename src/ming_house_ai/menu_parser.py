@@ -1,3 +1,4 @@
+from collections import defaultdict
 import os
 from pathlib import Path
 
@@ -37,32 +38,112 @@ def load_json() -> list[dict[str, Any]]:
 
     return records
 
+def group_menu_items(
+        items: list[dict[str, Any]],
+) -> list[dict[str, Any]]:
+    """Group menu rows that represent different sizes of the same item"""
+
+    grouped: dict[
+        tuple[str | None, str | None, str | None],
+        list[dict[str, Any]]
+    ] = defaultdict(list)
+
+    for item in items:
+        key = (
+            item.get("number"),
+            item.get("name"),
+            item.get("category")
+        )
+
+        grouped[key].append(item)
+
+    items: list[dict[str, Any]] = []
+
+    for (number, name, category), variants in grouped.items():
+        variants = sorted(
+            variants,
+            key=lambda item: str(item.get("id") or "")
+        )
+
+        items.append(
+            {
+                "number": number,
+                "name": name,
+                "category": category,
+                "spicy": any(
+                    bool(variant.get("spicy")) for variant in variants
+                ),
+                "available": any(
+                    bool(variant.get("available")) for variant in variants
+                ),
+                "sizes": [
+                    {
+                        "id": variant.get("id"),
+                        "size": variant.get("size"),
+                        "price": variant.get("price"),
+                        "available": variant.get("available"),
+                    }
+                    for variant in variants
+                ]
+            }
+        )
+    return items
+
 
 def chunk_json(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
     """ Split the document by each item"""
 
-    # for i in text:
-    #     print(i)
+    # grouped_items = group_menu_items(items)
 
-    # return [item for item in items]
-    return items
+    # chunks = []
+
+    # for item in grouped_items:
+    #     chunks.append(
+    #         {
+    #             "source": "menu",
+    #             "topic": item["category"],
+    #             "title": item["name"],
+    #             "text": item["text"],
+    #             "metadata": {
+    #                 "number": item["number"],
+    #                 "name": item["name"],
+    #                 "category": item["category"],
+    #                 "variants": item["variants"],
+    #             },
+    #         }
+    #     )
+
+    # return chunks
+    # return items
+
+    return group_menu_items(items)
 
 
 
 def item_to_text(item: dict) -> str:
-    size = item.get("size")
+    """Convert a grouped menu item into embedding text"""
+
+    # size = item.get("size")
     spicy = "Yes" if item.get("spicy") else "No"
 
     parts = [
         f"Menu number: {item.get('number')}",
         f"Name: {item.get('name')}",
         f"Category: {item.get('category')}",
-        f"Price: ${item.get('price'):.2f}",
         f"Spicy: {spicy}",
+        "Available sizes and prices:"
     ]
 
-    if size:
-        parts.append(f"Size: {size}")
+    for variant in item.get("sizes", []):
+
+        size = variant.get("size")
+        price = variant.get("price")
+
+        if size:
+            parts.append(f"- {size}: ${price:.2f}")
+
+        else:
+            parts.append(f"- Price: ${price:.2f}")
 
     return "\n".join(parts)
 
@@ -180,24 +261,39 @@ def retrieve(
 def format_context(results: list[dict[str, Any]]) -> str:
     """Convert the retrieved menu items into prompt context"""
 
-    context_blocks = []
+    context_blocks: list[str] = []
 
     for result in results:
         metadata = result["metadata"]
 
-        context_blocks.append(
-            "\n".join(
-                [
+        lines = [
                     f"Name: {metadata['name']}",
                     f"Menu number: {metadata['number']}",
-                    f"Size: {metadata.get('size')}",
                     f"Category: {metadata['category']}",
-                    f"Price: ${metadata['price']:.2f}",
                     f"Spicy: {'Yes' if metadata['spicy'] else 'No'}",
-                    f"Available: {'Yes' if metadata['available'] else 'No'}",
+                    "Available sizes and prices:",
                 ]
-            )
-        )
+
+        for variant in metadata.get("sizes", []):
+            size = variant.get("size")
+            price = variant.get("price")
+            available = variant.get("available")
+
+            if size:
+                lines.append(
+                    f"- {size}: ${price:.2f} "
+                    f"(Available: {'Yes' if available else 'No'})"
+                )
+
+            else:
+                lines.append(
+                    f"- ${price:.2f} "
+                    f"(Available: {'Yes' if available else 'No'})"
+                )
+
+        context_blocks.append("\n".join(lines))
+            
+        
     return "\n\n---\n\n".join(context_blocks)
 
 def generate_answer(
@@ -246,34 +342,42 @@ def main() -> None:
             )
 
     else:
-        index = load_index()
 
-        print("Type 'Exit' to quit and close the assistant.")
+        document = load_json()
+        grouped = group_menu_items(document)
 
-        while True:
-            question = input("\nSearch menu: ").strip()
+        print(grouped)
 
-            if question.lower() in ["exit", "quit", "close"]:
-                break
+        # index = load_index()
 
-            if not question:
-                continue
+        # print(index)
 
-            top_k = 5
+        # print("Type 'Exit' to quit and close the assistant.")
 
-            results = retrieve(
-                question=question,
-                index=index,
-                top_k=top_k
-            )
+        # while True:
+        #     question = input("\nSearch menu: ").strip()
 
-            answer = generate_answer(
-                question=question,
-                results=results
-            )
+        #     if question.lower() in ["exit", "quit", "close"]:
+        #         break
 
-            print("\nAssistant: ")
-            print(answer)
+        #     if not question:
+        #         continue
+
+        #     top_k = 5
+
+        #     results = retrieve(
+        #         question=question,
+        #         index=index,
+        #         top_k=top_k
+        #     )
+
+        #     answer = generate_answer(
+        #         question=question,
+        #         results=results
+        #     )
+
+        #     print("\nAssistant: ")
+        #     print(answer)
 
             # print("\nTOP {top_k} matches:")
 

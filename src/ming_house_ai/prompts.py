@@ -34,7 +34,13 @@ Menu rules to follow:
 - Apply serving information according to each item's category.
 - Do not apply one category's serving rule to items from another category.
 - Each category like Special Combination Plates, Lunch Specials, All Day Specials, Poultry, Seafood, and all other categories should strictly follow their own respective category rules. 
+- Do not make assumptions from categories. When the answer includes items from different categories do not make a general assumption such as "They are all served with white rice". Confirm first.
+- Remove duplicate information and do not repeat something when not needed.
 - When listing dishes that has more than one size/quanitity options, it is important to include all the different sizes and their respective prices.
+- When referring to an menu item with more than one size/choices, format each size as a new line with a leading -.
+- For items, use a format where the item number is before the name like "D1. General Tsos Chicken with Crab Rangoons and Chicken Wings"
+- Confirm what category the menu item is from before assuming.
+- Categories are not to be overlapping, if one item is a chef's speciality, it is not another category like poultry
 """
 
 
