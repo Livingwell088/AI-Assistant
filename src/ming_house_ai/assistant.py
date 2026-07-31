@@ -23,8 +23,8 @@ from . import information_parser
 class MingHouseAssistant:
     def __init__(self, client: OpenAI) -> None:
         self.client = client
-        self.menu_index = menu_parser.load_index()
-        self.info_index = information_parser.load_index()
+        # self.menu_index = menu_parser.load_index()
+        # self.info_index = information_parser.load_index()
 
 
     # def filter_results(self,
@@ -59,41 +59,24 @@ class MingHouseAssistant:
 
         menu_results = menu_parser.retrieve(
             question=cleaned_question,
-            index=self.menu_index,
+            # index=self.menu_index,
             top_k=top_k
         )
-
-        # menu_results = self.filter_results(
-        #     menu_results,
-        #     minimum_score = 0.40
-        # )
 
         menu_results = self.filter_relative(
             menu_results, 0.1
         )
-        # print(menu_results[0]["metadata"])
-
-
-        # menu_results = menu_parser.expand_menu_variants(
-        #     results=menu_results,
-        #     index=self.menu_index,
-        # )
 
         
 
         info_results = information_parser.retrieve(
             question=cleaned_question,
-            index=self.info_index,
+            # index=self.info_index,
             top_k=5
         )
 
-        # info_results = self.filter_results(
-        #     info_results,
-        #     minimum_score = 0.35
-        # )
-
         info_results = self.filter_relative(
-            info_results
+            info_results, 0.1
         )
 
         menu_context = menu_parser.format_context(menu_results)

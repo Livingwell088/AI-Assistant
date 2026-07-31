@@ -1,0 +1,12 @@
+services:
+  chroma:
+    image: chromadb/chroma:1.5.9
+    container_name: ming-house-chroma
+    ports:
+      - "8000:8000"
+    volumes:
+      - chroma-data:/data
+    restart: unless-stopped
+
+volumes:
+  chroma-data:

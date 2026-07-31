@@ -2,8 +2,11 @@
 import json
 from pathlib import Path
 from typing import Any
+from dotenv import load_dotenv
 
 import numpy as np
+
+from .chroma_store import get_info_collection
 
 from .client import create_client
 from .prompts import SYSTEM_PROMPT
@@ -12,6 +15,7 @@ from .prompts import SYSTEM_PROMPT
 INFO_JSON = Path("data/restaurant/restaurant_info.json")
 INDEX_PATH = Path("data/restaurant/info_index.json")
 
+load_dotenv()
 client = create_client()
 
 
@@ -30,99 +34,6 @@ def load_json() -> dict[str, Any]:
 
     return records
 
-
-# def chunk_json(infos: dict[str, Any]) -> list[dict[str, Any]]:
-#     """Split the document by chunks"""
-
-#     chunks: list[dict[str, Any]] = []
-
-#     for faq in infos.get("faq", []):
-#         question = faq.get("question")
-#         answer = faq.get("answer")
-#         topic = faq.get("topic", "general")
-
-#         if not question or not answer:
-#             continue
-
-#         chunks.append(
-#             {
-#                 "source": "faq",
-#                 "topic": topic,
-#                 "title": question,
-#                 "text": (
-#                     f"Question: {question}\n"
-#                     f"Answer: {answer}"
-#                 ),
-#                 "metadata": faq,
-#             }
-#         )
-
-#     # Hours
-#     hours = infos.get("hours", {})
-
-#     regular_hours = hours.get("regular", {})
-
-#     if regular_hours:
-#         regular_hours_text = "\n".join(
-#             f"{day}: {time}"
-#             for day, time in regular_hours.items()
-#         )
-
-#         chunks.append(
-#             {
-#                 "source": "hours",
-#                 "topic": "regular_hours",
-#                 "title": "Regular business hours",
-#                 "text": (
-#                     "Ming House regular business hours:\n"
-#                     f"{regular_hours_text}"
-#                 ),
-#                 "metadata": regular_hours,
-#             }
-#         )
-
-#     holiday_hours = hours.get("holidays", {})
-
-#     if holiday_hours:
-#         holiday_hours_text = "\n".join(
-#             f"{holiday}: {status}"
-#             for holiday, status in holiday_hours.items()
-#         )
-
-#         chunks.append(
-#             {
-#                 "source": "hours",
-#                 "topic": "holiday_hours",
-#                 "title": "Holiday hours",
-#                 "text": (
-#                     "Ming House holiday hours:\n"
-#                     f"{holiday_hours_text}"
-#                 ),
-#                 "metadata": holiday_hours,
-#             }
-#         )
-
-#     # Restaurant Information
-#     restaurant = infos.get("restaurant_info", {})
-
-#     for key, value in restaurant.items():
-#         chunks.append(
-#             {
-#                 "source": "restaurant_info",
-#                 "topic": key,
-#                 "title": key.replace("_", " ").title(),
-#                 "text": (
-#                     f"Ming House {key.replace('_', ' ')}: "
-#                     f"{value}"
-#                 ),
-#                 "metadata": {
-#                     "field": key,
-#                     "value": value,
-#                 },
-#             }
-#         )
-
-#     return chunks
 
 def format_value(value: Any) -> str:
     """Convert JSON values into readable text for embeddings."""
@@ -303,251 +214,203 @@ def chunk_json(infos: dict[str, Any]) -> list[dict[str, Any]]:
     return chunks
 
 
-def cosine_similarity(
-    vector_a: list[float],
-    vector_b: list[float],
-) -> float:
-    """Measure how semantically similar two vectors are."""
-    a = np.array(vector_a)
-    b = np.array(vector_b)
 
-    return float(
-        np.dot(a, b) /
-        (np.linalg.norm(a) * np.linalg.norm(b))
+def format_context(results: list[dict[str, Any]]) -> str:
+    """Convert the retrieved Chroma information to into prompt context"""
+
+    # context_blocks = []
+
+    # for result in results:
+    #     metadata = result["metadata"]
+
+    #     context_blocks.append(
+    #         "\n".join(
+    #             [
+    #                 f"Source: {metadata["source"]}",
+    #                 f"Topic: {metadata["topic"]}",
+    #                 f"Title: {metadata["title"]}",
+    #                 f"Data: {metadata["data"]}"
+    #             ]
+    #         )
+    #     )
+
+    # return "\n\n---\n\n".join(context_blocks)
+
+    return "\n\n---\n\n".join(
+        result["text"]
+        for result in results
     )
 
 
-def build_index(chunks: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    """Create an embedding for each item"""
+"""ChromaDB"""
 
-    if not chunks:
-        raise ValueError("Cannot build an index from an empty chunk list")
+def create_document_id(item: dict[str, Any], position: int) -> str:
+    """Create a stable unique ID for each information item"""
 
-    texts = []
+    number = item.get("number")
 
-    for chunk in chunks:
-        text = chunk.get("text")
+    if number:
+        normalized_number = str(number).strip().replace(" ", "-")
+        return f"info-{normalized_number}-{position}"
 
-        if not isinstance(text, str) or not text.strip():
-            raise ValueError(f"Chunk is missing valid text: {chunk}")
+    return f"info-item-{position}"
 
-        texts.append(text.strip())
 
-    response = client.embeddings.create(
-        model="text-embedding-3-small",
-        input=texts
-    )
+def item_to_text(item: dict) -> str:
+    """Convert a grouped information item into embedding text"""
 
-    if len(response.data) != len(chunks):
-        raise RuntimeError("The number of returned embeddings did not match the number of menu items")
-
-    return [
-        {
-            "text": chunk["text"],
-            "metadata": {
-                "source": chunk.get("source"),
-                "topic": chunk.get("topic"),
-                "title": chunk.get("title"),
-                "data": chunk.get("metadata"),
-            },
-            "embedding": embedding_result.embedding,
-        }
-        for chunk, embedding_result in zip(
-            chunks, 
-            response.data
-        )
+    parts = [
+        f"Source: {item.get("source")}",
+        f"Topic: {item.get("topic")}",
+        f"Title: {item.get("title")}",
+        f"Text: {item.get("text")}"
     ]
 
-def save_index(index: list[dict[str, Any]]) -> None:
-    """Save the generated index"""
-
-    INDEX_PATH.parent.mkdir(parents=True, exist_ok=True)
-    INDEX_PATH.write_text(json.dumps(index), encoding="utf-8")
+    return "\n".join(parts)
 
 
-def load_index() -> list[dict[str, Any]]:
-    """Load the index"""
+def item_to_metadata(item: dict[str, Any]) -> dict[str, Any]:
+    """Convert a grouped information item into Chroma-compatable metadata"""
 
-    if not INDEX_PATH.exists():
-        raise FileNotFoundError(
-            f"INDEX JSON not found: {INDEX_PATH.resolve()}"
+    return {
+        "source": str(item.get("source") or ""),
+        "topic": str(item.get("topic") or ""),
+        "title": str(item.get("title") or ""),
+        "text": str(item.get("text") or "")
+
+    }
+
+
+def build_menu_collection(
+        items: list[dict[str, Any]]
+) -> int:
+    """Store grouped menu items in Chroma"""
+
+    collection = get_info_collection()
+
+    ids: list[str] = []
+    documents: list[str] = []
+    metadatas: list[dict[str, Any]] = []
+
+    for position, item in enumerate(items):
+        ids.append(
+            create_document_id(
+                item=item, position=position
+            )
         )
-    
-    index = json.loads(INDEX_PATH.read_text(encoding="utf-8"))
+        documents.append(item_to_text(item))
+        metadatas.append(item_to_metadata(item))
 
-    if not isinstance(index, list):
-        raise ValueError("The index JSON must contain a list of indexes")
-
-    return index
+    if not ids:
+        raise ValueError("No menu items were provided for indexing")
 
 
-def create_embedding(text: str) -> list[float]:
-    """Convert customer query into a numerical vector."""
+    texts = documents
 
 
     response = client.embeddings.create(
         model="text-embedding-3-small",
-        input=text
+        input=texts,
     )
 
-    return response.data[0].embedding
+    embeddings = [
+        result.embedding
+        for result in response.data
+    ]
+
+    collection.upsert(
+        ids=ids,
+        documents=documents,
+        metadatas=metadatas,
+        embeddings=embeddings,
+    )
+    
+
+    return len(ids)
 
 
 def retrieve(
         question: str,
-        index: list[dict[str, Any]],
         top_k: int = 5
 ) -> list[dict[str, Any]]:
-    """Return the menu items most similar to the question"""
-    question_embedding = create_embedding(question)
+    """Return the information most similar to the question"""
 
-    results = []
+    if not question.strip():
+        return []
 
-    for item in index:
-        score = cosine_similarity(question_embedding, item["embedding"])
+    collection = get_info_collection()
+    collection_count = collection.count()
+
+    if collection_count == 0:
+        raise RuntimeError(
+            "The Chroma info collection is empty"
+            "Build the info collection before retrieving"
+        )
+
+    result_count = min(top_k, collection_count)
+
+    response = collection.query(
+            query_texts = [question],
+            n_results=result_count,
+            include=[
+                "documents",
+                "metadatas",
+                "distances"
+            ]
+        )
+    
+    documents = response.get("documents")
+    metadatas = response.get("metadatas")
+    distances = response.get("distances")
+
+    if not documents or not metadatas or not distances:
+        return []
+
+    results: list[dict[str, Any]] = []
+
+    for document, metadata, distance in zip(
+        documents[0],
+        metadatas[0],
+        distances[0]
+    ):
+        if document is None or metadata is None:
+            continue
 
         results.append(
             {
-                "text": item["text"],
-                "metadata": item["metadata"],
-                "score": score
+                "text": document,
+                "metadata": metadata,
+                "distance": float(distance),
+                "score": 1.0 - float(distance)
             }
         )
 
-    results.sort(
-        key = lambda result: result["score"],
-        reverse=True
-    )
+    return results
 
-    return results[:top_k]
-
-
-def format_context(results: list[dict[str, Any]]) -> str:
-    """Convert the retrieved information to into prompt context"""
-
-    context_blocks = []
-
-    for result in results:
-        metadata = result["metadata"]
-
-        context_blocks.append(
-            "\n".join(
-                [
-                    f"Source: {metadata["source"]}",
-                    f"Topic: {metadata["topic"]}",
-                    f"Title: {metadata["title"]}",
-                    f"Data: {metadata["data"]}"
-                ]
-            )
-        )
-
-    return "\n\n---\n\n".join(context_blocks)
-
-
-def generate_answer(
-        question: str,
-        results: list[dict[str, Any]]
-) -> str:
-    """Generate an answer using only retrieve menu item information"""
-
-    context = format_context(results)
-
-    response = client.responses.create(
-        model="gpt-4.1-mini",
-        instructions=SYSTEM_PROMPT,
-        input = f"""
-    Customer question: {question}
-
-    Menu Context: {context}
-"""
-    )
-
-    return response.output_text  
 
 def main():
+    print("MAIN")
+    
+    print("Loading JSON...")
+    document = load_json()
 
-    if not INDEX_PATH.exists():
-        document = load_json()
-        chunks = chunk_json(document)
-        index = build_index(chunks)
-        save_index(index)
+    print(f"Loaded {len(document)} rows")
 
-        # print(f"Indexed {len(index)} menu records.")
-        # print(f"Saved index to: {INDEX_PATH}")
+    print("Grouping...")
+    chunks = chunk_json(document)
 
-        # if index:
-        #     print("\nFirst indexed document:")
-        #     print(index[0]["text"])
-        #     print(
-        #         "\nEmbedding dimensions:",
-        #         len(index[0]["embedding"]),
-        #     )
+    print(f"Grouped into {len(chunks)} items")
 
-        print(f"Created {len(chunks)} chunks.")
+    print("Building Chroma collection...")
+    indexed_count = build_menu_collection(chunks)
 
-        for number, chunk in enumerate(chunks, start=1):
-            print("\n" + "=" * 60)
-            print(f"CHUNK {number}")
-            print(f"Source: {chunk['source']}")
-            print(f"Topic: {chunk['topic']}")
-            print(f"Title: {chunk['title']}")
-            print("Text:")
-            print(chunk["text"])
+    print("Done building.")
 
+    collection = get_info_collection()
 
-            
-    # else:
-    #     index = load_index()
-
-    #     # question = "Do you deliver?"
-    #     # results = retrieve(
-    #     #     question=question,
-    #     #     index=index,
-    #     #     top_k=5
-    #     # )
-
-    #     # for result in results:
-    #     #     print(result["metadata"].keys())
-
-    #     # print(results[0]["metadata"])
-
-    #     # answer = generate_answer(
-    #     #     question=question,
-    #     #     results=results
-    #     # )
-
-
-    #     index = load_index()
-        
-    #     print("Type 'Exit' to quit and close the assistant.")
-
-    #     while True:
-    #         question = input("\nSearch menu: ").strip()
-
-    #         if question.lower() in ["exit", "quit", "close"]:
-    #             break
-
-    #         if not question:
-    #             continue
-
-    #         top_k = 5
-
-    #         results = retrieve(
-    #             question=question,
-    #             index=index,
-    #             top_k=top_k
-    #         )
-
-    #         answer = generate_answer(
-    #             question=question,
-    #             results=results
-    #         )
-
-    #         print("\nAssistant: ")
-    #         print(answer)
-
-    # print(chunks)
-
+    print(f"Indexed {indexed_count} menu records.")
+    print(f"Collection contains: {collection.count()} records")
+    
 
 if __name__ == "__main__":
     main()

@@ -10,6 +10,8 @@ import numpy as np
 
 from typing import Any
 
+from .chroma_store import get_menu_collection
+
 
 from .client import create_client
 from .prompts import SYSTEM_PROMPT
@@ -18,7 +20,7 @@ from .prompts import SYSTEM_PROMPT
 MENU_FILE_PATH = Path("data/menu/menu.csv")
 MENU_JSON = Path("data/menu/menu.json")
 INDEX_PATH = Path("data/menu/menu_index.json")
-# load_dotenv()
+load_dotenv()
 
 client = create_client()
 
@@ -93,29 +95,6 @@ def group_menu_items(
 def chunk_json(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
     """ Split the document by each item"""
 
-    # grouped_items = group_menu_items(items)
-
-    # chunks = []
-
-    # for item in grouped_items:
-    #     chunks.append(
-    #         {
-    #             "source": "menu",
-    #             "topic": item["category"],
-    #             "title": item["name"],
-    #             "text": item["text"],
-    #             "metadata": {
-    #                 "number": item["number"],
-    #                 "name": item["name"],
-    #                 "category": item["category"],
-    #                 "variants": item["variants"],
-    #             },
-    #         }
-    #     )
-
-    # return chunks
-    # return items
-
     return group_menu_items(items)
 
 
@@ -148,249 +127,179 @@ def item_to_text(item: dict) -> str:
     return "\n".join(parts)
 
 
-def cosine_similarity(
-    vector_a: list[float],
-    vector_b: list[float],
-) -> float:
-    """Measure how semantically similar two vectors are."""
-    a = np.array(vector_a)
-    b = np.array(vector_b)
 
-    return float(
-        np.dot(a, b) /
-        (np.linalg.norm(a) * np.linalg.norm(b))
+def format_context(results: list[dict[str, Any]]) -> str:
+    """Convert retrieved Chroma documents into prompt context"""
+
+    return "\n\n---\n\n".join(
+        result["text"]
+        for result in results
     )
 
 
-def build_index(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    """
-    Create an embedding for each item
-    """
-    index = []
 
-    texts = [
-        item_to_text(item) for item in items
-    ]
+
+"""ChromaDB"""
+def create_document_id(item: dict[str, Any], position: int) -> str:
+    """Create a stable unique ID for a grouped menu item."""
+
+    number = item.get("number")
+
+    if number:
+        normalized_number = str(number).strip().replace(" ", "-")
+        return f"menu-{normalized_number}-{position}"
+
+    return f"menu-item-{position}"
+
+
+def item_to_metadata(item: dict[str, Any]) -> dict[str, Any]:
+    """Convert a grouped menu item into Chroma-compatible metadata"""
+
+    return {
+        "number": str(item.get("number") or ""),
+        "name": str(item.get("name") or ""),
+        "category": str(item.get("category") or ""),
+        "spicy": bool(item.get("spicy", False)),
+        "available": bool(item.get("available", True)),
+    }
+
+def build_menu_collection(
+        items: list[dict[str, Any]]
+) -> int:
+    """Store grouped menu items in Chroma."""
+
+    collection = get_menu_collection()
+
+    ids: list[str] = []
+    documents: list[str] = []
+    metadatas: list[dict[str, Any]] = []
+
+    for position, item in enumerate(items):
+        ids.append(
+            create_document_id(
+                item=item, position=position
+            )
+        )
+        documents.append(item_to_text(item))
+        metadatas.append(item_to_metadata(item))
+
+    if not ids:
+        raise ValueError("No menu items were provided for indexing")
+
+
+    texts = documents
+
+    # print(f"Creating embeddings for {len(texts)} documents...")
 
     response = client.embeddings.create(
         model="text-embedding-3-small",
-        input=texts
+        input=texts,
     )
 
-    if len(response.data) != len(items):
-        raise RuntimeError("The number of returned embeddings did not match the number of menu items")
-
-    return [
-        {
-            "text": text,
-            "metadata": item,
-            "embedding": embedding_result.embedding,
-        }
-        for item, text, embedding_result in zip(
-            items,
-            texts, 
-            response.data
-        )
+    embeddings = [
+        result.embedding
+        for result in response.data
     ]
 
+    # print(f"Created {len(embeddings)} embeddings")
+    # print(f"Embedding dimensions: {len(embeddings[0])}")
 
-def save_index(index: list[dict[str, Any]]) -> None:
-    """Save the generated index"""
-
-    INDEX_PATH.parent.mkdir(parents=True, exist_ok=True)
-    INDEX_PATH.write_text(json.dumps(index), encoding="utf-8")
-
-
-
-
-def load_index() -> list[dict[str, Any]]:
-    """Load the index"""
-
-    if not INDEX_PATH.exists():
-        raise FileNotFoundError(
-            f"INDEX JSON not found: {INDEX_PATH.resolve()}"
-        )
+    collection.upsert(
+        ids=ids,
+        documents=documents,
+        metadatas=metadatas,
+        embeddings=embeddings,
+    )
     
-    index = json.loads(INDEX_PATH.read_text(encoding="utf-8"))
 
-    if not isinstance(index, list):
-        raise ValueError("The index JSON must contain a list of indexes")
+    # print("Upsert completed")
 
-    return index
+    # print("Upsert completed")
 
-def create_embedding(text: str) -> list[float]:
-    """Convert customer query into a numerical vector."""
-
-
-    response = client.embeddings.create(
-        model="text-embedding-3-small",
-        input=text
-    )
-
-    return response.data[0].embedding
+    return len(ids)
 
 def retrieve(
         question: str,
-        index: list[dict[str, Any]],
         top_k: int = 5
 ) -> list[dict[str, Any]]:
     """Return the menu items most similar to the question"""
-    question_embedding = create_embedding(question)
 
-    results = []
+    if not question.strip():
+        return []
 
-    for item in index:
-        score = cosine_similarity(question_embedding, item["embedding"])
+    collection = get_menu_collection()
+    collection_count = collection.count()
+
+    if collection_count == 0:
+        raise RuntimeError(
+            "The Chroma menu collection is empty. "
+            "Build the menu collection before retrieving."
+        )
+
+    result_count = min(top_k, collection_count)
+
+    response = collection.query(
+        query_texts = [question],
+        n_results=result_count,
+        include=[
+            "documents",
+            "metadatas",
+            "distances"
+        ]
+    )
+
+    documents = response.get("documents")
+    metadatas = response.get("metadatas")
+    distances = response.get("distances")
+
+    if not documents or not metadatas or not distances:
+        return []
+
+    results: list[dict[str, Any]] = []
+
+    for document, metadata, distance in zip(
+        documents[0],
+        metadatas[0],
+        distances[0]
+    ):
+        if document is None or metadata is None:
+            continue
 
         results.append(
             {
-                "text": item["text"],
-                "metadata": item["metadata"],
-                "score": score
+                "text": document,
+                "metadata": metadata,
+                "distance": float(distance),
+                "score": 1.0 - float(distance)
             }
         )
 
-    results.sort(
-        key = lambda result: result["score"],
-        reverse=True
-    )
-
-    return results[:top_k]
-
-
-def format_context(results: list[dict[str, Any]]) -> str:
-    """Convert the retrieved menu items into prompt context"""
-
-    context_blocks: list[str] = []
-
-    for result in results:
-        metadata = result["metadata"]
-
-        lines = [
-                    f"Name: {metadata['name']}",
-                    f"Menu number: {metadata['number']}",
-                    f"Category: {metadata['category']}",
-                    f"Spicy: {'Yes' if metadata['spicy'] else 'No'}",
-                    "Available sizes and prices:",
-                ]
-
-        for variant in metadata.get("sizes", []):
-            size = variant.get("size")
-            price = variant.get("price")
-            available = variant.get("available")
-
-            if size:
-                lines.append(
-                    f"- {size}: ${price:.2f} "
-                    f"(Available: {'Yes' if available else 'No'})"
-                )
-
-            else:
-                lines.append(
-                    f"- ${price:.2f} "
-                    f"(Available: {'Yes' if available else 'No'})"
-                )
-
-        context_blocks.append("\n".join(lines))
-            
-        
-    return "\n\n---\n\n".join(context_blocks)
-
-def generate_answer(
-        question: str,
-        results: list[dict[str, Any]]
-) -> str:
-    """Generate an answer using only retrieve menu item information"""
-
-    context = format_context(results)
-
-    response = client.responses.create(
-        model="gpt-4.1-mini",
-        instructions=SYSTEM_PROMPT,
-        input = f"""
-    Customer question: {question}
-
-    Menu Context: {context}
-"""
-    )
-
-    return response.output_text  
-
+    return results
 
 
 
 def main() -> None:
     print("MAIN")
 
-    
-    if not INDEX_PATH.exists():
-        document = load_json()
-        chunks = chunk_json(document)
-        index = build_index(chunks)
-        save_index(index)
+    print("Loading JSON...")
+    document = load_json()
 
+    print(f"Loaded {len(document)} rows")
 
-        print(f"Indexed {len(index)} menu records.")
-        print(f"Saved index to: {INDEX_PATH}")
+    print("Grouping...")
+    chunks = chunk_json(document)
 
-        if index:
-            print("\nFirst indexed document:")
-            print(index[0]["text"])
-            print(
-                "\nEmbedding dimensions:",
-                len(index[0]["embedding"]),
-            )
+    print(f"Grouped into {len(chunks)} items")
 
-    else:
+    print("Building Chroma collection...")
+    indexed_count = build_menu_collection(chunks)
 
-        document = load_json()
-        grouped = group_menu_items(document)
+    print("Done building.")
 
-        print(grouped)
+    collection = get_menu_collection()
 
-        # index = load_index()
-
-        # print(index)
-
-        # print("Type 'Exit' to quit and close the assistant.")
-
-        # while True:
-        #     question = input("\nSearch menu: ").strip()
-
-        #     if question.lower() in ["exit", "quit", "close"]:
-        #         break
-
-        #     if not question:
-        #         continue
-
-        #     top_k = 5
-
-        #     results = retrieve(
-        #         question=question,
-        #         index=index,
-        #         top_k=top_k
-        #     )
-
-        #     answer = generate_answer(
-        #         question=question,
-        #         results=results
-        #     )
-
-        #     print("\nAssistant: ")
-        #     print(answer)
-
-            # print("\nTOP {top_k} matches:")
-
-            # for result in results:
-            #     metadata = result["metadata"]
-
-            #     print(
-            #     f"\nScore: {result['score']:.4f}"
-            #     f"\nName: {metadata['name']}"
-            #     f"\nNumber: {metadata['number']}"
-            #     f"\nSize: {metadata.get('size')}"
-            #     f"\nPrice: ${metadata['price']:.2f}"
-            # )
+    print(f"Indexed {indexed_count} menu records.")
+    print(f"Collection contains: {collection.count()} records")
 
 
 if __name__ == "__main__":

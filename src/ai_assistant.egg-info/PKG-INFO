@@ -4,6 +4,7 @@ Version: 0.1.0
 Summary: Add your description here
 Requires-Python: >=3.9
 Description-Content-Type: text/markdown
+Requires-Dist: chromadb>=1.5.9
 Requires-Dist: langchain>=0.3.30
 Requires-Dist: langchain-openai>=0.3.35
 Requires-Dist: langgraph>=0.6.11
