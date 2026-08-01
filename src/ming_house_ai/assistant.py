@@ -23,16 +23,10 @@ from . import information_parser
 class MingHouseAssistant:
     def __init__(self, client: OpenAI) -> None:
         self.client = client
-        # self.menu_index = menu_parser.load_index()
-        # self.info_index = information_parser.load_index()
 
-
-    # def filter_results(self,
-    #         results: list[dict],
-    #         minimum_score: float
-    # ) -> list[dict]:
-    #     return [result for result in results if result.get("score", 0) >= minimum_score]
-
+        self.history: list[dict[str, Any]] = []
+        self.max_history_messages = 10  # Limit the number of messages in history
+        
     def filter_relative(self,
                         results: list[dict],
                         max_score_drop: float = 0.05)-> list[dict]:
@@ -46,6 +40,37 @@ class MingHouseAssistant:
         return [result for result in results if result.get("score", 0) >= minimum_score]
     
 
+    def build_retrieval_query(self, question: str) -> str:
+        """Add recent conversation context to a follow-up query"""
+
+        if not self.history:
+            return question
+
+        recent_messages = self.history[-5:]
+
+        conversation_text = "\n".join(
+            f"{message["role"]}: {message["content"]}" for message in recent_messages
+        )
+
+        return f"""
+            
+        Recent Conversation: {conversation_text}
+
+        Current customer question: {question}
+    """.strip()
+
+    def trim_history(self) -> None:
+        """Keep only the most recent conversation messages."""
+
+        if len(self.history) > self.max_history_messages:
+            self.history = self.history[
+                -self.max_history_messages:
+            ]
+
+    def clear_history(self) -> None:
+        """Start a new conversation."""
+
+        self.history.clear()
 
     def ask(self, question: str) -> str:
         """Send a customer question to the AI assistant and return the response."""
@@ -55,10 +80,12 @@ class MingHouseAssistant:
         if not cleaned_question:
             raise ValueError("Question cannot be empty.")
 
+        retrieval_query = self.build_retrieval_query(cleaned_question)
+
         top_k = 5
 
         menu_results = menu_parser.retrieve(
-            question=cleaned_question,
+            question=retrieval_query,
             # index=self.menu_index,
             top_k=top_k
         )
@@ -70,7 +97,7 @@ class MingHouseAssistant:
         
 
         info_results = information_parser.retrieve(
-            question=cleaned_question,
+            question=retrieval_query,
             # index=self.info_index,
             top_k=5
         )
@@ -82,27 +109,58 @@ class MingHouseAssistant:
         menu_context = menu_parser.format_context(menu_results)
         information_context = information_parser.format_context(info_results)
 
-        # print("\nMENU RESULTS")
-        # for result in menu_results:
-        #     print(result["score"], result["text"])
+        recent_history = self.history[
+            -self.max_history_messages:
+        ]
 
-        # print("\nINFO RESULTS")
-        # for result in info_results:
-        #     print(result["score"], result["text"])
+        model_input: list[dict[str, Any]] = [
+            *recent_history,
+            {
+                "role": "user",
+                "content": f"""
+    Current customer question:
+    {cleaned_question}
+
+    Retrieved Ming House menu context:
+    {menu_context or "No relevant menu information was found."}
+
+    Retrieved Ming House restaurant information:
+    {information_context or "No relevant restaurant information was found."}
+
+    Use the recent conversation to understand references such as:
+    "it", "that one", "the lunch one", "the pint", and "the first dish".
+
+    Use the retrieved context as the source of truth for menu prices,
+    sizes, hours, policies, and restaurant information.
+
+    If the reference is ambiguous, ask the customer to clarify.
+    """.strip(),
+            },
+        ]
 
         response = self.client.responses.create(
             model="gpt-4.1-mini",
             instructions=SYSTEM_PROMPT,
-            input=f"""
-
-    Customer question: {cleaned_question}
-
-    Retrieved Ming House menu context: {menu_context}
-
-    Retrieved Ming House information context: {information_context}
-"""
+            input=model_input,
         )
-#     
 
-        return response.output_text
+        answer = response.output_text
+
+        self.history.append(
+            {
+                "role": "user",
+                "content": cleaned_question,
+            }
+        )
+
+        self.history.append(
+            {
+                "role": "assistant",
+                "content": answer,
+            }
+        )
+
+        self.trim_history()
+
+        return answer
 

@@ -10,6 +10,7 @@ def main_test(questions: list[str]):
     
     print("Hello from Ming House AI Assistant!")
     print("Type 'Exit' to quit and close the assistant.")
+    print("Type 'reset' to start a new conversation.")
 
     for question in questions:
         print("Customer: " + str(question))
@@ -17,6 +18,11 @@ def main_test(questions: list[str]):
         if question.lower() in ["exit", "quit", "bye", "close"]:
             print("Assistant: Exiting Now.")
             break
+
+        if question.lower() == "reset":
+            assistant.clear_history()
+            print("Assistant: Conversation memory cleared.")
+            continue
 
         if not question:
             print("Assistant: Please enter a valid question.")
@@ -37,6 +43,7 @@ def main() -> None:
 
     print("Hello from Ming House AI Assistant!")
     print("Type 'Exit' to quit and close the assistant.")
+    print("Type 'reset' to start a new conversation.")
 
     while(True):
         question = input("Customer: ").strip()
@@ -44,6 +51,11 @@ def main() -> None:
         if question.lower() in ["exit", "quit", "bye", "close"]:
             print("Assistant: Exiting Now.")
             break
+
+        if question.lower() == "reset":
+            assistant.clear_history()
+            print("Assistant: Conversation memory cleared.")
+            continue
 
         if not question:
             print("Assistant: Please enter a valid question.")
