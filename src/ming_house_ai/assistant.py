@@ -53,38 +53,16 @@ class MingHouseAssistant:
 
 
 
-    def filter_relative(self,
-                        results: list[dict],
-                        max_score_drop: float = 0.05,
-                        min_score: float = 0)-> list[dict]:
+    def validate_question(self, question: str) -> str:
+        """Validate the customer question and check that the question is valid"""
 
-        if not results:
-            return []
+        cleaned_question = question.strip()
 
-        best_score = results[0]["score"]
-        minimum_score = min(best_score - max_score_drop, min_score)
+        if not cleaned_question:
+            raise ValueError("Question cannot be empty.")
 
-        return [result for result in results if result.get("score", 0) >= minimum_score]
-    
+        return cleaned_question
 
-    # def is_follow_up_question(self, question: str) -> bool:
-    #     """Return True if the question depends on previous recent conversation"""
-
-    #     lower = question.strip().lower()
-
-    #     response = self.client.responses.create(
-    #         model="gpt-4.1-mini",
-    #         instructions="""You are an assistant and your sole purpose is to determine whether or not a customer's question is a follow up to a previous recent question.
-    #         You are only to return back one of two answers: "Yes" or "No". Do not provide any other information or context. Do not explain your answer. Do not provide any reasoning. Do not provide any additional text. Only return one of the two answers: "Yes" or "No".
-    #         """,
-    #         input=f"""
-    #         Customer question: {question}
-    #         Message history: {self.history}
-    #         """.strip(),
-    #     )
-
-    #     return True if response.output_text.strip().lower() == "yes" else False
-    
 
     def is_follow_up_question(self, question: str) -> bool:
         """Determine whether the question depends on recent context."""
@@ -130,15 +108,213 @@ class MingHouseAssistant:
                 "the recent conversation. Return only Yes or No."
             ),
             input=f"""
-    Recent conversation:
-    {self.history[-4:]}
+        Recent conversation:
+        {self.history[-4:]}
 
-    Current question:
-    {question}
-    """.strip(),
-        )
+        Current question:
+        {question}
+        """.strip(),
+            )
 
         return response.output_text.strip().lower() == "yes"
+    
+
+    def build_retrieval_query(self, question: str, is_follow_up: bool) -> str:
+        """Add recent conversation context to a follow-up query but not for normal questions"""
+
+        if not is_follow_up:
+            return question
+
+        if self.active_menu_item:
+            number = self.active_menu_item.get("number")
+            name = self.active_menu_item.get("name")
+            category = self.active_menu_item.get("category")
+
+            return self.rewrite_menu_follow_up(
+                question=question,
+                number=number,
+                name=name,
+                category=category
+            )
+        # (
+        #         f"Menu item number {number}: {name}. "
+        #         f"Category: {category}. "
+        #         f"Customer follow-up: {question}"
+        #     )
+
+        previous_question = [
+            message["content"] for message in self.history if message["role"] == "user"
+        ]
+
+        if previous_question:
+            return (
+                f"Previous customer question: {previous_question[-1]}. \n"
+                f"Customer follow-up: {question}"
+            )
+
+        return question
+    
+
+    def rewrite_menu_follow_up(self, question: str, number: str, name: str,category: str) -> str:
+        """Turn a menu follow-up into a standalone search query."""
+
+        normalized = question.lower()
+
+        subject = f"{number}. {name} {category}".strip()
+
+        if "pint" in normalized:
+            return f"{subject} pint price"
+
+        if "quart" in normalized:
+            return f"{subject} quart price"
+
+        if "spicy" in normalized:
+            return f"{subject} spicy status"
+
+        if "what comes with" in normalized:
+            return f"{subject} serving sides included"
+
+        if "how much" in normalized or "price" in normalized:
+            return f"{subject} price"
+
+        return f"{subject}. Customer follow-up: {question}"
+
+    
+
+    def retrieve_context(self, retrieval_query: str) -> tuple[list[dict], list[dict]]:
+        """Retrieve relevant Menu and Restaurant Information context from ChromaDB."""
+
+        menu_results = menu_parser.retrieve(
+            question=retrieval_query,
+            top_k=5
+        )
+        
+        
+        info_results = information_parser.retrieve(
+            question=retrieval_query,
+            top_k=4
+        )
+
+
+        return menu_results, info_results
+
+
+
+    def filter_context(self, menu_results: list[dict], info_results: list[dict]) -> tuple[list[dict], list[dict]]:
+        """Filter the retrieved menu and restaurant information context to keep only the relevant results based on score thresholds."""
+
+        menu_results = self.filter_relative(
+            menu_results, max_score_drop=0.1, min_score=0.5
+        )
+
+        # for  menu in menu_results:
+            # print(f"Menu result: {menu['text']}")
+            # print(f"Metadata: {menu['metadata']}")
+            # print(f"Distance: {menu['distance']}")
+            # print(f"Score: {menu['score']}")
+            # print("\n")
+
+        info_results = self.filter_relative(
+            info_results, max_score_drop=0.1, min_score=0.55
+        )
+
+        # for info in info_results:
+        #     print(f"Information result: {info['text']}")
+        #     print(f"Metadata: {info['metadata']}")
+        #     print(f"Distance: {info['distance']}")
+        #     print(f"Score: {info['score']}")
+        #     print("\n")
+
+        return menu_results, info_results
+
+    def format_contexts(self, menu_results: list[dict], info_results: list[dict]) -> tuple[list[dict], list[dict]]:
+        """Format the retrieved menu and restaurant information context."""
+
+        menu_context = menu_parser.format_context(menu_results)
+        information_context = information_parser.format_context(info_results)
+
+        return menu_context, information_context
+    
+
+    def update_conversation_state(self, menu_results: list[dict], is_follow_up: bool) -> None:
+        """Update the active menu item based on the retrieved menu results"""
+
+        if not is_follow_up:
+            self.update_active_menu_item(menu_results)
+
+
+    def build_model_input(self, cleaned_question: str, menu_context: str, information_context: str, is_follow_up: bool) -> list[dict[str, str]]:
+        """Build the input for the AI model based on the current question and retrieved context."""
+
+        current_prompt = f"""
+        
+            Current Customer question: {cleaned_question}
+        
+            Retrieved Ming House menu context:
+            {menu_context}
+        
+            Retrieved Ming House restaurant information:
+            {information_context}
+            
+        """
+
+        if is_follow_up:
+            model_input: list[dict[str, str]] = [
+                *self.history[-4:],
+                {"role": "user", "content": current_prompt},]
+
+        else:
+            model_input: list[dict[str, str]] = [
+                {"role": "user", "content": current_prompt},]
+
+        
+
+        return model_input
+        
+
+    def generate_answer(self, model_input: list[dict[str, str]]) -> str:
+        """Generate the final answer from the AI model response."""
+
+        response = self.client.responses.create(
+            model="gpt-4.1-mini",
+            instructions=SYSTEM_PROMPT,
+            input=model_input,
+        )
+
+        answer = response.output_text
+
+        return answer
+
+    
+
+    def save_turn(self, cleaned_question: str, answer: str) -> None:
+        self.history.extend(
+        [
+            {
+                "role": "user",
+                "content": cleaned_question,
+            },
+            {
+                "role": "assistant",
+                "content": answer,
+            },
+        ]
+    )
+
+
+    def filter_relative(self,
+                        results: list[dict],
+                        max_score_drop: float = 0.05,
+                        min_score: float = 0)-> list[dict]:
+
+        if not results:
+            return []
+
+        best_score = results[0]["score"]
+        minimum_score = min(best_score - max_score_drop, min_score)
+
+        return [result for result in results if result.get("score", 0) >= minimum_score]
+    
 
 
     def update_active_menu_item(
@@ -165,36 +341,7 @@ class MingHouseAssistant:
             "category": str(category or ""),
         }
     
-
-    def build_retrieval_query(self, question: str, is_follow_up: bool) -> str:
-        """Add recent conversation context to a follow-up query but not for normal questions"""
-
-
-        if not is_follow_up:
-            return question
-
-        if self.active_menu_item:
-            number = self.active_menu_item.get("number")
-            name = self.active_menu_item.get("name")
-            category = self.active_menu_item.get("category")
-
-            return (
-                f"Menu item number {number}: {name}. "
-                f"Category: {category}. "
-                f"Customer follow-up: {question}"
-            )
-
-        previous_question = [
-            message["content"] for message in self.history if message["role"] == "user"
-        ]
-
-        if previous_question:
-            return (
-                f"Previous customer question: {previous_question[-1]}. \n"
-                f"Customer follow-up: {question}"
-            )
-
-        return question
+    
 
     def trim_history(self) -> None:
         """Keep only the most recent conversation messages."""
@@ -212,123 +359,25 @@ class MingHouseAssistant:
     def ask(self, question: str) -> str:
         """Send a customer question to the AI assistant and return the response."""
 
-        cleaned_question = question.strip()
-
-        if not cleaned_question:
-            raise ValueError("Question cannot be empty.")
+        cleaned_question = self.validate_question(question)
 
         is_follow_up = self.is_follow_up_question(cleaned_question)
 
         retrieval_query = self.build_retrieval_query(cleaned_question, is_follow_up)
 
-        top_k = 5
+        menu_results, info_results = self.retrieve_context(retrieval_query)
 
-        menu_results = menu_parser.retrieve(
-            question=retrieval_query,
-            # index=self.menu_index,
-            top_k=top_k
-        )
+        menu_results, info_results = self.filter_context(menu_results, info_results)
 
-        
-        menu_results = self.filter_relative(
-            menu_results, 0.1, 0.5
-        )
+        self.update_conversation_state(menu_results, is_follow_up)
 
-        # for  menu in menu_results:
-        #     print(f"Menu result: {menu['text']}")
-        #     print(f"Metadata: {menu['metadata']}")
-        #     print(f"Distance: {menu['distance']}")
-        #     print(f"Score: {menu['score']}")
-        #     print("\n")
-        
+        menu_context, information_context = self.format_contexts(menu_results, info_results)
 
-        
+        model_input = self.build_model_input(cleaned_question, menu_context, information_context, is_follow_up)
 
-        info_results = information_parser.retrieve(
-            question=retrieval_query,
-            # index=self.info_index,
-            top_k=5
-        )
+        answer = self.generate_answer(model_input)
 
-
-        # for info in info_results:
-        #     print(f"Information result: {info['text']}")
-        #     print(f"Metadata: {info['metadata']}")
-        #     print(f"Distance: {info['distance']}")
-        #     print(f"Score: {info['score']}")
-        #     print("\n")
-
-        
-        # print("\n After filtering information results: \n")
-
-        info_results = self.filter_relative(
-            info_results, 0.1, 0.55
-        )
-        
-        # for info in info_results:
-        #     print(f"Information result: {info['text']}")
-        #     print(f"Metadata: {info['metadata']}")
-        #     print(f"Distance: {info['distance']}")
-        #     print(f"Score: {info['score']}")
-        #     print("\n")
-
-        if not is_follow_up:
-            self.update_active_menu_item(menu_results)
-        
-
-        menu_context = menu_parser.format_context(menu_results)
-        information_context = information_parser.format_context(info_results)
-
-        # recent_history = self.history[
-        #     -self.max_history_messages:
-        # ]
-
-        
-        current_prompt = f"""
-
-    Current Customer question: {cleaned_question}
-
-    Retrieved Ming House menu context:
-    {menu_context}
-
-    Retrieved Ming House restaurant information:
-    {information_context}
-    
-"""
-
-        # print(menu_context)
-        # print(information_context)
-        # print(model_input)
-
-        if is_follow_up:
-            model_input: list[dict[str, str]] = [
-                *self.history[-4:],
-                {"role": "user", "content": current_prompt},]
-
-        else:
-            model_input: list[dict[str, str]] = [
-                {"role": "user", "content": current_prompt},]
-
-        response = self.client.responses.create(
-            model="gpt-4.1-mini",
-            instructions=SYSTEM_PROMPT,
-            input=model_input,
-        )
-
-        answer = response.output_text
-
-        self.history.extend(
-        [
-            {
-                "role": "user",
-                "content": cleaned_question,
-            },
-            {
-                "role": "assistant",
-                "content": answer,
-            },
-        ]
-    )
+        self.save_turn(cleaned_question, answer)
 
         self.trim_history()
 
