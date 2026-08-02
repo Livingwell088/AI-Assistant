@@ -126,14 +126,46 @@ def item_to_text(item: dict) -> str:
 
     return "\n".join(parts)
 
-
+CATEGORY_RULES = {
+    "Chef's Specialties": (
+        "Served with a side of white rice."
+    ),
+    "Lunch Special": (
+        "Served with pork fried rice and a choice of "
+        "one egg roll or one can of soda."
+    ),
+    "Special Combination Plates": (
+        "Served with pork fried rice and one egg roll."
+    ),
+    "Poultry": (
+        "Served with a side of white rice."
+    ),
+    "Seafood": (
+        "Served with a side of white rice."
+    ),
+}
 
 def format_context(results: list[dict[str, Any]]) -> str:
     """Convert retrieved Chroma documents into prompt context"""
 
+    context_blocks = []
+
+    for result in results:
+        text = result.get("text")
+        metadata = result.get("metadata")
+
+        category = metadata.get("category") if metadata else None
+        serving_rule = CATEGORY_RULES.get(category)
+
+        lines = [text]
+
+        if serving_rule:
+            lines.append(f"Serving rule: {serving_rule}")
+
+        context_blocks.append("\n".join(lines))
+
     return "\n\n---\n\n".join(
-        result["text"]
-        for result in results
+        context_blocks
     )
 
 

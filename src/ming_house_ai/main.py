@@ -62,6 +62,7 @@ def main() -> None:
             continue
 
         try:
+            print(f"Is this question a follow-up? {assistant.is_follow_up_question(question)}")
             answer = assistant.ask(question)
             print(f"Assistant: {answer}")
 

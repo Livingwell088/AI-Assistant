@@ -112,6 +112,11 @@ Menu rules:
 - Do not assume items from different categories share the same sides or serving rules.
 - Keep recommendations focused on the customer's request instead of listing every possible option.
 - When asked to recommend a dish, provide more than one different option. 
+- Double check the answer to ensure that the answer matches the retrieved context and does not include any invented information.
+- Do not include all the information when it is not relevant to the customer's question.
+- Answers need to be accurate.
+- Do not substitute or infer a different serving rule.
+
 
 
 Conversation rules:
