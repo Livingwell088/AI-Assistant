@@ -45,8 +45,14 @@ class MingHouseAssistant:
         self.client = client
 
         self.history: list[dict[str, Any]] = []
-        self.max_history_messages = 10  # Limit the number of messages in history
-        
+        self.max_history_messages = 6  # Limit the number of messages in history
+
+        # self.is_follow_up = False
+        self.active_menu_item: dict[str, Any] | None = None
+        self.active_info_topic: str | None = None
+
+
+
     def filter_relative(self,
                         results: list[dict],
                         max_score_drop: float = 0.05,
@@ -61,42 +67,134 @@ class MingHouseAssistant:
         return [result for result in results if result.get("score", 0) >= minimum_score]
     
 
-    def is_follow_up_question(self, question: str) -> bool:
-        """Return True if the question depends on previous recent conversation"""
+    # def is_follow_up_question(self, question: str) -> bool:
+    #     """Return True if the question depends on previous recent conversation"""
 
-        lower = question.strip().lower()
+    #     lower = question.strip().lower()
+
+    #     response = self.client.responses.create(
+    #         model="gpt-4.1-mini",
+    #         instructions="""You are an assistant and your sole purpose is to determine whether or not a customer's question is a follow up to a previous recent question.
+    #         You are only to return back one of two answers: "Yes" or "No". Do not provide any other information or context. Do not explain your answer. Do not provide any reasoning. Do not provide any additional text. Only return one of the two answers: "Yes" or "No".
+    #         """,
+    #         input=f"""
+    #         Customer question: {question}
+    #         Message history: {self.history}
+    #         """.strip(),
+    #     )
+
+    #     return True if response.output_text.strip().lower() == "yes" else False
+    
+
+    def is_follow_up_question(self, question: str) -> bool:
+        """Determine whether the question depends on recent context."""
+
+        if not self.history:
+            return False
+
+        normalized = question.strip().lower()
+
+        obvious_follow_up_starts = (
+            "what about",
+            "how about",
+            "and ",
+            "is it",
+            "does it",
+            "can i get it",
+            "how much is it",
+            "what comes with it",
+        )
+
+        if normalized.startswith(obvious_follow_up_starts):
+            return True
+
+        obvious_references = {
+            "it",
+            "that",
+            "that one",
+            "this one",
+            "the pint",
+            "the quart",
+            "the lunch one",
+            "the first one",
+            "the second one",
+        }
+
+        if normalized in obvious_references:
+            return True
 
         response = self.client.responses.create(
             model="gpt-4.1-mini",
-            instructions="""You are an assistant and your sole purpose is to determine whether or not a customer's question is a follow up to a previous recent question.
-            You are only to return back one of two answers: "Yes" or "No". Do not provide any other information or context. Do not explain your answer. Do not provide any reasoning. Do not provide any additional text. Only return one of the two answers: "Yes" or "No".
-            """,
+            instructions=(
+                "Determine whether the current customer question depends on "
+                "the recent conversation. Return only Yes or No."
+            ),
             input=f"""
-            Customer question: {question}
-            Message history: {self.history}
-            """.strip(),
+    Recent conversation:
+    {self.history[-4:]}
+
+    Current question:
+    {question}
+    """.strip(),
         )
 
-        return True if response.output_text.strip().lower() == "yes" else False
-        
-    def build_retrieval_query(self, question: str) -> str:
+        return response.output_text.strip().lower() == "yes"
+
+
+    def update_active_menu_item(
+            self,
+            menu_results: list[dict[str, Any]]
+    ) -> None:
+        """Save the best retrieved menu item as the active subject"""
+
+        if not menu_results:
+            return
+
+        metadata = menu_results[0].get("metadata", {})
+
+        number = metadata.get("number")
+        name = metadata.get("name")
+        category = metadata.get("category")
+
+        if not name:
+            return 
+
+        self.active_menu_item = {
+            "number": str(number or ""),
+            "name": str(name),
+            "category": str(category or ""),
+        }
+    
+
+    def build_retrieval_query(self, question: str, is_follow_up: bool) -> str:
         """Add recent conversation context to a follow-up query but not for normal questions"""
 
-        if not self.history or not self.is_follow_up_question(question):
+
+        if not is_follow_up:
             return question
 
-        recent_messages = self.history[-5:]
+        if self.active_menu_item:
+            number = self.active_menu_item.get("number")
+            name = self.active_menu_item.get("name")
+            category = self.active_menu_item.get("category")
 
-        conversation_text = "\n".join(
-            f"{message["role"]}: {message["content"]}" for message in recent_messages
-        )
+            return (
+                f"Menu item number {number}: {name}. "
+                f"Category: {category}. "
+                f"Customer follow-up: {question}"
+            )
 
-        return f"""
-            
-        Recent Conversation: {conversation_text}
+        previous_question = [
+            message["content"] for message in self.history if message["role"] == "user"
+        ]
 
-        Current customer question: {question}
-    """.strip()
+        if previous_question:
+            return (
+                f"Previous customer question: {previous_question[-1]}. \n"
+                f"Customer follow-up: {question}"
+            )
+
+        return question
 
     def trim_history(self) -> None:
         """Keep only the most recent conversation messages."""
@@ -119,7 +217,9 @@ class MingHouseAssistant:
         if not cleaned_question:
             raise ValueError("Question cannot be empty.")
 
-        retrieval_query = self.build_retrieval_query(cleaned_question)
+        is_follow_up = self.is_follow_up_question(cleaned_question)
+
+        retrieval_query = self.build_retrieval_query(cleaned_question, is_follow_up)
 
         top_k = 5
 
@@ -172,43 +272,21 @@ class MingHouseAssistant:
         #     print(f"Score: {info['score']}")
         #     print("\n")
 
+        if not is_follow_up:
+            self.update_active_menu_item(menu_results)
+        
+
         menu_context = menu_parser.format_context(menu_results)
         information_context = information_parser.format_context(info_results)
 
-        recent_history = self.history[
-            -self.max_history_messages:
-        ]
+        # recent_history = self.history[
+        #     -self.max_history_messages:
+        # ]
 
-        if self.is_follow_up_question(cleaned_question):
-            model_input: list[dict[str, Any]] = [
-                *recent_history,
-                {
-                    "role": "user",
-                    "content": f"""
-        Current customer question:
-        {cleaned_question}
+        
+        current_prompt = f"""
 
-        Retrieved Ming House menu context:
-        {menu_context or "No relevant menu information was found."}
-
-        Retrieved Ming House restaurant information:
-        {information_context or "No relevant restaurant information was found."}
-
-        Use the recent conversation to understand references such as:
-        "it", "that one", "the lunch one", "the pint", and "the first dish".
-
-        Use the retrieved context as the source of truth for menu prices,
-        sizes, hours, policies, and restaurant information.
-
-        If the reference is ambiguous, ask the customer to clarify.
-        """.strip(),
-                },
-            ]
-
-        else:
-            model_input = f"""
-
-    Customer question: {cleaned_question}
+    Current Customer question: {cleaned_question}
 
     Retrieved Ming House menu context:
     {menu_context}
@@ -222,6 +300,15 @@ class MingHouseAssistant:
         # print(information_context)
         # print(model_input)
 
+        if is_follow_up:
+            model_input: list[dict[str, str]] = [
+                *self.history[-4:],
+                {"role": "user", "content": current_prompt},]
+
+        else:
+            model_input: list[dict[str, str]] = [
+                {"role": "user", "content": current_prompt},]
+
         response = self.client.responses.create(
             model="gpt-4.1-mini",
             instructions=SYSTEM_PROMPT,
@@ -230,19 +317,18 @@ class MingHouseAssistant:
 
         answer = response.output_text
 
-        self.history.append(
+        self.history.extend(
+        [
             {
                 "role": "user",
                 "content": cleaned_question,
-            }
-        )
-
-        self.history.append(
+            },
             {
                 "role": "assistant",
                 "content": answer,
-            }
-        )
+            },
+        ]
+    )
 
         self.trim_history()
 

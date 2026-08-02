@@ -105,9 +105,9 @@ def test_multiple():
     print()
 
 if __name__ == "__main__":
-    # test_repeatable()
-    test_conversation_memory()
-    # test_restaurant_info()
+    test_repeatable()
+    # test_conversation_memory()
+    test_restaurant_info()
     # test_edge_cases()
     # test_recommendations()
     # test_multiple()
