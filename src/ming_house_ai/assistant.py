@@ -117,6 +117,67 @@ class MingHouseAssistant:
             )
 
         return response.output_text.strip().lower() == "yes"
+
+
+    def route_question(self, question: str) -> str:
+        """Determine whether the question asked is about the menu, restaurant info, or both"""
+
+        question = question.lower()
+
+        menu_keywords = {
+            "menu",
+            "dish",
+            "food",
+            "price",
+            "spicy",
+            "chicken",
+            "beef",
+            "shrimp",
+            "pork",
+            "rice",
+            "noodle",
+            "lo mein",
+            "chow mein",
+            "egg foo young",
+            "general tso",
+            "sesame",
+            "sweet and sour",
+            "kung pao"
+            }
+
+        information_keywords = {
+            "hours",
+            "open",
+            "close",
+            "phone",
+            "number",
+            "address",
+            "location",
+            "parking",
+            "deliver",
+            "delivery",
+            "pickup",
+            "online",
+            "doordash",
+            "payment",
+            "credit card",
+            "schedule",
+            "cancel",
+        }
+
+        needs_menu = any(keyword in question for keyword in menu_keywords)
+        needs_info = any(keyword in question for keyword in information_keywords)
+
+        if needs_menu and needs_info:
+            return "both"
+
+        if needs_menu:
+            return "menu"
+
+        if needs_info:
+            return "info"
+
+        return "both"
     
 
     def build_retrieval_query(self, question: str, is_follow_up: bool) -> str:
@@ -181,19 +242,23 @@ class MingHouseAssistant:
 
     
 
-    def retrieve_context(self, retrieval_query: str) -> tuple[list[dict], list[dict]]:
+    def retrieve_context(self, retrieval_query: str, route: str) -> tuple[list[dict], list[dict]]:
         """Retrieve relevant Menu and Restaurant Information context from ChromaDB."""
 
-        menu_results = menu_parser.retrieve(
-            question=retrieval_query,
-            top_k=5
-        )
-        
-        
-        info_results = information_parser.retrieve(
-            question=retrieval_query,
-            top_k=4
-        )
+        menu_results = []
+        info_results = []
+
+        if route in {"menu", "both"}:
+            menu_results = menu_parser.retrieve(
+                question=retrieval_query,
+                top_k=5
+            )
+
+        if route in {"info", "both"}:
+            info_results = information_parser.retrieve(
+                question=retrieval_query,
+                top_k=4
+            )
 
 
         return menu_results, info_results
@@ -215,7 +280,7 @@ class MingHouseAssistant:
             # print("\n")
 
         info_results = self.filter_relative(
-            info_results, max_score_drop=0.1, min_score=0.55
+            info_results, max_score_drop=0.2, min_score=0.5
         )
 
         # for info in info_results:
@@ -365,7 +430,15 @@ class MingHouseAssistant:
 
         retrieval_query = self.build_retrieval_query(cleaned_question, is_follow_up)
 
-        menu_results, info_results = self.retrieve_context(retrieval_query)
+        route = self.route_question(cleaned_question)
+
+        if is_follow_up:
+            if self.active_menu_item:
+                route = "menu"
+            elif self.active_info_topic:
+                route = "information"
+
+        menu_results, info_results = self.retrieve_context(retrieval_query, route)
 
         menu_results, info_results = self.filter_context(menu_results, info_results)
 

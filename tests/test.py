@@ -104,11 +104,25 @@ def test_multiple():
     main_test(questions)
     print()
 
+
+def test_current():
+    print("Running current test... \n")
+    questions = [
+        "Can I order over the phone?",
+        "What is the number?",
+        "What time do you close tonight?",
+    ]
+    main_test(questions)
+    print()
+
+
 if __name__ == "__main__":
-    test_repeatable()
+    # test_repeatable()
     # test_conversation_memory()
-    test_restaurant_info()
+    # test_restaurant_info()
     # test_edge_cases()
     # test_recommendations()
     # test_multiple()
+
+    test_current()
 
