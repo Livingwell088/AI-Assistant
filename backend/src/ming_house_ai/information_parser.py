@@ -260,10 +260,15 @@ def item_to_text(item: dict) -> str:
     """Convert a grouped information item into embedding text"""
 
     parts = [
-        f"Source: {item.get("source")}",
-        f"Topic: {item.get("topic")}",
-        f"Title: {item.get("title")}",
-        f"Text: {item.get("text")}"
+        # f"Source: {item.get("source")}",
+        # f"Topic: {item.get("topic")}",
+        # f"Title: {item.get("title")}",
+        # f"Text: {item.get("text")}"
+
+        f"Source: {item.get('source')}",
+        f"Topic: {item.get('topic')}",
+        f"Title: {item.get('title')}",
+        f"Text: {item.get('text')}"
     ]
 
     return "\n".join(parts)
