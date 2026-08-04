@@ -6,6 +6,7 @@ src/ai_assistant.egg-info/dependency_links.txt
 src/ai_assistant.egg-info/requires.txt
 src/ai_assistant.egg-info/top_level.txt
 src/ming_house_ai/__init__.py
+src/ming_house_ai/api.py
 src/ming_house_ai/assistant.py
 src/ming_house_ai/chroma_store.py
 src/ming_house_ai/client.py

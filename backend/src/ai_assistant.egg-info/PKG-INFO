@@ -5,12 +5,14 @@ Summary: Add your description here
 Requires-Python: >=3.9
 Description-Content-Type: text/markdown
 Requires-Dist: chromadb>=1.5.9
+Requires-Dist: fastapi>=0.128.8
 Requires-Dist: langchain>=0.3.30
 Requires-Dist: langchain-openai>=0.3.35
 Requires-Dist: langgraph>=0.6.11
 Requires-Dist: openai>=2.48.0
 Requires-Dist: pandas>=2.3.3
 Requires-Dist: python-dotenv>=1.2.1
+Requires-Dist: uvicorn>=0.39.0
 
 # AI-Assistant
 
