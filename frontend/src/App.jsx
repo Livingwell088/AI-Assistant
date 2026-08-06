@@ -4,6 +4,9 @@ import viteLogo from './assets/vite.svg'
 import heroImg from './assets/hero.png'
 import "./styles/App.css";
 import chatApi from './services/chatApi';
+import ChatWindow from './components/ChatWindow';
+import ChatInput from './components/ChatInput';
+import Header from './components/Header';
 
 
 
@@ -48,24 +51,27 @@ function App() {
 			"session_id": "fa63ec01-ccde-4986-bd34-93b14d824ef1",
 			"message": "What about the pint?"
 		}
-		chat(test)
-		chat(test2)
+		// chat(test)
+		// chat(test2)
   }, [])
 
 
   return (
-    <>
-      <main>
-      <h1>Ming House AI Assistant</h1>
+    <div style={{border: "1px solid black"}}>
+      {/* <main> */}
+        
+				<ChatWindow />
+				{/* <ChatInput /> */}
+      {/* <h1>Ming House AI Assistant</h1>
 
       <p>
         Backend status:{" "}
         <strong>{backendStatus.status}</strong>
       </p>
 
-      {error && <p>Error: {error}</p>}
-    </main>
-    </>
+      {error && <p>Error: {error}</p>} */}
+    {/* </main> */}
+    </div>
   )
 }
 

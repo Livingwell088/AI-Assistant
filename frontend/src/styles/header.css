@@ -1,0 +1,18 @@
+
+
+.header {
+    /* width: 100%;
+    height: 50px;
+
+    background-color: rgb(229, 181, 122); */
+
+    height: 70px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background-color: rgb(229, 181, 122);
+
+    flex-shrink: 0;
+}

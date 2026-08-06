@@ -1,0 +1,89 @@
+.chatInput {
+
+    /* position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100vw; */
+
+    flex-shrink: 0;
+    width: 100%;
+    padding: 16px;
+    box-sizing: border-box;
+
+}
+
+.inputWrapper {
+    display: flex;
+    position: relative;
+    gap: 12px;
+
+    align-items: stretch;
+}
+
+.inputBox {
+    
+    flex: 1;
+
+    height: 52px;
+
+    padding: 0 18px;
+    box-sizing: border-box;
+
+    border: 2px solid #d4a437;
+    border-radius: 14px;
+
+    background: #f8edd5;
+    color: #2b1a0d;
+    outline: none;
+}
+
+.inputBox:focus {
+    border-color: #661a06;
+    box-shadow: 0 0 0 4px rgba(212, 164, 55, 0.2);
+}
+
+.inputClear {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.6rem;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    color: #661a06;
+}
+
+.inputSubmit {
+    
+
+    width: 52px;
+    height: 52px;
+
+    flex: 0 0 52px;
+
+    padding: 0;
+    margin: 0;
+
+    border: 2px solid #d4a437;
+    border-radius: 14px;
+
+    background: #f8edd5;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    cursor: pointer;
+    
+
+    
+}
+
+
+
+
+
+
+
+
