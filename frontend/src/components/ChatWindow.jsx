@@ -10,89 +10,72 @@ import Header from "./Header"
 
 const ChatWindow = (props) => {
 
-    const [messages, setMessages] = useState([{
+    const WELCOME_MESSAGE = {
                 id: crypto.randomUUID(),
                 role: "assistant",
-                content: "Hello from Ming House AI Assistant!\nType 'Exit' to quit and close the assistant.\nType 'reset' to start a new conversation.",
+                content: "Hello from Ming House AI Assistant!\nIt is important to know that I am just an AI assistant and my answers may be wrong.\nType 'Exit' to quit and close the assistant.\nType 'reset' to start a new conversation.",
                 timestamp: Date.now(),
-                }]);
+                }
+
+    const [messages, setMessages] = useState([WELCOME_MESSAGE]);
     const [input, setInput] = useState("");
     const [sessionId, setSessionId] = useState(null);
     const [isLoading, setIsLoading] = useState(false);
     const [error, setError] = useState("");
 
-    const submitMessage = () => {
+    const submitMessage = async () => {
         // request = null
-        if (sessionId == null) {
-            const request = {"message": input}
+        if (isLoading) return;
+        if (!input.trim()) return;
 
-            const userMessage = {
+        const request = sessionId == null ? {message: input} : {session_id: sessionId, message: input}
+
+        const userMessage = {
                 id: crypto.randomUUID(),
                 role: "user",
                 content: input,
                 timestamp: Date.now(),
                 };
 
-            setMessages(prev => [...prev, userMessage]);
+        setMessages(prev => [...prev, userMessage]);
 
-            const result = chatApi.chatAPI.chat(request)
-                .then(r => {
-                    console.log(r)
-                    setSessionId(r.session_id)
+        setInput("")
+        setIsLoading(true)
 
-                    const assistantMessage = {
-                        id: crypto.randomUUID(),
-                        role: "assistant",
-                        content: r.answer,
-                        timestamp: Date.now(),
-                        };
-                    
-                    setMessages(prev => [...prev, assistantMessage]);
+        try {
+            const result = await chatApi.chatAPI.chat(request)
 
-                })
-                .catch((error) => {
-                    console.log(error.message)
-                    setError(error.message)
-                })
+            setSessionId(result.session_id)
 
-            setInput("")
+            const assistantMessage = {
+                    id: crypto.randomUUID(),
+                    role: "assistant",
+                    content: result.answer,
+                    timestamp: Date.now(),
+                    };
+                
+            setMessages(prev => [...prev, assistantMessage]);
+
+            }
+        catch (error) {
+            console.error(error)
+            setError(error.message)
+
+            const assistantMessage = {
+                    id: crypto.randomUUID(),
+                    role: "assistant",
+                    content: "Sorry, something went wrong.",
+                    timestamp: Date.now(),
+                    };
+                
+            setMessages(prev => [...prev, assistantMessage]);
         }
-        else{
-            const request = {"session_id": sessionId, "message": input}
-
-            const userMessage = {
-                id: crypto.randomUUID(),
-                role: "user",
-                content: input,
-                timestamp: Date.now(),
-                };
-
-            setMessages(prev => [...prev, userMessage]);
-
-            const result = chatApi.chatAPI.chat(request)
-                .then(r => {
-                    console.log(r)
-                    setSessionId(r.session_id)
-
-                    const assistantMessage = {
-                        id: crypto.randomUUID(),
-                        role: "assistant",
-                        content: r.answer,
-                        timestamp: Date.now(),
-                        };
-                    
-                    setMessages(prev => [...prev, assistantMessage]);
-
-                })
-                .catch((error) => {
-                    console.log(error.message)
-                    setError(error.message)
-                })
-
+        finally {
+            setIsLoading(false)
             setInput("")
+
         }
 
-        console.log("Submitting")
     }
 
     useEffect(() => {
@@ -105,7 +88,7 @@ const ChatWindow = (props) => {
         bottomRef.current?.scrollIntoView({
             behavior: "smooth"
         });
-    }, [messages])
+    }, [messages, isLoading])
 
     const resetChat = () => {
         const request = {"session_id": sessionId}
@@ -114,11 +97,10 @@ const ChatWindow = (props) => {
             console.log(r)
             setSessionId(r.session_id)
             setMessages([{
+                ...WELCOME_MESSAGE,
                 id: crypto.randomUUID(),
-                role: "assistant",
-                content: "Hello from Ming House AI Assistant!\nType 'Exit' to quit and close the assistant.\nType 'reset' to start a new conversation.",
                 timestamp: Date.now(),
-                }])
+            }])
 
 
         })
@@ -137,17 +119,23 @@ const ChatWindow = (props) => {
             {/* <ul> */}
             <div className="chatMessages">
                 {messages.map((message) => {
-                    return <MessageBubble role={message.role} content={message.content}/>
+                    const dateObject = new Date(message.timestamp);
+                    return <MessageBubble key={message.id} role={message.role} content={message.content} timestamp={dateObject.toLocaleDateString() + " " + dateObject.toLocaleTimeString()}/>
                 })}
+
+                {isLoading && (
+                    
+                    <MessageBubble 
+                    role="assistant"
+                    // content="..."
+                    loading={true}
+                    />
+                )}
 
                 <div ref={bottomRef}></div>
             </div>
-                
-                
             
-
-            
-            <ChatInput input={input} setInput={(current) => setInput(current)} submit={() => submitMessage()}/>
+            <ChatInput input={input} setInput={(current) => setInput(current)} submit={() => submitMessage()} loading={isLoading}/>
         </div>
     </>
 }

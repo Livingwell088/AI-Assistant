@@ -20,13 +20,14 @@ const ChatInput = (props) => {
                             props.submit()
                         }
                     }}
+                    // disabled={props.loading}
                 />
 
                 <button
                     className="inputSubmit"
                     onClick={() => props.submit()}
+                    disabled={props.loading}
                 >
-                    {/* Submit */}
                     -➤
                 </button>
 
