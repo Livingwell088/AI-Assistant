@@ -6,7 +6,7 @@ import {useEffect, useState, useRef} from "react";
 import chatApi from "../services/chatApi";
 import MessageBubble from "./MessageBubble";
 import Header from "./Header"
-
+// import background from "../assets/building.png"
 
 const ChatWindow = (props) => {
 
@@ -17,9 +17,22 @@ const ChatWindow = (props) => {
                 timestamp: Date.now(),
                 }
 
-    const [messages, setMessages] = useState([WELCOME_MESSAGE]);
+    const [messages, setMessages] = useState(() => {
+        const storedMessages = localStorage.getItem("messages")
+
+        if (storedMessages) {
+            return JSON.parse(storedMessages)
+        }
+
+        return [WELCOME_MESSAGE]
+    });
+
     const [input, setInput] = useState("");
-    const [sessionId, setSessionId] = useState(null);
+
+    const [sessionId, setSessionId] = useState(() => {
+        return localStorage.getItem("sessionId")
+    });
+
     const [isLoading, setIsLoading] = useState(false);
     const [error, setError] = useState("");
 
@@ -78,9 +91,57 @@ const ChatWindow = (props) => {
 
     }
 
+    const resetChat = async () => {
+
+        try {
+            if (sessionId) {
+                await chatApi.chatAPI.reset({
+                    session_id: sessionId
+                })
+            }
+
+            localStorage.removeItem("messages")
+            localStorage.removeItem("sessionId")
+
+            setSessionId(null)
+            setMessages([WELCOME_MESSAGE])
+            setError("")
+        }
+
+        catch (error) {
+            console.error(error)
+            setError(error.message)
+        }
+        // const request = {"session_id": sessionId}
+        // chatApi.chatAPI.reset(request)
+        // .then(r => {
+        //     console.log(r)
+        //     setSessionId(r.session_id)
+        //     setMessages([{
+        //         ...WELCOME_MESSAGE,
+        //         id: crypto.randomUUID(),
+        //         timestamp: Date.now(),
+        //     }])
+
+
+        // })
+        // .catch((error) => {
+        //     console.log(error.message)
+        //     setError(error.message)
+        // })
+    }
+
+
     useEffect(() => {
+        localStorage.setItem("messages", JSON.stringify(messages))
         console.log(messages)
     }, [messages])
+
+    useEffect(() => {
+        if (sessionId) {
+            localStorage.setItem("sessionId", sessionId)
+        }
+    }, [sessionId])
 
     const bottomRef = useRef(null)
 
@@ -90,31 +151,14 @@ const ChatWindow = (props) => {
         });
     }, [messages, isLoading])
 
-    const resetChat = () => {
-        const request = {"session_id": sessionId}
-        chatApi.chatAPI.reset(request)
-        .then(r => {
-            console.log(r)
-            setSessionId(r.session_id)
-            setMessages([{
-                ...WELCOME_MESSAGE,
-                id: crypto.randomUUID(),
-                timestamp: Date.now(),
-            }])
-
-
-        })
-        .catch((error) => {
-            console.log(error.message)
-            setError(error.message)
-        })
-    }
+    
 
 
 
     return <>
 
-        <div className="App teko">
+{/* style={{backgroundImage: `url(${background})`}} */}
+        <div className="App teko" > 
             <Header reset={() => resetChat()}/>
             {/* <ul> */}
             <div className="chatMessages">

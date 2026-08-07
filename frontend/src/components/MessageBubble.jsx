@@ -1,4 +1,5 @@
 import "../styles/messageBubble.css"
+import "../styles/fonts.css"
 
 
 
@@ -15,7 +16,7 @@ const MessageBubble = (props) => {
     }
 
     return <div>
-        <div className={`messageRow ${props.role}`}>
+        <div className={`messageRow ${props.role} teko`}>
 
             <div className="chatMessage">
                 {props.content}

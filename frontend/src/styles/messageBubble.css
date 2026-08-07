@@ -43,15 +43,19 @@
     max-width: 40%;
     width: fit-content;
 
-    border: 2px solid white;
+    border: 2px solid #f8edd5;
     border-radius: 15px;
 
     padding: 10px 15px;
 
     word-wrap: break-word;
     white-space: pre-wrap;
-    color: white;
+    color: rgba(255, 200, 100);
 
+}
+
+.roleRow {
+    color: #f8edd5;
 }
 
 .roleRow.assistant {

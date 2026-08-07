@@ -1,5 +1,5 @@
 # AI-Assistant
-
+uv run uvicorn ming_house_ai.api:app --reload
 
 
 # Docker Command
