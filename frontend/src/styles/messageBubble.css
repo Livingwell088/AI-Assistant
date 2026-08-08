@@ -51,6 +51,7 @@
     word-wrap: break-word;
     white-space: pre-wrap;
     color: rgba(255, 200, 100);
+    background-color: rgba(255, 200, 100, 0.12);
 
 }
 

@@ -1,0 +1,603 @@
+Running conversation_memory...
+
+Hello from Ming House AI Assistant!
+Type 'Exit' to quit and close the assistant.
+Type 'reset' to start a new conversation.
+Customer: How much is Shrimp w. Lobster Sauce?
+
+--- How much is Shrimp w. Lobster Sauce? ---
+
+FOLLOW-UP:
+False
+
+ACTIVE MENU ITEM:
+None
+
+ACTIVE INFORMATION TOPIC:
+None
+
+ROUTE:
+menu
+
+ORIGINAL QUERY:
+How much is Shrimp w. Lobster Sauce?
+
+REWRITTEN QUERY:
+How much is Shrimp w. Lobster Sauce?
+
+RAW MENU RESULTS:
+score=0.7406501
+Menu number: 87
+Name: Shrimp w. Lobster Sauce
+Category: Shrimp
+Spicy: No
+Available sizes and prices:
+- (Pt): $10.45
+- (Qt): $14.75
+
+score=0.72809547
+Menu number: L8
+Name: Shrimp w. Lobster Sauce
+Category: Lunch Special
+Spicy: No
+Available sizes and prices:
+- Price: $10.25
+
+score=0.68903172
+Menu number: C4
+Name: Shrimp w. Lobster Sauce
+Category: Special Combination Plates
+Spicy: No
+Available sizes and prices:
+- Price: $11.95
+
+score=0.62552226
+Menu number: 92
+Name: Shrimp w. Garlic Sauce
+Category: Shrimp
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.75
+
+score=0.62542874
+Menu number: L30
+Name: Shrimp w. Garlic Sauce
+Category: Lunch Special
+Spicy: Yes
+Available sizes and prices:
+- Price: $10.25
+
+
+FILTERED MENU RESULTS:
+score=0.7406501
+Menu number: 87
+Name: Shrimp w. Lobster Sauce
+Category: Shrimp
+Spicy: No
+Available sizes and prices:
+- (Pt): $10.45
+- (Qt): $14.75
+
+score=0.72809547
+Menu number: L8
+Name: Shrimp w. Lobster Sauce
+Category: Lunch Special
+Spicy: No
+Available sizes and prices:
+- Price: $10.25
+
+score=0.68903172
+Menu number: C4
+Name: Shrimp w. Lobster Sauce
+Category: Special Combination Plates
+Spicy: No
+Available sizes and prices:
+- Price: $11.95
+
+score=0.62552226
+Menu number: 92
+Name: Shrimp w. Garlic Sauce
+Category: Shrimp
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.75
+
+score=0.62542874
+Menu number: L30
+Name: Shrimp w. Garlic Sauce
+Category: Lunch Special
+Spicy: Yes
+Available sizes and prices:
+- Price: $10.25
+
+
+RAW INFO RESULTS:
+
+FILTERED INFO RESULTS:
+Assistant: The prices for Shrimp w. Lobster Sauce at Ming House are as follows:
+
+- From the Shrimp category:
+  - Pint (Pt): $10.45
+  - Quart (Qt): $14.75
+
+- From the Lunch Special category (served with pork fried rice and a choice of one egg roll or one can of soda):
+  - $10.25
+
+- From the Special Combination Plates category (served with pork fried rice and one egg roll):
+  - $11.95
+
+Please let me know if you want details about the serving options or if you'd like to place an order.
+
+
+Customer: What about the pint?
+
+--- What about the pint? ---
+
+FOLLOW-UP:
+True
+
+ACTIVE MENU ITEM:
+{'number': '87', 'name': 'Shrimp w. Lobster Sauce', 'category': 'Shrimp'}
+
+ACTIVE INFORMATION TOPIC:
+None
+
+ROUTE:
+menu
+
+ORIGINAL QUERY:
+What about the pint?
+
+REWRITTEN QUERY:
+87. Shrimp w. Lobster Sauce Shrimp pint price
+
+RAW MENU RESULTS:
+score=0.78545737
+Menu number: 87
+Name: Shrimp w. Lobster Sauce
+Category: Shrimp
+Spicy: No
+Available sizes and prices:
+- (Pt): $10.45
+- (Qt): $14.75
+
+score=0.71046853
+Menu number: L8
+Name: Shrimp w. Lobster Sauce
+Category: Lunch Special
+Spicy: No
+Available sizes and prices:
+- Price: $10.25
+
+score=0.6972516200000001
+Menu number: C4
+Name: Shrimp w. Lobster Sauce
+Category: Special Combination Plates
+Spicy: No
+Available sizes and prices:
+- Price: $11.95
+
+score=0.6736804000000001
+Menu number: 97
+Name: Shrimp w. Broccoli
+Category: Shrimp
+Spicy: No
+Available sizes and prices:
+- (Pt): $10.45
+- (Qt): $14.75
+
+score=0.6711762
+Menu number: 92
+Name: Shrimp w. Garlic Sauce
+Category: Shrimp
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.75
+
+
+FILTERED MENU RESULTS:
+score=0.78545737
+Menu number: 87
+Name: Shrimp w. Lobster Sauce
+Category: Shrimp
+Spicy: No
+Available sizes and prices:
+- (Pt): $10.45
+- (Qt): $14.75
+
+score=0.71046853
+Menu number: L8
+Name: Shrimp w. Lobster Sauce
+Category: Lunch Special
+Spicy: No
+Available sizes and prices:
+- Price: $10.25
+
+score=0.6972516200000001
+Menu number: C4
+Name: Shrimp w. Lobster Sauce
+Category: Special Combination Plates
+Spicy: No
+Available sizes and prices:
+- Price: $11.95
+
+score=0.6736804000000001
+Menu number: 97
+Name: Shrimp w. Broccoli
+Category: Shrimp
+Spicy: No
+Available sizes and prices:
+- (Pt): $10.45
+- (Qt): $14.75
+
+score=0.6711762
+Menu number: 92
+Name: Shrimp w. Garlic Sauce
+Category: Shrimp
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.75
+
+
+RAW INFO RESULTS:
+
+FILTERED INFO RESULTS:
+Assistant: The pint (Pt) size of Shrimp w. Lobster Sauce from the Shrimp category is priced at $10.45.
+
+
+Customer: And the quart?
+
+--- And the quart? ---
+
+FOLLOW-UP:
+True
+
+ACTIVE MENU ITEM:
+{'number': '87', 'name': 'Shrimp w. Lobster Sauce', 'category': 'Shrimp'}
+
+ACTIVE INFORMATION TOPIC:
+None
+
+ROUTE:
+menu
+
+ORIGINAL QUERY:
+And the quart?
+
+REWRITTEN QUERY:
+87. Shrimp w. Lobster Sauce Shrimp quart price
+
+RAW MENU RESULTS:
+score=0.8101206400000001
+Menu number: 87
+Name: Shrimp w. Lobster Sauce
+Category: Shrimp
+Spicy: No
+Available sizes and prices:
+- (Pt): $10.45
+- (Qt): $14.75
+
+score=0.72192615
+Menu number: L8
+Name: Shrimp w. Lobster Sauce
+Category: Lunch Special
+Spicy: No
+Available sizes and prices:
+- Price: $10.25
+
+score=0.71092534
+Menu number: C4
+Name: Shrimp w. Lobster Sauce
+Category: Special Combination Plates
+Spicy: No
+Available sizes and prices:
+- Price: $11.95
+
+score=0.69707045
+Menu number: 97
+Name: Shrimp w. Broccoli
+Category: Shrimp
+Spicy: No
+Available sizes and prices:
+- (Pt): $10.45
+- (Qt): $14.75
+
+score=0.6889513
+Menu number: 90
+Name: Shrimp w. Curry Sauce
+Category: Shrimp
+Spicy: Yes
+Available sizes and prices:
+- (Pt): $10.45
+- (Qt): $14.75
+
+
+FILTERED MENU RESULTS:
+score=0.8101206400000001
+Menu number: 87
+Name: Shrimp w. Lobster Sauce
+Category: Shrimp
+Spicy: No
+Available sizes and prices:
+- (Pt): $10.45
+- (Qt): $14.75
+
+score=0.72192615
+Menu number: L8
+Name: Shrimp w. Lobster Sauce
+Category: Lunch Special
+Spicy: No
+Available sizes and prices:
+- Price: $10.25
+
+score=0.71092534
+Menu number: C4
+Name: Shrimp w. Lobster Sauce
+Category: Special Combination Plates
+Spicy: No
+Available sizes and prices:
+- Price: $11.95
+
+score=0.69707045
+Menu number: 97
+Name: Shrimp w. Broccoli
+Category: Shrimp
+Spicy: No
+Available sizes and prices:
+- (Pt): $10.45
+- (Qt): $14.75
+
+score=0.6889513
+Menu number: 90
+Name: Shrimp w. Curry Sauce
+Category: Shrimp
+Spicy: Yes
+Available sizes and prices:
+- (Pt): $10.45
+- (Qt): $14.75
+
+
+RAW INFO RESULTS:
+
+FILTERED INFO RESULTS:
+Assistant: The quart (Qt) size of Shrimp w. Lobster Sauce from the Shrimp category is priced at $14.75.
+
+
+Customer: Is it spicy?
+
+--- Is it spicy? ---
+
+FOLLOW-UP:
+True
+
+ACTIVE MENU ITEM:
+{'number': '87', 'name': 'Shrimp w. Lobster Sauce', 'category': 'Shrimp'}
+
+ACTIVE INFORMATION TOPIC:
+None
+
+ROUTE:
+menu
+
+ORIGINAL QUERY:
+Is it spicy?
+
+REWRITTEN QUERY:
+87. Shrimp w. Lobster Sauce Shrimp spicy status
+
+RAW MENU RESULTS:
+score=0.7454746400000001
+Menu number: 87
+Name: Shrimp w. Lobster Sauce
+Category: Shrimp
+Spicy: No
+Available sizes and prices:
+- (Pt): $10.45
+- (Qt): $14.75
+
+score=0.6924737000000001
+Menu number: L8
+Name: Shrimp w. Lobster Sauce
+Category: Lunch Special
+Spicy: No
+Available sizes and prices:
+- Price: $10.25
+
+score=0.67268902
+Menu number: 92
+Name: Shrimp w. Garlic Sauce
+Category: Shrimp
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.75
+
+score=0.66121456
+Menu number: C4
+Name: Shrimp w. Lobster Sauce
+Category: Special Combination Plates
+Spicy: No
+Available sizes and prices:
+- Price: $11.95
+
+score=0.6549944999999999
+Menu number: 88
+Name: Shrimp w. Chinese Veg
+Category: Shrimp
+Spicy: No
+Available sizes and prices:
+- (Pt): $10.45
+- (Qt): $14.75
+
+
+FILTERED MENU RESULTS:
+score=0.7454746400000001
+Menu number: 87
+Name: Shrimp w. Lobster Sauce
+Category: Shrimp
+Spicy: No
+Available sizes and prices:
+- (Pt): $10.45
+- (Qt): $14.75
+
+score=0.6924737000000001
+Menu number: L8
+Name: Shrimp w. Lobster Sauce
+Category: Lunch Special
+Spicy: No
+Available sizes and prices:
+- Price: $10.25
+
+score=0.67268902
+Menu number: 92
+Name: Shrimp w. Garlic Sauce
+Category: Shrimp
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.75
+
+score=0.66121456
+Menu number: C4
+Name: Shrimp w. Lobster Sauce
+Category: Special Combination Plates
+Spicy: No
+Available sizes and prices:
+- Price: $11.95
+
+score=0.6549944999999999
+Menu number: 88
+Name: Shrimp w. Chinese Veg
+Category: Shrimp
+Spicy: No
+Available sizes and prices:
+- (Pt): $10.45
+- (Qt): $14.75
+
+
+RAW INFO RESULTS:
+
+FILTERED INFO RESULTS:
+Assistant: The Shrimp w. Lobster Sauce (menu number 87) is not spicy.
+
+
+Customer: What comes with it?
+
+--- What comes with it? ---
+
+FOLLOW-UP:
+True
+
+ACTIVE MENU ITEM:
+{'number': '87', 'name': 'Shrimp w. Lobster Sauce', 'category': 'Shrimp'}
+
+ACTIVE INFORMATION TOPIC:
+None
+
+ROUTE:
+menu
+
+ORIGINAL QUERY:
+What comes with it?
+
+REWRITTEN QUERY:
+87. Shrimp w. Lobster Sauce Shrimp serving sides included
+
+RAW MENU RESULTS:
+score=0.7264545600000001
+Menu number: 87
+Name: Shrimp w. Lobster Sauce
+Category: Shrimp
+Spicy: No
+Available sizes and prices:
+- (Pt): $10.45
+- (Qt): $14.75
+
+score=0.6900358200000001
+Menu number: L8
+Name: Shrimp w. Lobster Sauce
+Category: Lunch Special
+Spicy: No
+Available sizes and prices:
+- Price: $10.25
+
+score=0.6665837
+Menu number: C4
+Name: Shrimp w. Lobster Sauce
+Category: Special Combination Plates
+Spicy: No
+Available sizes and prices:
+- Price: $11.95
+
+score=0.64401793
+Menu number: 92
+Name: Shrimp w. Garlic Sauce
+Category: Shrimp
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.75
+
+score=0.62498724
+Menu number: 97
+Name: Shrimp w. Broccoli
+Category: Shrimp
+Spicy: No
+Available sizes and prices:
+- (Pt): $10.45
+- (Qt): $14.75
+
+
+FILTERED MENU RESULTS:
+score=0.7264545600000001
+Menu number: 87
+Name: Shrimp w. Lobster Sauce
+Category: Shrimp
+Spicy: No
+Available sizes and prices:
+- (Pt): $10.45
+- (Qt): $14.75
+
+score=0.6900358200000001
+Menu number: L8
+Name: Shrimp w. Lobster Sauce
+Category: Lunch Special
+Spicy: No
+Available sizes and prices:
+- Price: $10.25
+
+score=0.6665837
+Menu number: C4
+Name: Shrimp w. Lobster Sauce
+Category: Special Combination Plates
+Spicy: No
+Available sizes and prices:
+- Price: $11.95
+
+score=0.64401793
+Menu number: 92
+Name: Shrimp w. Garlic Sauce
+Category: Shrimp
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.75
+
+score=0.62498724
+Menu number: 97
+Name: Shrimp w. Broccoli
+Category: Shrimp
+Spicy: No
+Available sizes and prices:
+- (Pt): $10.45
+- (Qt): $14.75
+
+
+RAW INFO RESULTS:
+
+FILTERED INFO RESULTS:
+Assistant: The quart size of Shrimp w. Lobster Sauce from the Shrimp category (menu number 87) does not come with any sides included. 
+
+However, if you order Shrimp w. Lobster Sauce as a Lunch Special (menu number L8, priced at $10.25), it is served with pork fried rice and your choice of one egg roll or one can of soda.
+
+If you order Shrimp w. Lobster Sauce as a Special Combination Plate (menu number C4, priced at $11.95), it is served with pork fried rice and one egg roll. 
+
+Please specify which option you are interested in if you want details on sides.
+
+

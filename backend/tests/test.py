@@ -1,9 +1,40 @@
 
+from contextlib import redirect_stdout
+
 from ming_house_ai.main import main_test
+from pathlib import Path
+
+OUTPUT_DIR = Path("test_results")
+OUTPUT_DIR.mkdir(exist_ok=True)
+
+
+# def run_test(name, questions):
+#     output_file = OUTPUT_DIR / f"{name}.txt"
+
+#     with output_file.open("w", encoding="utf-8") as f:
+
+#         print(f"Running {name}...", file=f)
+#         print(file=f)
+
+#         main_test(questions, output=f)
+
+#     print(f"✓ Saved {output_file}")
+
+def run_test(name, questions):
+    output_file = OUTPUT_DIR / f"{name}.txt"
+
+    with output_file.open("w", encoding="utf-8") as f:
+        with redirect_stdout(f):
+            print(f"Running {name}...\n")
+
+            main_test(name, questions)
+
+    print(f"Saved {output_file}")
+
 
 def test_repeatable():
 
-    print("Running repeatable test... \n")
+    # print("Running repeatable test... \n")
 
     questions = [
         "Do you have General Tso's Chicken?",
@@ -19,12 +50,13 @@ def test_repeatable():
     ]
 
 
-    main_test(questions)
-    print()
+    # main_test(questions)
+    # print()
+    run_test("repeatable_test", questions)
 
 
 def test_conversation_memory():
-    print("Running conversation memory test... \n")
+    # print("Running conversation memory test... \n")
     questions = [
         "How much is Shrimp w. Lobster Sauce?",
         "What about the pint?",
@@ -33,11 +65,12 @@ def test_conversation_memory():
         "What comes with it?",
     ]
 
-    main_test(questions)
-    print()
+    # main_test(questions)
+    # print()
+    run_test("conversation_memory", questions)
 
 def test_restaurant_info():
-    print("Running restaurant information test... \n")
+    # print("Running restaurant information test... \n")
     questions = [
     "What are your business hours?",
     "What time do you close on Saturday?",
@@ -50,11 +83,12 @@ def test_restaurant_info():
     "Do you accept credit cards?",
     "Where are you located?"
 ]
-    main_test(questions)
-    print()
+    # main_test(questions)
+    # print()
+    run_test("restaurant_info", questions)
 
 def test_edge_cases():
-    print("Running edge case test... \n")
+    # print("Running edge case test... \n")
     questions = [
     "Do you sell pizza?",
     "Do you have sushi?",
@@ -67,12 +101,13 @@ def test_edge_cases():
     "Do you have nutritional information?",
     "Can you guarantee a peanut-free meal?"
 ]
-    main_test(questions)
-    print()
+    # main_test(questions)
+    # print()
+    run_test("edge_cases", questions)
 
 
 def test_recommendations():
-    print("Running recommendations test... \n")
+    # print("Running recommendations test... \n")
     questions = [
     "I'm looking for something spicy.",
     "I don't eat beef. What do you recommend?",
@@ -85,12 +120,13 @@ def test_recommendations():
     "What's your largest portion?",
     "What's a good combination plate?"
 ]
-    main_test(questions)
-    print()
+    # main_test(questions)
+    # print()
+    run_test("recommendations", questions)
 
 
 def test_multiple():
-    print("Running multiple question test... \n")
+    # print("Running multiple question test... \n")
     questions = [
     "Do you have Sesame Chicken and how much is it?",
     "Can I order General Tso's Chicken online and what does it cost?",
@@ -101,28 +137,30 @@ def test_multiple():
     "What's your most popular spicy chicken dish under $15?",
     "Can I get delivery and approximately how long does it take?"
 ]
-    main_test(questions)
-    print()
+    # main_test(questions)
+    # print()
+    run_test("multiple", questions)
 
 
 def test_current():
-    print("Running current test... \n")
+    # print("Running current test... \n")
     questions = [
         "Can I order over the phone?",
         "What is the number?",
         "What time do you close tonight?",
     ]
-    main_test(questions)
-    print()
+    # main_test(questions)
+    # print()
+    run_test("current", questions)
 
 
 if __name__ == "__main__":
-    # test_repeatable()
+    test_repeatable()
     # test_conversation_memory()
     # test_restaurant_info()
     # test_edge_cases()
     # test_recommendations()
     # test_multiple()
 
-    test_current()
+    # test_current()
 

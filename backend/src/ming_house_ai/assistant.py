@@ -52,6 +52,57 @@ class MingHouseAssistant:
         self.active_info_topic: str | None = None
 
 
+    def debug_results(self, label, results):
+        print(f"\n--- {label} ---")
+        for result in results:
+            print(f"score={result.get('score')}")
+            print(result["text"])
+            print()
+
+    def debug_query(self, question, followup, active_menu, active_topic, route, rewritten_query, menu_results, filtered_menu, info_results, filtered_info):
+        print(f"\n--- {question} ---")
+        print(f"\nFOLLOW-UP:")
+        print(followup)
+
+        print(f"\nACTIVE MENU ITEM:")
+        print(active_menu)
+
+        print(f"\nACTIVE INFORMATION TOPIC:")
+        print(active_topic)
+
+        print(f"\nROUTE:")
+        print(route)
+
+        print(f"\nORIGINAL QUERY:")
+        print(question)
+
+        print(f"\nREWRITTEN QUERY:")
+        print(rewritten_query)
+
+        print(f"\nRAW MENU RESULTS:")
+        for result in menu_results:
+            print(f"score={result.get('score')}")
+            print(result["text"])
+            print()
+
+        print(f"\nFILTERED MENU RESULTS:")
+        for result in filtered_menu:
+            print(f"score={result.get('score')}")
+            print(result["text"])
+            print()
+
+        print(f"\nRAW INFO RESULTS:")
+        for result in info_results:
+            print(f"score={result.get('score')}")
+            print(result["text"])
+            print()
+
+        print(f"\nFILTERED INFO RESULTS:")
+        for result in filtered_info:
+            print(f"score={result.get('score')}")
+            print(result["text"])
+            print()
+    
 
     def validate_question(self, question: str) -> str:
         """Validate the customer question and check that the question is valid"""
@@ -437,15 +488,29 @@ class MingHouseAssistant:
                 route = "menu"
             elif self.active_info_topic:
                 route = "information"
-
+        
         menu_results, info_results = self.retrieve_context(retrieval_query, route)
 
-        menu_results, info_results = self.filter_context(menu_results, info_results)
+        # self.debug_results(question, menu_results)
+        # self.debug_results(question, info_results)
 
-        self.update_conversation_state(menu_results, is_follow_up)
+        filtered_menu_results, filtered_info_results = self.filter_context(menu_results, info_results)
 
-        menu_context, information_context = self.format_contexts(menu_results, info_results)
+        self.debug_query(question=question,
+            followup=is_follow_up,
+            active_menu=self.active_menu_item,
+            active_topic=self.active_info_topic,
+            route=route,
+            rewritten_query=retrieval_query,
+            menu_results=menu_results,
+            filtered_menu=filtered_menu_results,
+            info_results=info_results,
+            filtered_info=filtered_info_results)
+        
+        self.update_conversation_state(filtered_menu_results, is_follow_up)
 
+        menu_context, information_context = self.format_contexts(filtered_menu_results, filtered_info_results)
+        
         model_input = self.build_model_input(cleaned_question, menu_context, information_context, is_follow_up)
 
         answer = self.generate_answer(model_input)

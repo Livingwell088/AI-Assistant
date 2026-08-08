@@ -1,0 +1,278 @@
+Running current...
+
+Hello from Ming House AI Assistant!
+Type 'Exit' to quit and close the assistant.
+Type 'reset' to start a new conversation.
+Customer: Can I order over the phone?
+
+--- Can I order over the phone? ---
+
+FOLLOW-UP:
+False
+
+ACTIVE MENU ITEM:
+None
+
+ACTIVE INFORMATION TOPIC:
+None
+
+ROUTE:
+info
+
+ORIGINAL QUERY:
+Can I order over the phone?
+
+REWRITTEN QUERY:
+Can I order over the phone?
+
+RAW MENU RESULTS:
+
+FILTERED MENU RESULTS:
+
+RAW INFO RESULTS:
+score=0.6939302
+Source: faq
+Topic: phone_ordering
+Title: Can I order over the phone?
+Text: Ming House phone ordering information.
+Question: Can I order over the phone?
+Answer: Yes. Customers may place orders directly over the phone.
+
+score=0.49150649999999996
+Source: faq
+Topic: online_ordering
+Title: Can I order online?
+Text: Ming House online ordering information.
+Question: Can I order online?
+Answer: Yes. Online ordering is currently available through DoorDash.
+
+score=0.48443174
+Source: faq
+Topic: scheduled_orders
+Title: Can I schedule an order for later?
+Text: Ming House scheduled orders information.
+Question: Can I schedule an order for later?
+Answer: Scheduled orders may be available, particularly for larger orders. Please call the restaurant to arrange one.
+
+score=0.43454539999999997
+Source: restaurant_info
+Topic: online_ordering
+Title: Online Ordering
+Text: Ming House Online Ordering:
+provider: DoorDash, url: https://www.doordash.com/store/ming-house-31558607/
+
+
+FILTERED INFO RESULTS:
+score=0.6939302
+Source: faq
+Topic: phone_ordering
+Title: Can I order over the phone?
+Text: Ming House phone ordering information.
+Question: Can I order over the phone?
+Answer: Yes. Customers may place orders directly over the phone.
+
+Assistant: Yes, you can order over the phone at Ming House.
+
+
+Customer: What is the number?
+
+--- What is the number? ---
+
+FOLLOW-UP:
+False
+
+ACTIVE MENU ITEM:
+None
+
+ACTIVE INFORMATION TOPIC:
+None
+
+ROUTE:
+info
+
+ORIGINAL QUERY:
+What is the number?
+
+REWRITTEN QUERY:
+What is the number?
+
+RAW MENU RESULTS:
+
+FILTERED MENU RESULTS:
+
+RAW INFO RESULTS:
+score=0.34882559999999996
+Source: restaurant_info
+Topic: phone
+Title: Phone
+Text: Ming House Phone:
+508-756-6888
+
+score=0.2390774
+Source: restaurant_info
+Topic: address
+Title: Address
+Text: Ming House Address:
+217A Chandler St, Worcester, MA 01609
+
+score=0.2156806
+Source: restaurant_info
+Topic: online_ordering
+Title: Online Ordering
+Text: Ming House Online Ordering:
+provider: DoorDash, url: https://www.doordash.com/store/ming-house-31558607/
+
+score=0.20703629999999995
+Source: faq
+Topic: phone_ordering
+Title: Can I order over the phone?
+Text: Ming House phone ordering information.
+Question: Can I order over the phone?
+Answer: Yes. Customers may place orders directly over the phone.
+
+
+FILTERED INFO RESULTS:
+score=0.34882559999999996
+Source: restaurant_info
+Topic: phone
+Title: Phone
+Text: Ming House Phone:
+508-756-6888
+
+score=0.2390774
+Source: restaurant_info
+Topic: address
+Title: Address
+Text: Ming House Address:
+217A Chandler St, Worcester, MA 01609
+
+score=0.2156806
+Source: restaurant_info
+Topic: online_ordering
+Title: Online Ordering
+Text: Ming House Online Ordering:
+provider: DoorDash, url: https://www.doordash.com/store/ming-house-31558607/
+
+score=0.20703629999999995
+Source: faq
+Topic: phone_ordering
+Title: Can I order over the phone?
+Text: Ming House phone ordering information.
+Question: Can I order over the phone?
+Answer: Yes. Customers may place orders directly over the phone.
+
+Assistant: The phone number for Ming House is 508-756-6888.
+
+
+Customer: What time do you close tonight?
+
+--- What time do you close tonight? ---
+
+FOLLOW-UP:
+False
+
+ACTIVE MENU ITEM:
+None
+
+ACTIVE INFORMATION TOPIC:
+None
+
+ROUTE:
+info
+
+ORIGINAL QUERY:
+What time do you close tonight?
+
+REWRITTEN QUERY:
+What time do you close tonight?
+
+RAW MENU RESULTS:
+
+FILTERED MENU RESULTS:
+
+RAW INFO RESULTS:
+score=0.39781195
+Source: hours
+Topic: regular_hours
+Title: Regular Business Hours
+Text: Ming House regular opening and closing hours:
+Sunday: We open at 12:00 Noon and close at 10:30 PM
+Monday: We open at 11:00 AM and close at 10:30 PM
+Tuesday: We open at 11:00 AM and close at 10:30 PM
+Wednesday: We open at 11:00 AM and close at 10:30 PM
+Thursday: We open at 11:00 AM and close at 10:30 PM
+Friday: We open at 11:00 AM and close at 11:00 PM
+Saturday: We open at 11:00 AM and close at 11:00 PM
+
+score=0.35143899999999995
+Source: hours
+Topic: holiday_hours
+Title: Holiday Hours
+Text: Ming House holiday opening and closing hours:
+Thanksgiving: Closed
+Christmas Eve: Normal hours
+Christmas Day: Normal hours
+New Year's Eve: Normal hours
+New Year's Day: Normal hours
+Other holidays: Normal hours unless otherwise announced
+
+score=0.24728762999999998
+Source: faq
+Topic: pickup_time
+Title: How long does pickup usually take?
+Text: Ming House pickup time information.
+Question: How long does pickup usually take?
+Answer: Pickup orders usually take approximately 10 to 15 minutes.
+
+score=0.24484300000000003
+Source: restaurant_info
+Topic: phone
+Title: Phone
+Text: Ming House Phone:
+508-756-6888
+
+
+FILTERED INFO RESULTS:
+score=0.39781195
+Source: hours
+Topic: regular_hours
+Title: Regular Business Hours
+Text: Ming House regular opening and closing hours:
+Sunday: We open at 12:00 Noon and close at 10:30 PM
+Monday: We open at 11:00 AM and close at 10:30 PM
+Tuesday: We open at 11:00 AM and close at 10:30 PM
+Wednesday: We open at 11:00 AM and close at 10:30 PM
+Thursday: We open at 11:00 AM and close at 10:30 PM
+Friday: We open at 11:00 AM and close at 11:00 PM
+Saturday: We open at 11:00 AM and close at 11:00 PM
+
+score=0.35143899999999995
+Source: hours
+Topic: holiday_hours
+Title: Holiday Hours
+Text: Ming House holiday opening and closing hours:
+Thanksgiving: Closed
+Christmas Eve: Normal hours
+Christmas Day: Normal hours
+New Year's Eve: Normal hours
+New Year's Day: Normal hours
+Other holidays: Normal hours unless otherwise announced
+
+score=0.24728762999999998
+Source: faq
+Topic: pickup_time
+Title: How long does pickup usually take?
+Text: Ming House pickup time information.
+Question: How long does pickup usually take?
+Answer: Pickup orders usually take approximately 10 to 15 minutes.
+
+score=0.24484300000000003
+Source: restaurant_info
+Topic: phone
+Title: Phone
+Text: Ming House Phone:
+508-756-6888
+
+Assistant: Ming House closes tonight at 10:30 PM. If today is Friday or Saturday, the closing time is 11:00 PM. If you need any further assistance, feel free to ask!
+
+

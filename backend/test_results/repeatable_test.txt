@@ -1,0 +1,1277 @@
+Running repeatable_test...
+
+Hello from Ming House AI Assistant!
+Type 'Exit' to quit and close the assistant.
+Type 'reset' to start a new conversation.
+Customer: Do you have General Tso's Chicken?
+
+--- Do you have General Tso's Chicken? ---
+
+FOLLOW-UP:
+False
+
+ACTIVE MENU ITEM:
+None
+
+ACTIVE INFORMATION TOPIC:
+None
+
+ROUTE:
+menu
+
+ORIGINAL QUERY:
+Do you have General Tso's Chicken?
+
+REWRITTEN QUERY:
+Do you have General Tso's Chicken?
+
+RAW MENU RESULTS:
+score=0.6097743
+Menu number: S10
+Name: General Tsos Chicken
+Category: Chefs Specialties
+Spicy: Yes
+Available sizes and prices:
+- Price: $13.85
+
+score=0.5909418
+Menu number: L20
+Name: General Tsos Chicken
+Category: Lunch Special
+Spicy: Yes
+Available sizes and prices:
+- Price: $10.25
+
+score=0.5732725599999999
+Menu number: C17
+Name: General Tsos Chicken
+Category: Special Combination Plates
+Spicy: Yes
+Available sizes and prices:
+- Price: $11.95
+
+score=0.5528122200000001
+Menu number: D1
+Name: General Tsos Chicken: Crab Rangoons: Chicken Wings
+Category: All Day Special
+Spicy: Yes
+Available sizes and prices:
+- Price: $12.65
+
+score=0.54431388
+Menu number: D5
+Name: General Tsos Chicken: Egg Roll: Crab Rangoon
+Category: All Day Special
+Spicy: Yes
+Available sizes and prices:
+- Price: $12.65
+
+
+FILTERED MENU RESULTS:
+score=0.6097743
+Menu number: S10
+Name: General Tsos Chicken
+Category: Chefs Specialties
+Spicy: Yes
+Available sizes and prices:
+- Price: $13.85
+
+score=0.5909418
+Menu number: L20
+Name: General Tsos Chicken
+Category: Lunch Special
+Spicy: Yes
+Available sizes and prices:
+- Price: $10.25
+
+score=0.5732725599999999
+Menu number: C17
+Name: General Tsos Chicken
+Category: Special Combination Plates
+Spicy: Yes
+Available sizes and prices:
+- Price: $11.95
+
+score=0.5528122200000001
+Menu number: D1
+Name: General Tsos Chicken: Crab Rangoons: Chicken Wings
+Category: All Day Special
+Spicy: Yes
+Available sizes and prices:
+- Price: $12.65
+
+score=0.54431388
+Menu number: D5
+Name: General Tsos Chicken: Egg Roll: Crab Rangoon
+Category: All Day Special
+Spicy: Yes
+Available sizes and prices:
+- Price: $12.65
+
+
+RAW INFO RESULTS:
+
+FILTERED INFO RESULTS:
+Assistant: Yes, Ming House offers General Tsos Chicken in several options:
+
+- S10. General Tsos Chicken (Chef's Specialties) for $13.85
+- L20. General Tsos Chicken (Lunch Special) for $10.25, served with pork fried rice and a choice of one egg roll or one can of soda
+- C17. General Tsos Chicken (Special Combination Plates) for $11.95, served with pork fried rice and one egg roll
+- D1. General Tsos Chicken with Crab Rangoons and Chicken Wings (All Day Special) for $12.65
+- D5. General Tsos Chicken with Egg Roll and Crab Rangoon (All Day Special) for $12.65
+
+If you'd like, I can help you choose the best option for your preferences.
+
+
+Customer: What shrimp dishes do you have?
+
+--- What shrimp dishes do you have? ---
+
+FOLLOW-UP:
+False
+
+ACTIVE MENU ITEM:
+{'number': 'S10', 'name': 'General Tsos Chicken', 'category': 'Chefs Specialties'}
+
+ACTIVE INFORMATION TOPIC:
+None
+
+ROUTE:
+menu
+
+ORIGINAL QUERY:
+What shrimp dishes do you have?
+
+REWRITTEN QUERY:
+What shrimp dishes do you have?
+
+RAW MENU RESULTS:
+score=0.55910408
+Menu number: 95
+Name: Shrimp w. Cashew Nuts
+Category: Shrimp
+Spicy: No
+Available sizes and prices:
+- Price: $14.75
+
+score=0.55579484
+Menu number: 91
+Name: Shrimp w. Mixed Vegetable
+Category: Shrimp
+Spicy: No
+Available sizes and prices:
+- (Pt): $10.45
+- (Qt): $14.75
+
+score=0.55116707
+Menu number: 89
+Name: Shrimp w. Snow Peas
+Category: Shrimp
+Spicy: No
+Available sizes and prices:
+- (Pt): $10.45
+- (Qt): $14.75
+
+score=0.54910517
+Menu number: 92
+Name: Shrimp w. Garlic Sauce
+Category: Shrimp
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.75
+
+score=0.5482265
+Menu number: 87
+Name: Shrimp w. Lobster Sauce
+Category: Shrimp
+Spicy: No
+Available sizes and prices:
+- (Pt): $10.45
+- (Qt): $14.75
+
+
+FILTERED MENU RESULTS:
+score=0.55910408
+Menu number: 95
+Name: Shrimp w. Cashew Nuts
+Category: Shrimp
+Spicy: No
+Available sizes and prices:
+- Price: $14.75
+
+score=0.55579484
+Menu number: 91
+Name: Shrimp w. Mixed Vegetable
+Category: Shrimp
+Spicy: No
+Available sizes and prices:
+- (Pt): $10.45
+- (Qt): $14.75
+
+score=0.55116707
+Menu number: 89
+Name: Shrimp w. Snow Peas
+Category: Shrimp
+Spicy: No
+Available sizes and prices:
+- (Pt): $10.45
+- (Qt): $14.75
+
+score=0.54910517
+Menu number: 92
+Name: Shrimp w. Garlic Sauce
+Category: Shrimp
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.75
+
+score=0.5482265
+Menu number: 87
+Name: Shrimp w. Lobster Sauce
+Category: Shrimp
+Spicy: No
+Available sizes and prices:
+- (Pt): $10.45
+- (Qt): $14.75
+
+
+RAW INFO RESULTS:
+
+FILTERED INFO RESULTS:
+Assistant: Ming House offers the following shrimp dishes:
+
+- 95. Shrimp w. Cashew Nuts — $14.75
+- 91. Shrimp w. Mixed Vegetable
+  - Pint: $10.45
+  - Quart: $14.75
+- 89. Shrimp w. Snow Peas
+  - Pint: $10.45
+  - Quart: $14.75
+- 92. Shrimp w. Garlic Sauce (spicy) — $14.75
+- 87. Shrimp w. Lobster Sauce
+  - Pint: $10.45
+  - Quart: $14.75
+
+Let me know if you want details about any of these dishes!
+
+
+Customer: What time do you close on Friday?
+
+--- What time do you close on Friday? ---
+
+FOLLOW-UP:
+False
+
+ACTIVE MENU ITEM:
+{'number': '95', 'name': 'Shrimp w. Cashew Nuts', 'category': 'Shrimp'}
+
+ACTIVE INFORMATION TOPIC:
+None
+
+ROUTE:
+info
+
+ORIGINAL QUERY:
+What time do you close on Friday?
+
+REWRITTEN QUERY:
+What time do you close on Friday?
+
+RAW MENU RESULTS:
+
+FILTERED MENU RESULTS:
+
+RAW INFO RESULTS:
+score=0.3722999
+Source: hours
+Topic: regular_hours
+Title: Regular Business Hours
+Text: Ming House regular opening and closing hours:
+Sunday: We open at 12:00 Noon and close at 10:30 PM
+Monday: We open at 11:00 AM and close at 10:30 PM
+Tuesday: We open at 11:00 AM and close at 10:30 PM
+Wednesday: We open at 11:00 AM and close at 10:30 PM
+Thursday: We open at 11:00 AM and close at 10:30 PM
+Friday: We open at 11:00 AM and close at 11:00 PM
+Saturday: We open at 11:00 AM and close at 11:00 PM
+
+score=0.29825310000000005
+Source: hours
+Topic: holiday_hours
+Title: Holiday Hours
+Text: Ming House holiday opening and closing hours:
+Thanksgiving: Closed
+Christmas Eve: Normal hours
+Christmas Day: Normal hours
+New Year's Eve: Normal hours
+New Year's Day: Normal hours
+Other holidays: Normal hours unless otherwise announced
+
+score=0.23432160000000002
+Source: faq
+Topic: scheduled_orders
+Title: Can I schedule an order for later?
+Text: Ming House scheduled orders information.
+Question: Can I schedule an order for later?
+Answer: Scheduled orders may be available, particularly for larger orders. Please call the restaurant to arrange one.
+
+score=0.2184756
+Source: restaurant_info
+Topic: phone
+Title: Phone
+Text: Ming House Phone:
+508-756-6888
+
+
+FILTERED INFO RESULTS:
+score=0.3722999
+Source: hours
+Topic: regular_hours
+Title: Regular Business Hours
+Text: Ming House regular opening and closing hours:
+Sunday: We open at 12:00 Noon and close at 10:30 PM
+Monday: We open at 11:00 AM and close at 10:30 PM
+Tuesday: We open at 11:00 AM and close at 10:30 PM
+Wednesday: We open at 11:00 AM and close at 10:30 PM
+Thursday: We open at 11:00 AM and close at 10:30 PM
+Friday: We open at 11:00 AM and close at 11:00 PM
+Saturday: We open at 11:00 AM and close at 11:00 PM
+
+score=0.29825310000000005
+Source: hours
+Topic: holiday_hours
+Title: Holiday Hours
+Text: Ming House holiday opening and closing hours:
+Thanksgiving: Closed
+Christmas Eve: Normal hours
+Christmas Day: Normal hours
+New Year's Eve: Normal hours
+New Year's Day: Normal hours
+Other holidays: Normal hours unless otherwise announced
+
+score=0.23432160000000002
+Source: faq
+Topic: scheduled_orders
+Title: Can I schedule an order for later?
+Text: Ming House scheduled orders information.
+Question: Can I schedule an order for later?
+Answer: Scheduled orders may be available, particularly for larger orders. Please call the restaurant to arrange one.
+
+score=0.2184756
+Source: restaurant_info
+Topic: phone
+Title: Phone
+Text: Ming House Phone:
+508-756-6888
+
+Assistant: Ming House closes at 11:00 PM on Fridays. If you have any other questions, feel free to ask!
+
+
+Customer: Can I order over the phone?
+
+--- Can I order over the phone? ---
+
+FOLLOW-UP:
+False
+
+ACTIVE MENU ITEM:
+{'number': '95', 'name': 'Shrimp w. Cashew Nuts', 'category': 'Shrimp'}
+
+ACTIVE INFORMATION TOPIC:
+None
+
+ROUTE:
+info
+
+ORIGINAL QUERY:
+Can I order over the phone?
+
+REWRITTEN QUERY:
+Can I order over the phone?
+
+RAW MENU RESULTS:
+
+FILTERED MENU RESULTS:
+
+RAW INFO RESULTS:
+score=0.6939422
+Source: faq
+Topic: phone_ordering
+Title: Can I order over the phone?
+Text: Ming House phone ordering information.
+Question: Can I order over the phone?
+Answer: Yes. Customers may place orders directly over the phone.
+
+score=0.4915404
+Source: faq
+Topic: online_ordering
+Title: Can I order online?
+Text: Ming House online ordering information.
+Question: Can I order online?
+Answer: Yes. Online ordering is currently available through DoorDash.
+
+score=0.48446829999999996
+Source: faq
+Topic: scheduled_orders
+Title: Can I schedule an order for later?
+Text: Ming House scheduled orders information.
+Question: Can I schedule an order for later?
+Answer: Scheduled orders may be available, particularly for larger orders. Please call the restaurant to arrange one.
+
+score=0.43458070000000004
+Source: restaurant_info
+Topic: online_ordering
+Title: Online Ordering
+Text: Ming House Online Ordering:
+provider: DoorDash, url: https://www.doordash.com/store/ming-house-31558607/
+
+
+FILTERED INFO RESULTS:
+score=0.6939422
+Source: faq
+Topic: phone_ordering
+Title: Can I order over the phone?
+Text: Ming House phone ordering information.
+Question: Can I order over the phone?
+Answer: Yes. Customers may place orders directly over the phone.
+
+Assistant: Yes, you can order over the phone at Ming House.
+
+
+Customer: Can I order Sesame Chicken online?
+
+--- Can I order Sesame Chicken online? ---
+
+FOLLOW-UP:
+False
+
+ACTIVE MENU ITEM:
+{'number': '95', 'name': 'Shrimp w. Cashew Nuts', 'category': 'Shrimp'}
+
+ACTIVE INFORMATION TOPIC:
+None
+
+ROUTE:
+both
+
+ORIGINAL QUERY:
+Can I order Sesame Chicken online?
+
+REWRITTEN QUERY:
+Can I order Sesame Chicken online?
+
+RAW MENU RESULTS:
+score=0.6116234700000001
+Menu number: S7
+Name: Sesame Chicken
+Category: Chefs Specialties
+Spicy: No
+Available sizes and prices:
+- Price: $13.85
+
+score=0.5965811599999999
+Menu number: L22
+Name: Sesame Chicken
+Category: Lunch Special
+Spicy: No
+Available sizes and prices:
+- Price: $10.25
+
+score=0.58726758
+Menu number: E7
+Name: Sesame Chicken: Chicken Wings
+Category: All Day Special
+Spicy: No
+Available sizes and prices:
+- Price: $10.85
+
+score=0.5768490399999999
+Menu number: C16
+Name: Sesame Chicken
+Category: Special Combination Plates
+Spicy: No
+Available sizes and prices:
+- Price: $11.95
+
+score=0.55195683
+Menu number: D2
+Name: Sesame Chicken: B.B.Q Chicken Wings: Chicken Finger
+Category: All Day Special
+Spicy: No
+Available sizes and prices:
+- Price: $12.65
+
+
+FILTERED MENU RESULTS:
+score=0.6116234700000001
+Menu number: S7
+Name: Sesame Chicken
+Category: Chefs Specialties
+Spicy: No
+Available sizes and prices:
+- Price: $13.85
+
+score=0.5965811599999999
+Menu number: L22
+Name: Sesame Chicken
+Category: Lunch Special
+Spicy: No
+Available sizes and prices:
+- Price: $10.25
+
+score=0.58726758
+Menu number: E7
+Name: Sesame Chicken: Chicken Wings
+Category: All Day Special
+Spicy: No
+Available sizes and prices:
+- Price: $10.85
+
+score=0.5768490399999999
+Menu number: C16
+Name: Sesame Chicken
+Category: Special Combination Plates
+Spicy: No
+Available sizes and prices:
+- Price: $11.95
+
+score=0.55195683
+Menu number: D2
+Name: Sesame Chicken: B.B.Q Chicken Wings: Chicken Finger
+Category: All Day Special
+Spicy: No
+Available sizes and prices:
+- Price: $12.65
+
+
+RAW INFO RESULTS:
+score=0.5290773
+Source: faq
+Topic: online_ordering
+Title: Can I order online?
+Text: Ming House online ordering information.
+Question: Can I order online?
+Answer: Yes. Online ordering is currently available through DoorDash.
+
+score=0.51773047
+Source: restaurant_info
+Topic: online_ordering
+Title: Online Ordering
+Text: Ming House Online Ordering:
+provider: DoorDash, url: https://www.doordash.com/store/ming-house-31558607/
+
+score=0.43508416000000005
+Source: faq
+Topic: phone_ordering
+Title: Can I order over the phone?
+Text: Ming House phone ordering information.
+Question: Can I order over the phone?
+Answer: Yes. Customers may place orders directly over the phone.
+
+score=0.42662049999999996
+Source: faq
+Topic: scheduled_orders
+Title: Can I schedule an order for later?
+Text: Ming House scheduled orders information.
+Question: Can I schedule an order for later?
+Answer: Scheduled orders may be available, particularly for larger orders. Please call the restaurant to arrange one.
+
+
+FILTERED INFO RESULTS:
+score=0.5290773
+Source: faq
+Topic: online_ordering
+Title: Can I order online?
+Text: Ming House online ordering information.
+Question: Can I order online?
+Answer: Yes. Online ordering is currently available through DoorDash.
+
+score=0.51773047
+Source: restaurant_info
+Topic: online_ordering
+Title: Online Ordering
+Text: Ming House Online Ordering:
+provider: DoorDash, url: https://www.doordash.com/store/ming-house-31558607/
+
+score=0.43508416000000005
+Source: faq
+Topic: phone_ordering
+Title: Can I order over the phone?
+Text: Ming House phone ordering information.
+Question: Can I order over the phone?
+Answer: Yes. Customers may place orders directly over the phone.
+
+score=0.42662049999999996
+Source: faq
+Topic: scheduled_orders
+Title: Can I schedule an order for later?
+Text: Ming House scheduled orders information.
+Question: Can I schedule an order for later?
+Answer: Scheduled orders may be available, particularly for larger orders. Please call the restaurant to arrange one.
+
+Assistant: Yes, you can order Sesame Chicken online from Ming House through DoorDash. The Sesame Chicken is available in several options:
+
+-  S7. Sesame Chicken (Chef's Specialties) - $13.85
+-  L22. Sesame Chicken (Lunch Special) - $10.25, served with pork fried rice and choice of one egg roll or one can of soda
+-  C16. Sesame Chicken (Special Combination Plates) - $11.95, served with pork fried rice and one egg roll
+
+You can place your order online via DoorDash at https://www.doordash.com/store/ming-house-31558607/.
+
+
+Customer: I'm looking for something spicy. What do you recommend?
+
+--- I'm looking for something spicy. What do you recommend? ---
+
+FOLLOW-UP:
+False
+
+ACTIVE MENU ITEM:
+{'number': 'S7', 'name': 'Sesame Chicken', 'category': 'Chefs Specialties'}
+
+ACTIVE INFORMATION TOPIC:
+None
+
+ROUTE:
+menu
+
+ORIGINAL QUERY:
+I'm looking for something spicy. What do you recommend?
+
+REWRITTEN QUERY:
+I'm looking for something spicy. What do you recommend?
+
+RAW MENU RESULTS:
+score=0.38492733
+Menu number: 82
+Name: Hot & Spicy Beef
+Category: Beef
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.75
+
+score=0.36976220000000004
+Menu number: C15
+Name: Hot & Spicy Chicken
+Category: Special Combination Plates
+Spicy: Yes
+Available sizes and prices:
+- Price: $11.95
+
+score=0.36819900000000005
+Menu number: S6
+Name: Beef w. Orange Flavor
+Category: Chefs Specialties
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.85
+
+score=0.35970616
+Menu number: L26
+Name: Hot & Spicy Chicken or Beef
+Category: Lunch Special
+Spicy: Yes
+Available sizes and prices:
+- (Chicken): $10.25
+- (Beef): $10.25
+
+score=0.35626846999999995
+Menu number: 68
+Name: Hot & Spicy Chicken
+Category: Poultry
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.45
+
+
+FILTERED MENU RESULTS:
+score=0.38492733
+Menu number: 82
+Name: Hot & Spicy Beef
+Category: Beef
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.75
+
+score=0.36976220000000004
+Menu number: C15
+Name: Hot & Spicy Chicken
+Category: Special Combination Plates
+Spicy: Yes
+Available sizes and prices:
+- Price: $11.95
+
+score=0.36819900000000005
+Menu number: S6
+Name: Beef w. Orange Flavor
+Category: Chefs Specialties
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.85
+
+score=0.35970616
+Menu number: L26
+Name: Hot & Spicy Chicken or Beef
+Category: Lunch Special
+Spicy: Yes
+Available sizes and prices:
+- (Chicken): $10.25
+- (Beef): $10.25
+
+score=0.35626846999999995
+Menu number: 68
+Name: Hot & Spicy Chicken
+Category: Poultry
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.45
+
+
+RAW INFO RESULTS:
+
+FILTERED INFO RESULTS:
+Assistant: For something spicy at Ming House, here are some recommendations from different categories:
+
+- 82. Hot & Spicy Beef (Beef) - $14.75
+- C15. Hot & Spicy Chicken (Special Combination Plates) - $11.95, served with pork fried rice and one egg roll
+- S6. Beef w. Orange Flavor (Chefs Specialties) - $14.85
+- L26. Hot & Spicy Chicken or Beef (Lunch Special) - Chicken or Beef for $10.25 each, served with pork fried rice and a choice of one egg roll or one can of soda
+- 68. Hot & Spicy Chicken (Poultry) - $14.45, served with a side of white rice
+
+If you want me to help narrow it down based on your preferences or meal time, please let me know!
+
+
+Customer: Do you sell pizza?
+
+--- Do you sell pizza? ---
+
+FOLLOW-UP:
+False
+
+ACTIVE MENU ITEM:
+{'number': '82', 'name': 'Hot & Spicy Beef', 'category': 'Beef'}
+
+ACTIVE INFORMATION TOPIC:
+None
+
+ROUTE:
+both
+
+ORIGINAL QUERY:
+Do you sell pizza?
+
+REWRITTEN QUERY:
+Do you sell pizza?
+
+RAW MENU RESULTS:
+score=0.29369140000000005
+Menu number: S9
+Name: Triple Delight w. Garlic Sauce
+Category: Chefs Specialties
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.35
+
+score=0.29368209999999995
+Menu number: O1
+Name: Fortune Cookies
+Category: Other
+Spicy: No
+Available sizes and prices:
+- (6 Per Bag): $1.50
+
+score=0.29259895999999996
+Menu number: 113
+Name: Eggplant w. Garlic Sauce
+Category: Vegetable
+Spicy: Yes
+Available sizes and prices:
+- Price: $10.35
+
+score=0.27751519999999996
+Menu number: S4
+Name: Triple Delight
+Category: Chefs Specialties
+Spicy: No
+Available sizes and prices:
+- Price: $14.85
+
+score=0.2765801
+Menu number: S5
+Name: Dragon & Pheonix
+Category: Chefs Specialties
+Spicy: No
+Available sizes and prices:
+- Price: $14.35
+
+
+FILTERED MENU RESULTS:
+score=0.29369140000000005
+Menu number: S9
+Name: Triple Delight w. Garlic Sauce
+Category: Chefs Specialties
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.35
+
+score=0.29368209999999995
+Menu number: O1
+Name: Fortune Cookies
+Category: Other
+Spicy: No
+Available sizes and prices:
+- (6 Per Bag): $1.50
+
+score=0.29259895999999996
+Menu number: 113
+Name: Eggplant w. Garlic Sauce
+Category: Vegetable
+Spicy: Yes
+Available sizes and prices:
+- Price: $10.35
+
+score=0.27751519999999996
+Menu number: S4
+Name: Triple Delight
+Category: Chefs Specialties
+Spicy: No
+Available sizes and prices:
+- Price: $14.85
+
+score=0.2765801
+Menu number: S5
+Name: Dragon & Pheonix
+Category: Chefs Specialties
+Spicy: No
+Available sizes and prices:
+- Price: $14.35
+
+
+RAW INFO RESULTS:
+score=0.32123106999999995
+Source: faq
+Topic: delivery
+Title: Do you deliver?
+Text: Ming House delivery information.
+Question: Do you deliver?
+Answer: Yes, we deliver to most locations in Worcester within approximately 4 miles.
+
+score=0.31772005999999997
+Source: faq
+Topic: service_options
+Title: Is your restaurant dine-in or takeout only?
+Text: Ming House service options information.
+Question: Is your restaurant dine-in or takeout only?
+Answer: We offer dine-in, pickup, delivery, party orders, catering, and ordering through DoorDash.
+
+score=0.2951958
+Source: restaurant_info
+Topic: online_ordering
+Title: Online Ordering
+Text: Ming House Online Ordering:
+provider: DoorDash, url: https://www.doordash.com/store/ming-house-31558607/
+
+score=0.27041817
+Source: faq
+Topic: online_ordering
+Title: Can I order online?
+Text: Ming House online ordering information.
+Question: Can I order online?
+Answer: Yes. Online ordering is currently available through DoorDash.
+
+
+FILTERED INFO RESULTS:
+score=0.32123106999999995
+Source: faq
+Topic: delivery
+Title: Do you deliver?
+Text: Ming House delivery information.
+Question: Do you deliver?
+Answer: Yes, we deliver to most locations in Worcester within approximately 4 miles.
+
+score=0.31772005999999997
+Source: faq
+Topic: service_options
+Title: Is your restaurant dine-in or takeout only?
+Text: Ming House service options information.
+Question: Is your restaurant dine-in or takeout only?
+Answer: We offer dine-in, pickup, delivery, party orders, catering, and ordering through DoorDash.
+
+score=0.2951958
+Source: restaurant_info
+Topic: online_ordering
+Title: Online Ordering
+Text: Ming House Online Ordering:
+provider: DoorDash, url: https://www.doordash.com/store/ming-house-31558607/
+
+score=0.27041817
+Source: faq
+Topic: online_ordering
+Title: Can I order online?
+Text: Ming House online ordering information.
+Question: Can I order online?
+Answer: Yes. Online ordering is currently available through DoorDash.
+
+Assistant: Ming House does not sell pizza. The menu focuses on Chinese cuisine specialties and does not list any pizza items. If you are looking for something specific from the menu, I would be happy to help with recommendations.
+
+
+Customer: What's your phone number?
+
+--- What's your phone number? ---
+
+FOLLOW-UP:
+False
+
+ACTIVE MENU ITEM:
+{'number': 'S9', 'name': 'Triple Delight w. Garlic Sauce', 'category': 'Chefs Specialties'}
+
+ACTIVE INFORMATION TOPIC:
+None
+
+ROUTE:
+info
+
+ORIGINAL QUERY:
+What's your phone number?
+
+REWRITTEN QUERY:
+What's your phone number?
+
+RAW MENU RESULTS:
+
+FILTERED MENU RESULTS:
+
+RAW INFO RESULTS:
+score=0.46459399999999995
+Source: restaurant_info
+Topic: phone
+Title: Phone
+Text: Ming House Phone:
+508-756-6888
+
+score=0.35659355000000004
+Source: faq
+Topic: phone_ordering
+Title: Can I order over the phone?
+Text: Ming House phone ordering information.
+Question: Can I order over the phone?
+Answer: Yes. Customers may place orders directly over the phone.
+
+score=0.3124285
+Source: restaurant_info
+Topic: address
+Title: Address
+Text: Ming House Address:
+217A Chandler St, Worcester, MA 01609
+
+score=0.23596649999999997
+Source: hours
+Topic: regular_hours
+Title: Regular Business Hours
+Text: Ming House regular opening and closing hours:
+Sunday: We open at 12:00 Noon and close at 10:30 PM
+Monday: We open at 11:00 AM and close at 10:30 PM
+Tuesday: We open at 11:00 AM and close at 10:30 PM
+Wednesday: We open at 11:00 AM and close at 10:30 PM
+Thursday: We open at 11:00 AM and close at 10:30 PM
+Friday: We open at 11:00 AM and close at 11:00 PM
+Saturday: We open at 11:00 AM and close at 11:00 PM
+
+
+FILTERED INFO RESULTS:
+score=0.46459399999999995
+Source: restaurant_info
+Topic: phone
+Title: Phone
+Text: Ming House Phone:
+508-756-6888
+
+score=0.35659355000000004
+Source: faq
+Topic: phone_ordering
+Title: Can I order over the phone?
+Text: Ming House phone ordering information.
+Question: Can I order over the phone?
+Answer: Yes. Customers may place orders directly over the phone.
+
+score=0.3124285
+Source: restaurant_info
+Topic: address
+Title: Address
+Text: Ming House Address:
+217A Chandler St, Worcester, MA 01609
+
+Assistant: Ming House's phone number is 508-756-6888. You can call this number to place orders or for any inquiries.
+
+
+Customer: Can you deliver to me?
+
+--- Can you deliver to me? ---
+
+FOLLOW-UP:
+False
+
+ACTIVE MENU ITEM:
+{'number': 'S9', 'name': 'Triple Delight w. Garlic Sauce', 'category': 'Chefs Specialties'}
+
+ACTIVE INFORMATION TOPIC:
+None
+
+ROUTE:
+info
+
+ORIGINAL QUERY:
+Can you deliver to me?
+
+REWRITTEN QUERY:
+Can you deliver to me?
+
+RAW MENU RESULTS:
+
+FILTERED MENU RESULTS:
+
+RAW INFO RESULTS:
+score=0.45552813999999997
+Source: faq
+Topic: delivery
+Title: Do you deliver?
+Text: Ming House delivery information.
+Question: Do you deliver?
+Answer: Yes, we deliver to most locations in Worcester within approximately 4 miles.
+
+score=0.3811605
+Source: faq
+Topic: delivery
+Title: Is there a delivery fee?
+Text: Ming House delivery information.
+Question: Is there a delivery fee?
+Answer: The delivery fee is usually $2.00, but it may vary depending on distance, weather, or holidays.
+
+score=0.35053396000000003
+Source: faq
+Topic: online_ordering
+Title: Can I order online?
+Text: Ming House online ordering information.
+Question: Can I order online?
+Answer: Yes. Online ordering is currently available through DoorDash.
+
+score=0.32954779999999995
+Source: restaurant_info
+Topic: delivery_radius
+Title: Delivery Radius
+Text: Ming House Delivery Radius:
+Most locations in Worcester within approximately 4 miles. The delivery fee may vary.
+
+
+FILTERED INFO RESULTS:
+score=0.45552813999999997
+Source: faq
+Topic: delivery
+Title: Do you deliver?
+Text: Ming House delivery information.
+Question: Do you deliver?
+Answer: Yes, we deliver to most locations in Worcester within approximately 4 miles.
+
+score=0.3811605
+Source: faq
+Topic: delivery
+Title: Is there a delivery fee?
+Text: Ming House delivery information.
+Question: Is there a delivery fee?
+Answer: The delivery fee is usually $2.00, but it may vary depending on distance, weather, or holidays.
+
+score=0.35053396000000003
+Source: faq
+Topic: online_ordering
+Title: Can I order online?
+Text: Ming House online ordering information.
+Question: Can I order online?
+Answer: Yes. Online ordering is currently available through DoorDash.
+
+score=0.32954779999999995
+Source: restaurant_info
+Topic: delivery_radius
+Title: Delivery Radius
+Text: Ming House Delivery Radius:
+Most locations in Worcester within approximately 4 miles. The delivery fee may vary.
+
+Assistant: Yes, Ming House delivers to most locations in Worcester within approximately 4 miles. There is usually a $2.00 delivery fee, which may vary depending on the distance, weather, or holidays. You can place a delivery order by calling Ming House or ordering online through DoorDash.
+
+
+Customer: I'd like to order General Tso's Chicken for delivery. Can I do that online, and how long will it take?
+
+--- I'd like to order General Tso's Chicken for delivery. Can I do that online, and how long will it take? ---
+
+FOLLOW-UP:
+False
+
+ACTIVE MENU ITEM:
+{'number': 'S9', 'name': 'Triple Delight w. Garlic Sauce', 'category': 'Chefs Specialties'}
+
+ACTIVE INFORMATION TOPIC:
+None
+
+ROUTE:
+both
+
+ORIGINAL QUERY:
+I'd like to order General Tso's Chicken for delivery. Can I do that online, and how long will it take?
+
+REWRITTEN QUERY:
+I'd like to order General Tso's Chicken for delivery. Can I do that online, and how long will it take?
+
+RAW MENU RESULTS:
+score=0.55093178
+Menu number: S10
+Name: General Tsos Chicken
+Category: Chefs Specialties
+Spicy: Yes
+Available sizes and prices:
+- Price: $13.85
+
+score=0.54212165
+Menu number: L20
+Name: General Tsos Chicken
+Category: Lunch Special
+Spicy: Yes
+Available sizes and prices:
+- Price: $10.25
+
+score=0.5151086
+Menu number: C17
+Name: General Tsos Chicken
+Category: Special Combination Plates
+Spicy: Yes
+Available sizes and prices:
+- Price: $11.95
+
+score=0.5107901
+Menu number: D1
+Name: General Tsos Chicken: Crab Rangoons: Chicken Wings
+Category: All Day Special
+Spicy: Yes
+Available sizes and prices:
+- Price: $12.65
+
+score=0.508133
+Menu number: E2
+Name: General Tsos Chicken: Crab Rangoon
+Category: All Day Special
+Spicy: Yes
+Available sizes and prices:
+- Price: $10.85
+
+
+FILTERED MENU RESULTS:
+score=0.55093178
+Menu number: S10
+Name: General Tsos Chicken
+Category: Chefs Specialties
+Spicy: Yes
+Available sizes and prices:
+- Price: $13.85
+
+score=0.54212165
+Menu number: L20
+Name: General Tsos Chicken
+Category: Lunch Special
+Spicy: Yes
+Available sizes and prices:
+- Price: $10.25
+
+score=0.5151086
+Menu number: C17
+Name: General Tsos Chicken
+Category: Special Combination Plates
+Spicy: Yes
+Available sizes and prices:
+- Price: $11.95
+
+score=0.5107901
+Menu number: D1
+Name: General Tsos Chicken: Crab Rangoons: Chicken Wings
+Category: All Day Special
+Spicy: Yes
+Available sizes and prices:
+- Price: $12.65
+
+score=0.508133
+Menu number: E2
+Name: General Tsos Chicken: Crab Rangoon
+Category: All Day Special
+Spicy: Yes
+Available sizes and prices:
+- Price: $10.85
+
+
+RAW INFO RESULTS:
+score=0.5110681699999999
+Source: faq
+Topic: online_ordering
+Title: Can I order online?
+Text: Ming House online ordering information.
+Question: Can I order online?
+Answer: Yes. Online ordering is currently available through DoorDash.
+
+score=0.50941545
+Source: restaurant_info
+Topic: online_ordering
+Title: Online Ordering
+Text: Ming House Online Ordering:
+provider: DoorDash, url: https://www.doordash.com/store/ming-house-31558607/
+
+score=0.47045565
+Source: faq
+Topic: delivery_time
+Title: How long does delivery usually take?
+Text: Ming House delivery time information.
+Question: How long does delivery usually take?
+Answer: The usual delivery estimate is approximately 45 minutes. The time may vary depending on how busy the restaurant is, the order size, and the delivery distance.
+
+score=0.43628466
+Source: faq
+Topic: cancellations
+Title: Can I cancel my order?
+Text: Ming House cancellations information.
+Question: Can I cancel my order?
+Answer: An order may be canceled if the restaurant is contacted shortly after it was placed. Orders are often prepared quickly, so cancellation is not guaranteed.
+
+
+FILTERED INFO RESULTS:
+score=0.5110681699999999
+Source: faq
+Topic: online_ordering
+Title: Can I order online?
+Text: Ming House online ordering information.
+Question: Can I order online?
+Answer: Yes. Online ordering is currently available through DoorDash.
+
+score=0.50941545
+Source: restaurant_info
+Topic: online_ordering
+Title: Online Ordering
+Text: Ming House Online Ordering:
+provider: DoorDash, url: https://www.doordash.com/store/ming-house-31558607/
+
+score=0.47045565
+Source: faq
+Topic: delivery_time
+Title: How long does delivery usually take?
+Text: Ming House delivery time information.
+Question: How long does delivery usually take?
+Answer: The usual delivery estimate is approximately 45 minutes. The time may vary depending on how busy the restaurant is, the order size, and the delivery distance.
+
+score=0.43628466
+Source: faq
+Topic: cancellations
+Title: Can I cancel my order?
+Text: Ming House cancellations information.
+Question: Can I cancel my order?
+Answer: An order may be canceled if the restaurant is contacted shortly after it was placed. Orders are often prepared quickly, so cancellation is not guaranteed.
+
+Assistant: Yes, you can order General Tsos Chicken for delivery online through DoorDash at this link: https://www.doordash.com/store/ming-house-31558607/. 
+
+The usual delivery time is approximately 45 minutes, but this may vary depending on how busy the restaurant is, the size of the order, and the delivery distance. 
+
+If you would like, I can also provide the specific General Tsos Chicken options available to order.
+
+
