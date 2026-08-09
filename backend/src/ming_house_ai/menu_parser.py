@@ -252,7 +252,8 @@ def build_menu_collection(
 
 def retrieve(
         question: str,
-        top_k: int = 5
+        top_k: int = 5,
+        where: dict | None = None
 ) -> list[dict[str, Any]]:
     """Return the menu items most similar to the question"""
 
@@ -270,14 +271,21 @@ def retrieve(
 
     result_count = min(top_k, collection_count)
 
-    response = collection.query(
-        query_texts = [question],
-        n_results=result_count,
-        include=[
+    query_args = {
+        "query_texts": [question],
+        "n_results": result_count,
+        "includes": [
             "documents",
             "metadatas",
             "distances"
         ]
+    }
+
+    if where:
+        query_args["where"] = where
+
+    response = collection.query(
+        **query_args
     )
 
     documents = response.get("documents")

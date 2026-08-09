@@ -5,6 +5,10 @@ from dotenv import load_dotenv, find_dotenv
 from openai import OpenAI
 import openai
 
+from ming_house_ai.client import create_client
+
+from .MenuConstraints import MenuConstraints
+
 # from menu_parser import load_index
 from .prompts import SYSTEM_PROMPT
 from . import menu_parser
@@ -472,6 +476,79 @@ class MingHouseAssistant:
 
         self.history.clear()
 
+
+    def extract_menu_constraints(self, query: str) -> MenuConstraints:
+        """Extracts menu constraints from the query using an LLM"""
+
+        response = self.client.responses.parse(
+            model="gpt-4.1-mini",
+            instructions="""
+    Extract menu-search constraints from the customer's message.
+
+    Do not answer the question.
+
+    Only extract constraints that the customer explicitly states or clearly implies.
+
+    Possible fields:
+    - category
+    - protein
+    - exclude_categories
+    - spicy
+    - min_price
+    - max_price
+    - size
+    - menu_number
+    - dish_name
+
+    Rules:
+    - Use null when a scalar constraint is not present.
+    - Use an empty list when there are no excluded categories.
+    - Do not invent constraints.
+    - Preserve menu names or numbers when explicitly provided.    
+    """,
+            input=query,
+            text_format=MenuConstraints,
+        )
+
+        return response.output_parsed
+
+
+    def build_menu_where(
+            self,
+            constraints: MenuConstraints
+    ) -> dict | None:
+        """Takes constraints from the user query and returns the where filter"""
+
+        filters = []
+
+        if constraints.category is not None:
+            filters.append({
+                "category": constraints.category
+            })
+
+        if constraints.spicy is not None:
+            filters.append({
+                "spicy": constraints.spicy
+            })
+
+        if constraints.menu_number is not None:
+            filters.append({
+                "number": constraints.menu_number
+            })
+
+        if not filters:
+            return None
+
+        if len(filters) == 1:
+            return filters[0]
+
+        return {
+            "$and": filters
+        }
+
+
+
+        
     def ask(self, question: str) -> str:
         """Send a customer question to the AI assistant and return the response."""
 
@@ -521,3 +598,18 @@ class MingHouseAssistant:
 
         return answer
 
+
+def main():
+    query = "I want something spicy with shrimp under $15"
+
+    assistant = MingHouseAssistant(create_client())
+
+    constraints = assistant.extract_menu_constraints(query)
+
+    where = assistant.build_menu_where(constraints)
+
+    print(constraints)
+    print(where)
+
+if __name__ == "__main__":
+    main()
