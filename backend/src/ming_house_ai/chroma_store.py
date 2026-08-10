@@ -87,3 +87,10 @@ def reset_info_collection() -> None:
     except Exception:
         pass
 
+
+def main():
+    reset_menu_collection()
+    get_menu_collection()
+
+if __name__ == "__main__":
+    main()

@@ -187,12 +187,19 @@ def create_document_id(item: dict[str, Any], position: int) -> str:
 def item_to_metadata(item: dict[str, Any]) -> dict[str, Any]:
     """Convert a grouped menu item into Chroma-compatible metadata"""
 
+    prices = [
+        variant.get("price")
+        for variant in item.get("sizes", []) if variant.get("price") is not None
+    ]
+
     return {
         "number": str(item.get("number") or ""),
         "name": str(item.get("name") or ""),
         "category": str(item.get("category") or ""),
         "spicy": bool(item.get("spicy", False)),
         "available": bool(item.get("available", True)),
+        "min_price": min(prices) if prices else 0.0,
+        "max_price": max(prices) if prices else 0.0,
     }
 
 def build_menu_collection(

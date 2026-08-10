@@ -307,7 +307,7 @@ Rules:
 
     
 
-    def retrieve_context(self, retrieval_query: str, route: str, menu_where: dict | None = None) -> tuple[list[dict], list[dict]]:
+    def retrieve_context(self, retrieval_query: str, route: str, menu_where: dict | None = None, menu_top_k: int = 5) -> tuple[list[dict], list[dict]]:
         """Retrieve relevant Menu and Restaurant Information context from ChromaDB."""
 
         menu_results = []
@@ -316,7 +316,7 @@ Rules:
         if route in {"menu", "both"}:
             menu_results = menu_parser.retrieve(
                 question=retrieval_query,
-                top_k=5,
+                top_k=menu_top_k,
                 where=menu_where
             )
 
@@ -532,18 +532,14 @@ Rules:
     - Use null when a scalar constraint is not present.
     - Use an empty list when there are no excluded categories.
     - Do not invent constraints.
-    - Preserve menu names or numbers when explicitly provided.   
-
-    category:
-    Use only when the customer clearly refers to a specific menu category.
-
-    group_type:
-    Use for broader customer language that may refer to multiple categories.
-
-    Examples:
+    - Preserve menu names or numbers when explicitly provided. 
+    - category is for a specific printed menu category.  
+    - group_type is for broad customer language that may map to several categories.
     - "lunch special" → category = "Lunch Special"
     - "special combination plate" → category = "Special Combination Plates"
     - "combo", "plate", "combination plate" → group_type = "combo" 
+    - Do not convert broad words like "combo" into one exact category.
+
     """,
             input=query,
             text_format=MenuConstraints,
@@ -644,7 +640,7 @@ Rules:
                 "category": category
             })
 
-        if constraints.group_type == "combo":
+        elif constraints.group_type == "combo":
             filters.append({
                 "category": {
                     "$in": list({
@@ -676,18 +672,71 @@ Rules:
             "$and": filters
         }
 
+    def matches_protein(self, result: dict, protein: str | None) -> bool:
+        """Check whether a retrieved menu item matches the requestd protein."""
 
+        if protein is None:
+            return True
+
+        metadata = result.get("metadata", {})
+        name = str(metadata.get("name", "")).lower()
+
+        requested_protein = protein.strip().lower()
+
+        return requested_protein in name
+
+
+    def matches_price(self, result: dict, constraints: MenuConstraints) -> bool:
+        """Check whether a retrieved menu item matches the requested price"""
+
+        metadata = result.get("metadata", {})
+
+        min_price = metadata.get("min_price")
+        max_price = metadata.get("max_price")
+
+        if min_price is None or max_price is None:
+            return True
+
+        if constraints.max_price is not None:
+            if min_price > constraints.max_price:
+                return False
+
+        if constraints.min_price is not None:
+            if max_price < constraints.min_price:
+                return False
+
+        return True
+
+    def apply_menu_constraints(self, results: list[dict], constraints: MenuConstraints) -> list[dict]:
+        """Apply constraints that are not handled directly by the RAG"""
+
+        filtered_results = []
+
+        for result in results:
+            if not self.matches_protein(result, constraints.protein):
+                continue
+
+            if not self.matches_price(result, constraints):
+                continue
+
+            filtered_results.append(result)
+
+        return filtered_results    
 
         
     def ask(self, question: str) -> str:
         """Send a customer question to the AI assistant and return the response."""
 
+        # 1. Validate
         cleaned_question = self.validate_question(question)
 
+        # 2. Determine whether this is a follow up question (depends on conversation memory)
         is_follow_up = self.is_follow_up_question(cleaned_question)
 
+        # 3. Rewrite the query (only genuine follow-ups)
         retrieval_query = self.build_retrieval_query(cleaned_question, is_follow_up)
 
+        # 4. Determine the route
         route = self.route_question(cleaned_question)
 
         if is_follow_up:
@@ -696,9 +745,15 @@ Rules:
             elif self.active_info_topic:
                 route = "info"
 
+        # 5. Extract menu constraints when retrieval is needed
         menu_where = None
+        constraints = None
+
         if route in {"menu", "both"}:
+            constraint_query = (retrieval_query if is_follow_up else cleaned_question)
+
             constraints = self.extract_menu_constraints(cleaned_question)
+
             menu_where = self.build_menu_where(constraints)
 
         print("\n--- MENU CONSTRAINTS ---")
@@ -706,13 +761,18 @@ Rules:
 
         print("\n--- CHROMA WHERE ---")
         print(menu_where)
-        menu_results, info_results = self.retrieve_context(retrieval_query, route, menu_where)
 
-        # self.debug_results(question, menu_results)
-        # self.debug_results(question, info_results)
+        # 6. Retrieve candidates
+        menu_results, info_results = self.retrieve_context(retrieval_query, route, menu_where, menu_top_k=15 if constraints else 5)
 
+        # 7. Apply non-Chroma constraints
+        if constraints is not None:
+            menu_results = self.apply_menu_constraints(menu_results, constraints)
+        
+        # 8. Apply context filtering
         filtered_menu_results, filtered_info_results = self.filter_context(menu_results, info_results)
 
+        # 9. Debug
         self.debug_query(question=question,
             followup=is_follow_up,
             active_menu=self.active_menu_item,
@@ -723,17 +783,23 @@ Rules:
             filtered_menu=filtered_menu_results,
             info_results=info_results,
             filtered_info=filtered_info_results)
-        
+
+        # 10. Update conversation state
         self.update_conversation_state(filtered_menu_results, is_follow_up)
 
+        # 11. Format retrieved context
         menu_context, information_context = self.format_contexts(filtered_menu_results, filtered_info_results)
-        
+
+        # 12. Build the model input
         model_input = self.build_model_input(cleaned_question, menu_context, information_context, is_follow_up)
 
+        # 13. Generate answer
         answer = self.generate_answer(model_input)
 
+        # 14. Save the conversation
         self.save_turn(cleaned_question, answer)
 
+        # 15. Keep the most recent conversation histories
         self.trim_history()
 
         return answer

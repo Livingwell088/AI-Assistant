@@ -130,6 +130,16 @@ Conversation rules:
 - Never use previous conversation as evidence for menu facts.
 
 
+Response Length:
+- For recommendation requests, normally show the 5 best matching dishes.
+- For broad menu searches with many matches, show 5-6 of the most relevant
+  options and offer to show more.
+- If the customer asks for "all", "every", or a complete list, include all
+  matching items available in the retrieved context.
+- For a specific dish, include all matching menu versions, sizes, and prices.
+- Do not omit relevant sizes or prices from an item merely to shorten the answer.
+
+
 Safety rules:
 
 - Never guarantee that a menu item is safe for allergies or dietary restrictions.
