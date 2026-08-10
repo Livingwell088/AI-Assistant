@@ -3,6 +3,8 @@ from pydantic import BaseModel, Field
 
 class MenuConstraints(BaseModel):
     category: str | None = None
+    group_type: str | None = None
+
     protein: str | None = None
     spicy: bool | None = None
     exclude_categories: list[str] = Field(default_factory=list)

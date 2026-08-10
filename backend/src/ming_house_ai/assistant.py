@@ -120,48 +120,58 @@ class MingHouseAssistant:
 
 
     def is_follow_up_question(self, question: str) -> bool:
-        """Determine whether the question depends on recent context."""
+        """Determine whether the current question depends on recent context."""
 
-        if not self.history:
-            return False
+        # if not self.history:
+        #     return False
 
-        normalized = question.strip().lower()
+        # normalized = question.strip().lower()
 
-        obvious_follow_up_starts = (
-            "what about",
-            "how about",
-            "and ",
-            "is it",
-            "does it",
-            "can i get it",
-            "how much is it",
-            "what comes with it",
-        )
+        # obvious_follow_up_starts = (
+        #     "what about",
+        #     "how about",
+        #     "and ",
+        #     "is it",
+        #     "does it",
+        #     "can i get it",
+        #     "how much is it",
+        #     "what comes with it",
+        # )
 
-        if normalized.startswith(obvious_follow_up_starts):
-            return True
+        # if normalized.startswith(obvious_follow_up_starts):
+        #     return True
 
-        obvious_references = {
-            "it",
-            "that",
-            "that one",
-            "this one",
-            "the pint",
-            "the quart",
-            "the lunch one",
-            "the first one",
-            "the second one",
-        }
+        # obvious_references = {
+        #     "it",
+        #     "that",
+        #     "that one",
+        #     "this one",
+        #     "the pint",
+        #     "the quart",
+        #     "the lunch one",
+        #     "the first one",
+        #     "the second one",
+        # }
 
-        if normalized in obvious_references:
-            return True
+        # if normalized in obvious_references:
+        #     return True
 
         response = self.client.responses.create(
             model="gpt-4.1-mini",
-            instructions=(
-                "Determine whether the current customer question depends on "
-                "the recent conversation. Return only Yes or No."
-            ),
+            instructions=("""
+            Determine whether the CURRENT customer question requires the recent
+conversation in order to be understood.
+
+Return only Yes or No.
+
+Rules:
+- Return No if the current question is complete and understandable by itself.
+- A question is not a follow-up merely because it is about a similar topic.
+- Return Yes only when the question contains a reference whose meaning
+  depends on prior context, such as 'it', 'that one', 'the pint',
+  'the first one', or an omitted subject.
+"""
+),
             input=f"""
         Recent conversation:
         {self.history[-4:]}
@@ -297,7 +307,7 @@ class MingHouseAssistant:
 
     
 
-    def retrieve_context(self, retrieval_query: str, route: str) -> tuple[list[dict], list[dict]]:
+    def retrieve_context(self, retrieval_query: str, route: str, menu_where: dict | None = None) -> tuple[list[dict], list[dict]]:
         """Retrieve relevant Menu and Restaurant Information context from ChromaDB."""
 
         menu_results = []
@@ -306,7 +316,8 @@ class MingHouseAssistant:
         if route in {"menu", "both"}:
             menu_results = menu_parser.retrieve(
                 question=retrieval_query,
-                top_k=5
+                top_k=5,
+                where=menu_where
             )
 
         if route in {"info", "both"}:
@@ -323,8 +334,9 @@ class MingHouseAssistant:
     def filter_context(self, menu_results: list[dict], info_results: list[dict]) -> tuple[list[dict], list[dict]]:
         """Filter the retrieved menu and restaurant information context to keep only the relevant results based on score thresholds."""
 
+        print(f"\n MENU SCORES")
         menu_results = self.filter_relative(
-            menu_results, max_score_drop=0.1, min_score=0.5
+            menu_results, max_score_drop=0.1, min_score=0.28
         )
 
         # for  menu in menu_results:
@@ -334,8 +346,9 @@ class MingHouseAssistant:
             # print(f"Score: {menu['score']}")
             # print("\n")
 
+        print(f"INFO SCORES")
         info_results = self.filter_relative(
-            info_results, max_score_drop=0.2, min_score=0.5
+            info_results, max_score_drop=0.12, min_score=0.24
         )
 
         # for info in info_results:
@@ -357,8 +370,16 @@ class MingHouseAssistant:
     
 
     def update_conversation_state(self, menu_results: list[dict], is_follow_up: bool) -> None:
-        """Update the active menu item based on the retrieved menu results"""
+        """Update the active menu item based on the retrieved menu results
+        Only save when the retrieval clearly points to one item"""
 
+        if is_follow_up:
+            return
+
+        if len(menu_results) != 1:
+            self.active_menu_item = None
+            return
+        
         if not is_follow_up:
             self.update_active_menu_item(menu_results)
 
@@ -431,7 +452,11 @@ class MingHouseAssistant:
             return []
 
         best_score = results[0]["score"]
-        minimum_score = min(best_score - max_score_drop, min_score)
+        minimum_score = max(best_score - max_score_drop, min_score)
+
+        print(f"\nMIN_SCORE: {min_score}")
+        print(f"MAX_SCORE_DROP: {max_score_drop}")
+        print(F"FINAL_CUTOFF: {minimum_score}")
 
         return [result for result in results if result.get("score", 0) >= minimum_score]
     
@@ -472,9 +497,11 @@ class MingHouseAssistant:
             ]
 
     def clear_history(self) -> None:
-        """Start a new conversation."""
+        """Reset all conversation state."""
 
         self.history.clear()
+        self.active_info_topic = None
+        self.active_menu_item = None
 
 
     def extract_menu_constraints(self, query: str) -> MenuConstraints:
@@ -491,6 +518,7 @@ class MingHouseAssistant:
 
     Possible fields:
     - category
+    - group_type
     - protein
     - exclude_categories
     - spicy
@@ -504,13 +532,101 @@ class MingHouseAssistant:
     - Use null when a scalar constraint is not present.
     - Use an empty list when there are no excluded categories.
     - Do not invent constraints.
-    - Preserve menu names or numbers when explicitly provided.    
+    - Preserve menu names or numbers when explicitly provided.   
+
+    category:
+    Use only when the customer clearly refers to a specific menu category.
+
+    group_type:
+    Use for broader customer language that may refer to multiple categories.
+
+    Examples:
+    - "lunch special" → category = "Lunch Special"
+    - "special combination plate" → category = "Special Combination Plates"
+    - "combo", "plate", "combination plate" → group_type = "combo" 
     """,
             input=query,
             text_format=MenuConstraints,
         )
 
         return response.output_parsed
+
+
+    def normalize_category(
+        self,
+        category: str | None,
+        ) -> str | None:
+
+        CATEGORY_ALIASES = {
+        "lunch": "Lunch Special",
+        "lunch special": "Lunch Special",
+        "lunch specials": "Lunch Special",
+
+        "combination plate": "Special Combination Plates",
+        "combination plates": "Special Combination Plates",
+        "combo": "Special Combination Plates",
+        "combos": "Special Combination Plates",
+
+        "chef specialty": "Chefs Specialties",
+        "chef specialties": "Chefs Specialties",
+        "chef's specialties": "Chefs Specialties",
+
+        "seafood": "Seafood",
+        "shrimp": "Seafood",
+        "poultry": "Poultry",
+        "chicken": "Poultry",
+        "beef": "Beef",
+        "pork": "Pork",
+
+        "appetizer": "Appetizer",
+        "appetizers": "Appetizer",
+
+        "soup": "Soup",
+        "soups": "Soup",
+
+        "chow mein": "Chow Mein",
+
+        "rice": "Fried Rice",
+        "fried rice": "Fried Rice",
+
+        "lomein": "Lo Mein",
+        "lo mein": "Lo Mein",
+
+        "mei fun": "Mei Fun",
+        "rice noodle": "Mei Fun",
+
+        "egg foo young": "Egg Foo Young",
+
+        "sweet and sour": "Sweet And Sour",
+        "sweet & sour": "Sweet And Sour",
+
+        "veg": "Vegetable",
+        "veggie": "Vegetable",
+        "vegetable": "Vegetable",
+
+        "moo shu": "Moo Shu",
+
+        "healthy": "Special Healthy Diet",
+        "healthy diet": "Special Healthy Diet",
+        "special healthy diet": "Special Healthy Diet",
+
+        "american dish": "American Dish",
+
+        "other": "Other"
+
+
+
+    }
+
+        if category is None:
+            return None
+
+        normalized = category.strip().lower()
+
+        return CATEGORY_ALIASES.get(
+            normalized,
+            category,
+        )
 
 
     def build_menu_where(
@@ -521,9 +637,23 @@ class MingHouseAssistant:
 
         filters = []
 
-        if constraints.category is not None:
+        category = self.normalize_category(constraints.category)
+
+        if category is not None:
             filters.append({
-                "category": constraints.category
+                "category": category
+            })
+
+        if constraints.group_type == "combo":
+            filters.append({
+                "category": {
+                    "$in": list({
+                    "Special Combination Plates",
+                    "All Day Special",
+                    "Lunch Special",
+                    "American Dishes",
+                })
+                }
             })
 
         if constraints.spicy is not None:
@@ -564,9 +694,19 @@ class MingHouseAssistant:
             if self.active_menu_item:
                 route = "menu"
             elif self.active_info_topic:
-                route = "information"
-        
-        menu_results, info_results = self.retrieve_context(retrieval_query, route)
+                route = "info"
+
+        menu_where = None
+        if route in {"menu", "both"}:
+            constraints = self.extract_menu_constraints(cleaned_question)
+            menu_where = self.build_menu_where(constraints)
+
+        print("\n--- MENU CONSTRAINTS ---")
+        print(constraints)
+
+        print("\n--- CHROMA WHERE ---")
+        print(menu_where)
+        menu_results, info_results = self.retrieve_context(retrieval_query, route, menu_where)
 
         # self.debug_results(question, menu_results)
         # self.debug_results(question, info_results)

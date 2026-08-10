@@ -274,7 +274,7 @@ def retrieve(
     query_args = {
         "query_texts": [question],
         "n_results": result_count,
-        "includes": [
+        "include": [
             "documents",
             "metadatas",
             "distances"
