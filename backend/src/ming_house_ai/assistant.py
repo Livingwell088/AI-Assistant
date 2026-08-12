@@ -454,9 +454,9 @@ Rules:
         best_score = results[0]["score"]
         minimum_score = max(best_score - max_score_drop, min_score)
 
-        print(f"\nMIN_SCORE: {min_score}")
-        print(f"MAX_SCORE_DROP: {max_score_drop}")
-        print(F"FINAL_CUTOFF: {minimum_score}")
+        # print(f"\nMIN_SCORE: {min_score}")
+        # print(f"MAX_SCORE_DROP: {max_score_drop}")
+        # print(F"FINAL_CUTOFF: {minimum_score}")
 
         return [result for result in results if result.get("score", 0) >= minimum_score]
     
@@ -525,6 +525,7 @@ Rules:
     - min_price
     - max_price
     - size
+    - option
     - menu_number
     - dish_name
 
@@ -539,6 +540,9 @@ Rules:
     - "special combination plate" → category = "Special Combination Plates"
     - "combo", "plate", "combination plate" → group_type = "combo" 
     - Do not convert broad words like "combo" into one exact category.
+    - size is for portion/container size/quantity such as small, large, pint, quart, pt, qt, etc.
+    - option is for selectable menu options such as french fries, pork fried rice, shrimp fried rice, etc.
+    - Do not include the option text inside other fields like dish_name.
 
     """,
             input=query,
@@ -707,11 +711,73 @@ Rules:
 
         return True
 
+
+    def matches_size(self, result:dict, size: str | None) -> bool:
+        """Checks whether the menu item contains the requested size/option"""
+
+        if size is None:
+            return True
+
+        # print("\nSIZE CHECK")
+        # print("Requested:", size)
+        # print("Item:", result.get("metadata", {}).get("name"))
+        # print("Text:", result.get("text"))
+
+        text = result.get("text", "").lower()
+        normalized_size = size.strip().lower()
+
+
+        SIZE_ALIASES = {
+            "small": ["small", "sm", "pint", "pt", "(pt)"],
+            "large": ["large", "lg", "quart", "qt", "(qt)"],
+        }
+
+        # Figure out which group the requested size belongs to
+        requested_group = None
+
+        for group, aliases in SIZE_ALIASES.items():
+            if normalized_size in aliases:
+                requested_group = group
+                break
+
+        # Not a standard size.
+        # Could be an American Dish option such as "shrimp fried rice".
+        if requested_group is None:
+            return normalized_size in text
+
+        return any(
+            alias in text
+            for alias in SIZE_ALIASES[requested_group]
+        )
+
+
+        # aliases = SIZE_ALIASES[requested_group]
+
+        # # No matching size found.
+        # # Keep single-size items so the model can explain that
+        # # the requested size isn't available.
+        # has_any_standard_size = any(
+        #     alias in text
+        #     for aliases in SIZE_ALIASES.values()
+        #     for alias in aliases
+        # )
+
+        # if not has_any_standard_size:
+        #     return True
+
+        # return False
+
+
+
+
+
+
     def apply_menu_constraints(self, results: list[dict], constraints: MenuConstraints) -> list[dict]:
         """Apply constraints that are not handled directly by the RAG"""
 
         filtered_results = []
 
+        # Protein / Price first
         for result in results:
             if not self.matches_protein(result, constraints.protein):
                 continue
@@ -721,6 +787,27 @@ Rules:
 
             filtered_results.append(result)
 
+        # size or option
+        requested_variant = (
+            constraints.size if constraints.size is not None
+            else constraints.option
+        )
+
+        # No requested size/option
+        if requested_variant is None:
+            return filtered_results
+
+        # Try to find provided size/option
+        matches = [
+            result for result in filtered_results
+            if self.matches_size(result, requested_variant)
+        ]
+
+        # If sizes/options matches, return
+        if matches:
+            return matches
+
+        # Else, keep the original results, assistant should mention exact size not found
         return filtered_results    
 
         
@@ -752,7 +839,7 @@ Rules:
         if route in {"menu", "both"}:
             constraint_query = (retrieval_query if is_follow_up else cleaned_question)
 
-            constraints = self.extract_menu_constraints(cleaned_question)
+            constraints = self.extract_menu_constraints(constraint_query)
 
             menu_where = self.build_menu_where(constraints)
 
@@ -773,16 +860,16 @@ Rules:
         filtered_menu_results, filtered_info_results = self.filter_context(menu_results, info_results)
 
         # 9. Debug
-        self.debug_query(question=question,
-            followup=is_follow_up,
-            active_menu=self.active_menu_item,
-            active_topic=self.active_info_topic,
-            route=route,
-            rewritten_query=retrieval_query,
-            menu_results=menu_results,
-            filtered_menu=filtered_menu_results,
-            info_results=info_results,
-            filtered_info=filtered_info_results)
+        # self.debug_query(question=question,
+        #     followup=is_follow_up,
+        #     active_menu=self.active_menu_item,
+        #     active_topic=self.active_info_topic,
+        #     route=route,
+        #     rewritten_query=retrieval_query,
+        #     menu_results=menu_results,
+        #     filtered_menu=filtered_menu_results,
+        #     info_results=info_results,
+        #     filtered_info=filtered_info_results)
 
         # 10. Update conversation state
         self.update_conversation_state(filtered_menu_results, is_follow_up)

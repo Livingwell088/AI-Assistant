@@ -1,0 +1,25 @@
+1. Add retrieval debugging/logging — DONE
+2. Fix similarity filtering — DONE / TUNING
+3. Improve conversation-memory interaction with retrieval — MOSTLY DONE
+4. Add structured constraint extraction — DONE
+5. Combine semantic search with Chroma metadata filters — DONE / EXPANDING
+6. Add post-retrieval constraint filtering — CURRENT STEP.
+7. Handle the remaining constraints
+8. Add exact/hybrid lookup
+    Query analysis
+        ↓
+    Exact number/name lookup when applicable
+        ↓
+    Chroma metadata filtering
+        +
+    Semantic similarity
+        ↓
+    Python constraint filtering
+        ↓
+    Relative score filtering
+        ↓
+    Clean context
+9. Make retrieval depth query-dependent
+10. Separate retrieval quantity from response quantity — NEXT SMALL CHANGE
+11. Build automated retrieval regression tests
+12. Add retrieval sufficiency / no-match handling

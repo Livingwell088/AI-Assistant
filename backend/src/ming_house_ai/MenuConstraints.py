@@ -13,6 +13,7 @@ class MenuConstraints(BaseModel):
     max_price: float | None = None
 
     size: str | None = None
+    option: str | None = None
     menu_number: str | None = None
     dish_name: str | None = None
 
