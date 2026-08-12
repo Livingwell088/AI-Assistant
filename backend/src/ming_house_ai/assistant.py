@@ -545,6 +545,14 @@ Rules:
     - option is for selectable menu options such as french fries, pork fried rice, shrimp fried rice, etc.
     - Do not include the option text inside other fields like dish_name.
 
+    Dish Name Rules:
+    - dish_name should contain the full named dish when the customer refers to a specific dish.
+    - Words such as "with", "w.", sauce names, vegetables, or preparation style are normally part of dish_name.
+    - option is only for selectable variants/sides such as:
+        French Fries, Pork Fried Rice, Shrimp Fried Rice, Chicken, Beef, Pint, Quart, etc.
+    - "Shrimp with Lobster Sauce" -> dish_name = "Shrimp with Lobster Sauce", option = null
+    - "Fried Half Chicken with Pork Fried Rice" -> dish_name = "Fried Half Chicken", option = "Pork Fried Rice"
+
     """,
             input=query,
             text_format=MenuConstraints,
@@ -636,8 +644,17 @@ Rules:
     ) -> str:
         normalized = name.lower()
 
-        normalized = normalized.replace(" w. ", " with ")
-        normalized = normalized.replace(" w/ ", " with ")
+
+        replacements = {
+            " w. ": " with ",
+            " w/ ": " with ",
+            "&": " and ",
+            "'": ""
+        }
+
+        for old, new in replacements.items():
+            normalized = normalized.replace(old, new)
+
 
         normalized = re.sub(
             r"[^a-z0-9\s]",
@@ -800,17 +817,33 @@ Rules:
             return True
 
         metadata = result.get("metadata", {})
-
         result_name = str(metadata.get("name", ""))
 
         requested = self.normalize_menu_name(dish_name)
-
         actual = self.normalize_menu_name(result_name)
 
-        return (
-            requested in actual
-            or actual in requested
-        )
+        # If exact match
+        if requested == actual:
+            return True
+
+        # If one is a subword/subset of another
+        if requested in actual or actual in requested:
+            return True
+        
+        # Get the set of letters in each name
+        requested_tokens = set(requested.split())
+        actual_tokens = set(actual.split())
+
+        if not requested_tokens:
+            return False
+
+        # Overlap is the number of shared letters / total letters
+        overlap = len(
+            requested_tokens & actual_tokens
+        ) / len(requested_tokens)
+
+        # Return if 80% match
+        return overlap >= 0.8
 
 
 
@@ -857,6 +890,12 @@ Rules:
 
         # Else, keep the original results, assistant should mention exact size not found
         return filtered_results    
+
+
+    def lookup_by_menu_number():
+        """Search by the menu number when given"""
+        pass
+
 
         
     def ask(self, question: str) -> str:
