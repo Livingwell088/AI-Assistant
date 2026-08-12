@@ -1,4 +1,5 @@
 import os
+import re
 from typing import Any
 
 from dotenv import load_dotenv, find_dotenv
@@ -629,6 +630,28 @@ Rules:
         )
 
 
+    def normalize_menu_name(
+        self,
+        name: str,
+    ) -> str:
+        normalized = name.lower()
+
+        normalized = normalized.replace(" w. ", " with ")
+        normalized = normalized.replace(" w/ ", " with ")
+
+        normalized = re.sub(
+            r"[^a-z0-9\s]",
+            "",
+            normalized,
+        )
+
+        normalized = " ".join(
+            normalized.split()
+        )
+
+        return normalized
+
+
     def build_menu_where(
             self,
             constraints: MenuConstraints
@@ -663,8 +686,27 @@ Rules:
 
         if constraints.menu_number is not None:
             filters.append({
-                "number": constraints.menu_number
+                "number": constraints.menu_number.strip().upper()
             })
+
+        if constraints.exclude_categories:
+            normalized_exclusions = [
+                self.normalize_category(category)
+                for category in constraints.exclude_categories
+            ]
+
+            normalized_exclusions = [
+                category
+                for category in normalized_exclusions
+                if category is not None
+            ]
+
+            if normalized_exclusions:
+                filters.append({
+                    "category": {
+                        "$nin": normalized_exclusions
+                    }
+                })
 
         if not filters:
             return None
@@ -751,21 +793,24 @@ Rules:
         )
 
 
-        # aliases = SIZE_ALIASES[requested_group]
+    def matches_dish_name(self, result: dict, dish_name: str) -> bool:
+        """Check whether the retrieved item matches the requested dish name"""
 
-        # # No matching size found.
-        # # Keep single-size items so the model can explain that
-        # # the requested size isn't available.
-        # has_any_standard_size = any(
-        #     alias in text
-        #     for aliases in SIZE_ALIASES.values()
-        #     for alias in aliases
-        # )
+        if dish_name is None:
+            return True
 
-        # if not has_any_standard_size:
-        #     return True
+        metadata = result.get("metadata", {})
 
-        # return False
+        result_name = str(metadata.get("name", ""))
+
+        requested = self.normalize_menu_name(dish_name)
+
+        actual = self.normalize_menu_name(result_name)
+
+        return (
+            requested in actual
+            or actual in requested
+        )
 
 
 
@@ -779,6 +824,9 @@ Rules:
 
         # Protein / Price first
         for result in results:
+            if not self.matches_dish_name(result, constraints.dish_name):
+                continue
+
             if not self.matches_protein(result, constraints.protein):
                 continue
 
