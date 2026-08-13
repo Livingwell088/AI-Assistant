@@ -38,8 +38,8 @@ def main_test(name, questions: list[str], output=None):
             continue
 
         try:
-            if name != "conversation_memory":
-                assistant.clear_history()
+            # if name != "conversation_memory":
+            #     assistant.clear_history()
             
             answer = assistant.ask(question)
             write(f"Assistant: {answer}\n\n")

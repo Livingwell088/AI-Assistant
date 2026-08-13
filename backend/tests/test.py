@@ -69,6 +69,21 @@ def test_conversation_memory():
     # print()
     run_test("conversation_memory", questions)
 
+
+def test_conversation_memory_info():
+
+    questions = [
+        "Do you deliver?",
+        "How much is it?",
+        "How long does it take?",
+        "How far do you go?",
+        "Can I order over the phone?",
+        "What's the number?"
+    ]
+
+    run_test("conversation_memory_info", questions)
+
+
 def test_restaurant_info():
     # print("Running restaurant information test... \n")
     questions = [
@@ -156,11 +171,12 @@ def test_current():
 
 if __name__ == "__main__":
     test_repeatable()
-    # test_conversation_memory()
-    # test_restaurant_info()
-    # test_edge_cases()
-    # test_recommendations()
-    # test_multiple()
+    test_conversation_memory()
+    # test_conversation_memory_info()
+    test_restaurant_info()
+    test_edge_cases()
+    test_recommendations()
+    test_multiple()
 
     # test_current()
 

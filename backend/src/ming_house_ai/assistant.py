@@ -53,6 +53,7 @@ class MingHouseAssistant:
         self.max_history_messages = 6  # Limit the number of messages in history
 
         # self.is_follow_up = False
+        self.active_menu_subject: str | None = None
         self.active_menu_item: dict[str, Any] | None = None
         self.active_info_topic: str | None = None
 
@@ -244,6 +245,29 @@ Rules:
             return "info"
 
         return "both"
+
+    def route_menu_follow_up(
+        self,
+        question: str,
+    ) -> str:
+
+        normalized = question.lower()
+
+        info_needed_phrases = (
+            "what comes with",
+            "come with",
+            "served with",
+            "what does it include",
+            "included",
+        )
+
+        if any(
+            phrase in normalized
+            for phrase in info_needed_phrases
+        ):
+            return "both"
+
+        return "menu"
     
 
     def build_retrieval_query(self, question: str, is_follow_up: bool) -> str:
@@ -252,6 +276,7 @@ Rules:
         if not is_follow_up:
             return question
 
+        # If one specific meny item
         if self.active_menu_item:
             number = self.active_menu_item.get("number")
             name = self.active_menu_item.get("name")
@@ -263,12 +288,18 @@ Rules:
                 name=name,
                 category=category
             )
-        # (
-        #         f"Menu item number {number}: {name}. "
-        #         f"Category: {category}. "
-        #         f"Customer follow-up: {question}"
-        #     )
 
+        # If active menu subject
+        if self.active_menu_subject:
+            return self.rewrite_menu_follow_up(
+                question=question,
+                name=self.active_menu_subject
+            )
+
+        if self.active_info_topic:
+            return self.rewrite_info_follow_up(question, self.active_info_topic)
+
+        
         previous_question = [
             message["content"] for message in self.history if message["role"] == "user"
         ]
@@ -282,32 +313,64 @@ Rules:
         return question
     
 
-    def rewrite_menu_follow_up(self, question: str, number: str, name: str,category: str) -> str:
+    def rewrite_menu_follow_up(self, question: str, name: str, number: str | None = None, category: str | None = None) -> str:
         """Turn a menu follow-up into a standalone search query."""
 
         normalized = question.lower()
 
-        subject = f"{number}. {name} {category}".strip()
+        parts = []
+
+        if number:
+            parts.append(number)
+
+        parts.append(name)
+
+        if category:
+            parts.append(category)
+
+        full_subject = " ".join(parts).strip()
 
         if "pint" in normalized:
-            return f"{subject} pint price"
+            return f"{full_subject} pint price"
 
         if "quart" in normalized:
-            return f"{subject} quart price"
+            return f"{full_subject} quart price"
 
         if "spicy" in normalized:
-            return f"{subject} spicy status"
+            return f"{full_subject} spicy status"
 
         if "what comes with" in normalized:
-            return f"{subject} serving sides included"
+            return f"{full_subject} serving sides included"
 
         if "how much" in normalized or "price" in normalized:
-            return f"{subject} price"
+            return f"{full_subject} price"
 
-        return f"{subject}. Customer follow-up: {question}"
+        return f"{full_subject}. Customer follow-up: {question}"
+
+
+    def rewrite_info_follow_up(self, question: str, topic: str) -> str:
+        """Turn a restaurant info follow-up into a standalone query"""
+
+        normalized = question.lower()
+
+        if topic == "phone":
+            return f"Ming House phone number. Customer follow-up: {question}"
+
+        if topic == "delivery":
+            return f"Ming House delivery information. Customer follow-up: {question}"
+
+        if topic == "regular_hours":
+            return f"Ming House business hours. Customer follow-up: {question}"
+
+        if topic == "online_ordering":
+            return f"Ming House online ordering. Customer follow-up: {question}"
+
+        if topic == "payment_methods":
+            return f"Ming House payment methods. Customer follow-up: {question}"
+
+        return f"Ming House {topic}. Customer follow-up: {question}"
 
     
-
     def retrieve_context(self, retrieval_query: str, route: str, menu_where: dict | None = None, menu_top_k: int = 5) -> tuple[list[dict], list[dict]]:
         """Retrieve relevant Menu and Restaurant Information context from ChromaDB."""
 
@@ -370,19 +433,68 @@ Rules:
         return menu_context, information_context
     
 
-    def update_conversation_state(self, menu_results: list[dict], is_follow_up: bool) -> None:
+    def update_conversation_state(self, menu_results: list[dict], info_results: list[dict], is_follow_up: bool) -> None:
         """Update the active menu item based on the retrieved menu results
         Only save when the retrieval clearly points to one item"""
 
-        if is_follow_up:
-            return
+        # if is_follow_up:
+        #     return
 
-        if len(menu_results) != 1:
-            self.active_menu_item = None
+        # if not menu_results:
+        #     return
+
+        if menu_results:
+            # 1. Update menu subject
+            subject = self.update_menu_subject(menu_results)
+
+            if subject is not None:
+                self.active_menu_subject = subject
+
+            # 2. Update exact item only when one item is retrieved/queried
+            if len(menu_results) == 1:
+                self.update_active_menu_item(menu_results)
+
+            else:
+                self.active_menu_item = None
+                # return
+        
+        if info_results:
+            self.update_active_info_topic(info_results)
+
+            
+        
+    
+    def update_active_info_topic(self, info_results: list[dict]) -> None:
+        """Update the active restaurant info topic"""
+
+        if not info_results:
             return
         
-        if not is_follow_up:
-            self.update_active_menu_item(menu_results)
+        topics = []
+
+        for result in info_results:
+            metadata = result.get("metadata", {})
+
+            topic = metadata.get("topic")
+
+            if topic:
+                topics.append(self.normalize_info_topic(str(topic)))
+
+        if not topics:
+            return
+
+        unique_topics = set(topics)
+
+        # Clear only when retrieval points to multiple unrelated topics
+        if len(unique_topics) != 1:
+            # self.active_info_topic = None
+            return
+
+        self.active_info_topic = topics[0]
+
+
+
+            
 
 
     def build_model_input(self, cleaned_question: str, menu_context: str, information_context: str, is_follow_up: bool) -> list[dict[str, str]]:
@@ -486,7 +598,35 @@ Rules:
             "name": str(name),
             "category": str(category or ""),
         }
-    
+
+    def update_menu_subject(self, menu_results: list[dict]) -> str | None:
+        """Return a menu subject if all retrieved results are the same dish"""
+
+        if not menu_results:
+            return
+
+        names = []
+
+        for result in menu_results:
+            metadata = result.get("metadata", {})
+            name = str(metadata.get("name", "")).strip()
+
+            if not name:
+                continue
+
+            names.append(name)
+
+        if not names:
+            return
+
+        normalized_names = {
+            self.normalize_menu_name(name) for name in names
+        }
+
+        if len(normalized_names) == 1:
+            return names[0]
+
+        return None
     
 
     def trim_history(self) -> None:
@@ -502,6 +642,7 @@ Rules:
 
         self.history.clear()
         self.active_info_topic = None
+        self.active_menu_subject = None
         self.active_menu_item = None
 
 
@@ -544,6 +685,13 @@ Rules:
     - size is for portion/container size/quantity such as small, large, pint, quart, pt, qt, etc.
     - option is for selectable menu options such as french fries, pork fried rice, shrimp fried rice, etc.
     - Do not include the option text inside other fields like dish_name.
+
+    Follow-up Rules:
+    - A property question is not a filtering constraint.
+    - "Is it spicy?" -> spicy = null
+    - "Is Shrimp with Lobster Sauce spicy?" -> spicy = null
+    - "Show me spicy shrimp" -> spicy = true
+    - "Show me non-spicy chicken" -> spicy = false
 
     Dish Name Rules:
     - dish_name should contain the full named dish when the customer refers to a specific dish.
@@ -667,6 +815,39 @@ Rules:
         )
 
         return normalized
+
+    
+
+    def normalize_info_topic(self, topic: str) -> str:
+        INFO_TOPIC_GROUPS = {
+            "delivery": {
+                "delivery",
+                "delivery_radius",
+                "delivery_time",
+            },
+
+            "ordering": {
+                "phone_ordering",
+                "online_ordering",
+                "scheduled_orders",
+            },
+
+            "hours": {
+                "regular_hours",
+                "holiday_hours",
+            },
+
+            "payment": {
+                "payment_methods",
+                "minimum_order",
+            },
+        }
+
+        for group, topics in INFO_TOPIC_GROUPS.items():
+            if topic in topics:
+                return group
+
+        return topic
 
 
     def build_menu_where(
@@ -901,6 +1082,12 @@ Rules:
     def ask(self, question: str) -> str:
         """Send a customer question to the AI assistant and return the response."""
 
+        # print("\n--- STATE ENTERING ASK ---")
+        # print("ASSISTANT ID:", id(self))
+        # print("HISTORY LENGTH:", len(self.history))
+        # print("MENU SUBJECT:", self.active_menu_subject)
+        # print("MENU ITEM:", self.active_menu_item)
+        # print("INFO TOPIC:", self.active_info_topic)
         # 1. Validate
         cleaned_question = self.validate_question(question)
 
@@ -914,10 +1101,19 @@ Rules:
         route = self.route_question(cleaned_question)
 
         if is_follow_up:
-            if self.active_menu_item:
-                route = "menu"
+            if self.active_menu_item or self.active_menu_subject:
+                route = self.route_menu_follow_up(cleaned_question)
             elif self.active_info_topic:
                 route = "info"
+
+        if (
+            not is_follow_up
+            and route in {"menu", "both"}
+        ):
+            self.active_menu_subject = None
+            self.active_menu_item = None
+
+        
 
         # 5. Extract menu constraints when retrieval is needed
         menu_where = None
@@ -946,21 +1142,28 @@ Rules:
         # 8. Apply context filtering
         filtered_menu_results, filtered_info_results = self.filter_context(menu_results, info_results)
 
-        # 9. Debug
-        # self.debug_query(question=question,
-        #     followup=is_follow_up,
-        #     active_menu=self.active_menu_item,
-        #     active_topic=self.active_info_topic,
-        #     route=route,
-        #     rewritten_query=retrieval_query,
-        #     menu_results=menu_results,
-        #     filtered_menu=filtered_menu_results,
-        #     info_results=info_results,
-        #     filtered_info=filtered_info_results)
+        
 
         # 10. Update conversation state
-        self.update_conversation_state(filtered_menu_results, is_follow_up)
+        self.update_conversation_state(filtered_menu_results, filtered_info_results, is_follow_up)
 
+        # print("\n--- STATE AFTER UPDATE ---")
+        # print("MENU SUBJECT:", self.active_menu_subject)
+        # print("MENU ITEM:", self.active_menu_item)
+        # print("INFO TOPIC:", self.active_info_topic)
+
+        # 9. Debug
+        self.debug_query(question=question,
+            followup=is_follow_up,
+            active_menu=self.active_menu_item,
+            active_topic=self.active_info_topic,
+            route=route,
+            rewritten_query=retrieval_query,
+            menu_results=menu_results,
+            filtered_menu=filtered_menu_results,
+            info_results=info_results,
+            filtered_info=filtered_info_results)
+        
         # 11. Format retrieved context
         menu_context, information_context = self.format_contexts(filtered_menu_results, filtered_info_results)
 

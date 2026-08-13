@@ -5,6 +5,15 @@ Type 'Exit' to quit and close the assistant.
 Type 'reset' to start a new conversation.
 Customer: Do you have General Tso's Chicken?
 
+--- MENU CONSTRAINTS ---
+category=None group_type=None protein=None spicy=None exclude_categories=[] min_price=None max_price=None size=None option=None menu_number=None dish_name="General Tso's Chicken"
+
+--- CHROMA WHERE ---
+None
+
+ MENU SCORES
+INFO SCORES
+
 --- Do you have General Tso's Chicken? ---
 
 FOLLOW-UP:
@@ -26,7 +35,7 @@ REWRITTEN QUERY:
 Do you have General Tso's Chicken?
 
 RAW MENU RESULTS:
-score=0.6097743
+score=0.6097826399999999
 Menu number: S10
 Name: General Tsos Chicken
 Category: Chefs Specialties
@@ -34,7 +43,7 @@ Spicy: Yes
 Available sizes and prices:
 - Price: $13.85
 
-score=0.5909418
+score=0.5909831
 Menu number: L20
 Name: General Tsos Chicken
 Category: Lunch Special
@@ -42,7 +51,7 @@ Spicy: Yes
 Available sizes and prices:
 - Price: $10.25
 
-score=0.5732725599999999
+score=0.57499543
 Menu number: C17
 Name: General Tsos Chicken
 Category: Special Combination Plates
@@ -50,7 +59,7 @@ Spicy: Yes
 Available sizes and prices:
 - Price: $11.95
 
-score=0.5528122200000001
+score=0.55288267
 Menu number: D1
 Name: General Tsos Chicken: Crab Rangoons: Chicken Wings
 Category: All Day Special
@@ -58,17 +67,33 @@ Spicy: Yes
 Available sizes and prices:
 - Price: $12.65
 
-score=0.54431388
+score=0.5444741799999999
 Menu number: D5
 Name: General Tsos Chicken: Egg Roll: Crab Rangoon
 Category: All Day Special
 Spicy: Yes
 Available sizes and prices:
 - Price: $12.65
+
+score=0.54315287
+Menu number: E2
+Name: General Tsos Chicken: Crab Rangoon
+Category: All Day Special
+Spicy: Yes
+Available sizes and prices:
+- Price: $10.85
+
+score=0.54144323
+Menu number: E1
+Name: General Tsos Chicken: Chicken Fingers
+Category: All Day Special
+Spicy: Yes
+Available sizes and prices:
+- Price: $10.85
 
 
 FILTERED MENU RESULTS:
-score=0.6097743
+score=0.6097826399999999
 Menu number: S10
 Name: General Tsos Chicken
 Category: Chefs Specialties
@@ -76,7 +101,7 @@ Spicy: Yes
 Available sizes and prices:
 - Price: $13.85
 
-score=0.5909418
+score=0.5909831
 Menu number: L20
 Name: General Tsos Chicken
 Category: Lunch Special
@@ -84,7 +109,7 @@ Spicy: Yes
 Available sizes and prices:
 - Price: $10.25
 
-score=0.5732725599999999
+score=0.57499543
 Menu number: C17
 Name: General Tsos Chicken
 Category: Special Combination Plates
@@ -92,7 +117,7 @@ Spicy: Yes
 Available sizes and prices:
 - Price: $11.95
 
-score=0.5528122200000001
+score=0.55288267
 Menu number: D1
 Name: General Tsos Chicken: Crab Rangoons: Chicken Wings
 Category: All Day Special
@@ -100,30 +125,59 @@ Spicy: Yes
 Available sizes and prices:
 - Price: $12.65
 
-score=0.54431388
+score=0.5444741799999999
 Menu number: D5
 Name: General Tsos Chicken: Egg Roll: Crab Rangoon
 Category: All Day Special
 Spicy: Yes
 Available sizes and prices:
 - Price: $12.65
+
+score=0.54315287
+Menu number: E2
+Name: General Tsos Chicken: Crab Rangoon
+Category: All Day Special
+Spicy: Yes
+Available sizes and prices:
+- Price: $10.85
+
+score=0.54144323
+Menu number: E1
+Name: General Tsos Chicken: Chicken Fingers
+Category: All Day Special
+Spicy: Yes
+Available sizes and prices:
+- Price: $10.85
 
 
 RAW INFO RESULTS:
 
 FILTERED INFO RESULTS:
-Assistant: Yes, Ming House offers General Tsos Chicken in several options:
+Assistant: Yes, Ming House has General Tsos Chicken available in several options:
 
-- S10. General Tsos Chicken (Chef's Specialties) for $13.85
-- L20. General Tsos Chicken (Lunch Special) for $10.25, served with pork fried rice and a choice of one egg roll or one can of soda
-- C17. General Tsos Chicken (Special Combination Plates) for $11.95, served with pork fried rice and one egg roll
-- D1. General Tsos Chicken with Crab Rangoons and Chicken Wings (All Day Special) for $12.65
-- D5. General Tsos Chicken with Egg Roll and Crab Rangoon (All Day Special) for $12.65
+- S10. General Tsos Chicken (Chef's Specialties) - $13.85
+- L20. General Tsos Chicken (Lunch Special) - $10.25  
+  Served with pork fried rice and a choice of one egg roll or one can of soda.
+- C17. General Tsos Chicken (Special Combination Plates) - $11.95  
+  Served with pork fried rice and one egg roll.
+- D1. General Tsos Chicken: Crab Rangoons: Chicken Wings (All Day Special) - $12.65
+- D5. General Tsos Chicken: Egg Roll: Crab Rangoon (All Day Special) - $12.65
+- E2. General Tsos Chicken: Crab Rangoon (All Day Special) - $10.85
+- E1. General Tsos Chicken: Chicken Fingers (All Day Special) - $10.85
 
-If you'd like, I can help you choose the best option for your preferences.
+Let me know if you want more details about any of these options.
 
 
 Customer: What shrimp dishes do you have?
+
+--- MENU CONSTRAINTS ---
+category=None group_type=None protein='shrimp' spicy=None exclude_categories=[] min_price=None max_price=None size=None option=None menu_number=None dish_name=None
+
+--- CHROMA WHERE ---
+None
+
+ MENU SCORES
+INFO SCORES
 
 --- What shrimp dishes do you have? ---
 
@@ -131,7 +185,7 @@ FOLLOW-UP:
 False
 
 ACTIVE MENU ITEM:
-{'number': 'S10', 'name': 'General Tsos Chicken', 'category': 'Chefs Specialties'}
+None
 
 ACTIVE INFORMATION TOPIC:
 None
@@ -146,7 +200,7 @@ REWRITTEN QUERY:
 What shrimp dishes do you have?
 
 RAW MENU RESULTS:
-score=0.55910408
+score=0.5591558
 Menu number: 95
 Name: Shrimp w. Cashew Nuts
 Category: Shrimp
@@ -154,7 +208,7 @@ Spicy: No
 Available sizes and prices:
 - Price: $14.75
 
-score=0.55579484
+score=0.55588496
 Menu number: 91
 Name: Shrimp w. Mixed Vegetable
 Category: Shrimp
@@ -163,7 +217,7 @@ Available sizes and prices:
 - (Pt): $10.45
 - (Qt): $14.75
 
-score=0.55116707
+score=0.5511661
 Menu number: 89
 Name: Shrimp w. Snow Peas
 Category: Shrimp
@@ -172,7 +226,7 @@ Available sizes and prices:
 - (Pt): $10.45
 - (Qt): $14.75
 
-score=0.54910517
+score=0.54904133
 Menu number: 92
 Name: Shrimp w. Garlic Sauce
 Category: Shrimp
@@ -180,9 +234,99 @@ Spicy: Yes
 Available sizes and prices:
 - Price: $14.75
 
-score=0.5482265
+score=0.54816228
 Menu number: 87
 Name: Shrimp w. Lobster Sauce
+Category: Shrimp
+Spicy: No
+Available sizes and prices:
+- (Pt): $10.45
+- (Qt): $14.75
+
+score=0.5478820799999999
+Menu number: 90
+Name: Shrimp w. Curry Sauce
+Category: Shrimp
+Spicy: Yes
+Available sizes and prices:
+- (Pt): $10.45
+- (Qt): $14.75
+
+score=0.5469371000000001
+Menu number: C4
+Name: Shrimp w. Lobster Sauce
+Category: Special Combination Plates
+Spicy: No
+Available sizes and prices:
+- Price: $11.95
+
+score=0.54620516
+Menu number: 88
+Name: Shrimp w. Chinese Veg
+Category: Shrimp
+Spicy: No
+Available sizes and prices:
+- (Pt): $10.45
+- (Qt): $14.75
+
+score=0.54613584
+Menu number: 98
+Name: Shrimp w. Coconut
+Category: Shrimp
+Spicy: No
+Available sizes and prices:
+- Price: $14.75
+
+score=0.54309595
+Menu number: 100
+Name: Shrimp w. Chili Sauce
+Category: Shrimp
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.75
+
+score=0.5413097
+Menu number: C12
+Name: Shrimp w. Broccoli
+Category: Special Combination Plates
+Spicy: No
+Available sizes and prices:
+- Price: $11.95
+
+score=0.53971797
+Menu number: 97
+Name: Shrimp w. Broccoli
+Category: Shrimp
+Spicy: No
+Available sizes and prices:
+- (Pt): $10.45
+- (Qt): $14.75
+
+score=0.53528592
+Menu number: S15
+Name: Sesame Shrimp
+Category: Chefs Specialties
+Spicy: No
+Available sizes and prices:
+- Price: $14.85
+
+score=0.53327304
+Menu number: A4
+Name: Fried Jumbo Shrimp (5)
+Category: American Dishes
+Spicy: No
+Available sizes and prices:
+- [w. French Fries]: $11.05
+- [w. Plain Fried Rice]: $11.05
+- [w. Pork Fried Rice]: $11.85
+- [w. Chicken Fried Rice]: $11.85
+- [w. Vegetable Fried Rice]: $11.85
+- [w. Beef Fried Rice]: $12.35
+- [w. Shrimp Fried Rice]: $12.35
+
+score=0.53269535
+Menu number: 86
+Name: Shrimp w. Bean Curd
 Category: Shrimp
 Spicy: No
 Available sizes and prices:
@@ -191,7 +335,7 @@ Available sizes and prices:
 
 
 FILTERED MENU RESULTS:
-score=0.55910408
+score=0.5591558
 Menu number: 95
 Name: Shrimp w. Cashew Nuts
 Category: Shrimp
@@ -199,7 +343,7 @@ Spicy: No
 Available sizes and prices:
 - Price: $14.75
 
-score=0.55579484
+score=0.55588496
 Menu number: 91
 Name: Shrimp w. Mixed Vegetable
 Category: Shrimp
@@ -208,7 +352,7 @@ Available sizes and prices:
 - (Pt): $10.45
 - (Qt): $14.75
 
-score=0.55116707
+score=0.5511661
 Menu number: 89
 Name: Shrimp w. Snow Peas
 Category: Shrimp
@@ -217,7 +361,7 @@ Available sizes and prices:
 - (Pt): $10.45
 - (Qt): $14.75
 
-score=0.54910517
+score=0.54904133
 Menu number: 92
 Name: Shrimp w. Garlic Sauce
 Category: Shrimp
@@ -225,9 +369,99 @@ Spicy: Yes
 Available sizes and prices:
 - Price: $14.75
 
-score=0.5482265
+score=0.54816228
 Menu number: 87
 Name: Shrimp w. Lobster Sauce
+Category: Shrimp
+Spicy: No
+Available sizes and prices:
+- (Pt): $10.45
+- (Qt): $14.75
+
+score=0.5478820799999999
+Menu number: 90
+Name: Shrimp w. Curry Sauce
+Category: Shrimp
+Spicy: Yes
+Available sizes and prices:
+- (Pt): $10.45
+- (Qt): $14.75
+
+score=0.5469371000000001
+Menu number: C4
+Name: Shrimp w. Lobster Sauce
+Category: Special Combination Plates
+Spicy: No
+Available sizes and prices:
+- Price: $11.95
+
+score=0.54620516
+Menu number: 88
+Name: Shrimp w. Chinese Veg
+Category: Shrimp
+Spicy: No
+Available sizes and prices:
+- (Pt): $10.45
+- (Qt): $14.75
+
+score=0.54613584
+Menu number: 98
+Name: Shrimp w. Coconut
+Category: Shrimp
+Spicy: No
+Available sizes and prices:
+- Price: $14.75
+
+score=0.54309595
+Menu number: 100
+Name: Shrimp w. Chili Sauce
+Category: Shrimp
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.75
+
+score=0.5413097
+Menu number: C12
+Name: Shrimp w. Broccoli
+Category: Special Combination Plates
+Spicy: No
+Available sizes and prices:
+- Price: $11.95
+
+score=0.53971797
+Menu number: 97
+Name: Shrimp w. Broccoli
+Category: Shrimp
+Spicy: No
+Available sizes and prices:
+- (Pt): $10.45
+- (Qt): $14.75
+
+score=0.53528592
+Menu number: S15
+Name: Sesame Shrimp
+Category: Chefs Specialties
+Spicy: No
+Available sizes and prices:
+- Price: $14.85
+
+score=0.53327304
+Menu number: A4
+Name: Fried Jumbo Shrimp (5)
+Category: American Dishes
+Spicy: No
+Available sizes and prices:
+- [w. French Fries]: $11.05
+- [w. Plain Fried Rice]: $11.05
+- [w. Pork Fried Rice]: $11.85
+- [w. Chicken Fried Rice]: $11.85
+- [w. Vegetable Fried Rice]: $11.85
+- [w. Beef Fried Rice]: $12.35
+- [w. Shrimp Fried Rice]: $12.35
+
+score=0.53269535
+Menu number: 86
+Name: Shrimp w. Bean Curd
 Category: Shrimp
 Spicy: No
 Available sizes and prices:
@@ -238,24 +472,61 @@ Available sizes and prices:
 RAW INFO RESULTS:
 
 FILTERED INFO RESULTS:
-Assistant: Ming House offers the following shrimp dishes:
+Assistant: Ming House offers a variety of shrimp dishes including:
 
 - 95. Shrimp w. Cashew Nuts — $14.75
 - 91. Shrimp w. Mixed Vegetable
-  - Pint: $10.45
-  - Quart: $14.75
+  - Pint (Pt): $10.45
+  - Quart (Qt): $14.75
 - 89. Shrimp w. Snow Peas
-  - Pint: $10.45
-  - Quart: $14.75
-- 92. Shrimp w. Garlic Sauce (spicy) — $14.75
+  - Pint (Pt): $10.45
+  - Quart (Qt): $14.75
+- 92. Shrimp w. Garlic Sauce (Spicy) — $14.75
 - 87. Shrimp w. Lobster Sauce
-  - Pint: $10.45
-  - Quart: $14.75
+  - Pint (Pt): $10.45
+  - Quart (Qt): $14.75
+- 90. Shrimp w. Curry Sauce (Spicy)
+  - Pint (Pt): $10.45
+  - Quart (Qt): $14.75
+- 88. Shrimp w. Chinese Veg
+  - Pint (Pt): $10.45
+  - Quart (Qt): $14.75
+- 98. Shrimp w. Coconut — $14.75
+- 100. Shrimp w. Chili Sauce (Spicy) — $14.75
+- 97. Shrimp w. Broccoli
+  - Pint (Pt): $10.45
+  - Quart (Qt): $14.75
+- 86. Shrimp w. Bean Curd
+  - Pint (Pt): $10.45
+  - Quart (Qt): $14.75
 
-Let me know if you want details about any of these dishes!
+Also available under special categories:
+
+- C4. Shrimp w. Lobster Sauce (Special Combination Plate) — $11.95, served with pork fried rice and one egg roll
+- C12. Shrimp w. Broccoli (Special Combination Plate) — $11.95, served with pork fried rice and one egg roll
+- S15. Sesame Shrimp (Chef's Specialty) — $14.85
+- A4. Fried Jumbo Shrimp (5) (American Dishes) available with various sides:
+  - w. French Fries: $11.05
+  - w. Plain Fried Rice: $11.05
+  - w. Pork Fried Rice: $11.85
+  - w. Chicken Fried Rice: $11.85
+  - w. Vegetable Fried Rice: $11.85
+  - w. Beef Fried Rice: $12.35
+  - w. Shrimp Fried Rice: $12.35
+
+If you'd like a recommendation or more details on any dish, please let me know!
 
 
 Customer: What time do you close on Friday?
+
+--- MENU CONSTRAINTS ---
+None
+
+--- CHROMA WHERE ---
+None
+
+ MENU SCORES
+INFO SCORES
 
 --- What time do you close on Friday? ---
 
@@ -263,10 +534,10 @@ FOLLOW-UP:
 False
 
 ACTIVE MENU ITEM:
-{'number': '95', 'name': 'Shrimp w. Cashew Nuts', 'category': 'Shrimp'}
+None
 
 ACTIVE INFORMATION TOPIC:
-None
+hours
 
 ROUTE:
 info
@@ -349,25 +620,19 @@ New Year's Eve: Normal hours
 New Year's Day: Normal hours
 Other holidays: Normal hours unless otherwise announced
 
-score=0.23432160000000002
-Source: faq
-Topic: scheduled_orders
-Title: Can I schedule an order for later?
-Text: Ming House scheduled orders information.
-Question: Can I schedule an order for later?
-Answer: Scheduled orders may be available, particularly for larger orders. Please call the restaurant to arrange one.
-
-score=0.2184756
-Source: restaurant_info
-Topic: phone
-Title: Phone
-Text: Ming House Phone:
-508-756-6888
-
-Assistant: Ming House closes at 11:00 PM on Fridays. If you have any other questions, feel free to ask!
+Assistant: Ming House closes at 11:00 PM on Fridays.
 
 
 Customer: Can I order over the phone?
+
+--- MENU CONSTRAINTS ---
+None
+
+--- CHROMA WHERE ---
+None
+
+ MENU SCORES
+INFO SCORES
 
 --- Can I order over the phone? ---
 
@@ -375,10 +640,10 @@ FOLLOW-UP:
 False
 
 ACTIVE MENU ITEM:
-{'number': '95', 'name': 'Shrimp w. Cashew Nuts', 'category': 'Shrimp'}
+None
 
 ACTIVE INFORMATION TOPIC:
-None
+ordering
 
 ROUTE:
 info
@@ -394,7 +659,7 @@ RAW MENU RESULTS:
 FILTERED MENU RESULTS:
 
 RAW INFO RESULTS:
-score=0.6939422
+score=0.6939302
 Source: faq
 Topic: phone_ordering
 Title: Can I order over the phone?
@@ -402,7 +667,7 @@ Text: Ming House phone ordering information.
 Question: Can I order over the phone?
 Answer: Yes. Customers may place orders directly over the phone.
 
-score=0.4915404
+score=0.49150649999999996
 Source: faq
 Topic: online_ordering
 Title: Can I order online?
@@ -410,7 +675,7 @@ Text: Ming House online ordering information.
 Question: Can I order online?
 Answer: Yes. Online ordering is currently available through DoorDash.
 
-score=0.48446829999999996
+score=0.48443174
 Source: faq
 Topic: scheduled_orders
 Title: Can I schedule an order for later?
@@ -418,7 +683,7 @@ Text: Ming House scheduled orders information.
 Question: Can I schedule an order for later?
 Answer: Scheduled orders may be available, particularly for larger orders. Please call the restaurant to arrange one.
 
-score=0.43458070000000004
+score=0.43454539999999997
 Source: restaurant_info
 Topic: online_ordering
 Title: Online Ordering
@@ -427,7 +692,7 @@ provider: DoorDash, url: https://www.doordash.com/store/ming-house-31558607/
 
 
 FILTERED INFO RESULTS:
-score=0.6939422
+score=0.6939302
 Source: faq
 Topic: phone_ordering
 Title: Can I order over the phone?
@@ -440,16 +705,25 @@ Assistant: Yes, you can order over the phone at Ming House.
 
 Customer: Can I order Sesame Chicken online?
 
+--- MENU CONSTRAINTS ---
+category=None group_type=None protein=None spicy=None exclude_categories=[] min_price=None max_price=None size=None option=None menu_number=None dish_name='Sesame Chicken'
+
+--- CHROMA WHERE ---
+None
+
+ MENU SCORES
+INFO SCORES
+
 --- Can I order Sesame Chicken online? ---
 
 FOLLOW-UP:
 False
 
 ACTIVE MENU ITEM:
-{'number': '95', 'name': 'Shrimp w. Cashew Nuts', 'category': 'Shrimp'}
+None
 
 ACTIVE INFORMATION TOPIC:
-None
+ordering
 
 ROUTE:
 both
@@ -469,7 +743,7 @@ Spicy: No
 Available sizes and prices:
 - Price: $13.85
 
-score=0.5965811599999999
+score=0.59669423
 Menu number: L22
 Name: Sesame Chicken
 Category: Lunch Special
@@ -477,7 +751,7 @@ Spicy: No
 Available sizes and prices:
 - Price: $10.25
 
-score=0.58726758
+score=0.5872594
 Menu number: E7
 Name: Sesame Chicken: Chicken Wings
 Category: All Day Special
@@ -485,7 +759,7 @@ Spicy: No
 Available sizes and prices:
 - Price: $10.85
 
-score=0.5768490399999999
+score=0.57684886
 Menu number: C16
 Name: Sesame Chicken
 Category: Special Combination Plates
@@ -493,9 +767,17 @@ Spicy: No
 Available sizes and prices:
 - Price: $11.95
 
-score=0.55195683
+score=0.55192435
 Menu number: D2
 Name: Sesame Chicken: B.B.Q Chicken Wings: Chicken Finger
+Category: All Day Special
+Spicy: No
+Available sizes and prices:
+- Price: $12.65
+
+score=0.5268408
+Menu number: D8
+Name: Sesame Chicken: Crab Rangoon: Chicken Wings
 Category: All Day Special
 Spicy: No
 Available sizes and prices:
@@ -511,7 +793,7 @@ Spicy: No
 Available sizes and prices:
 - Price: $13.85
 
-score=0.5965811599999999
+score=0.59669423
 Menu number: L22
 Name: Sesame Chicken
 Category: Lunch Special
@@ -519,7 +801,7 @@ Spicy: No
 Available sizes and prices:
 - Price: $10.25
 
-score=0.58726758
+score=0.5872594
 Menu number: E7
 Name: Sesame Chicken: Chicken Wings
 Category: All Day Special
@@ -527,7 +809,7 @@ Spicy: No
 Available sizes and prices:
 - Price: $10.85
 
-score=0.5768490399999999
+score=0.57684886
 Menu number: C16
 Name: Sesame Chicken
 Category: Special Combination Plates
@@ -535,9 +817,17 @@ Spicy: No
 Available sizes and prices:
 - Price: $11.95
 
-score=0.55195683
+score=0.55192435
 Menu number: D2
 Name: Sesame Chicken: B.B.Q Chicken Wings: Chicken Finger
+Category: All Day Special
+Spicy: No
+Available sizes and prices:
+- Price: $12.65
+
+score=0.5268408
+Menu number: D8
+Name: Sesame Chicken: Crab Rangoon: Chicken Wings
 Category: All Day Special
 Spicy: No
 Available sizes and prices:
@@ -609,16 +899,27 @@ Text: Ming House scheduled orders information.
 Question: Can I schedule an order for later?
 Answer: Scheduled orders may be available, particularly for larger orders. Please call the restaurant to arrange one.
 
-Assistant: Yes, you can order Sesame Chicken online from Ming House through DoorDash. The Sesame Chicken is available in several options:
+Assistant: Yes, you can order Sesame Chicken online from Ming House through DoorDash. 
 
--  S7. Sesame Chicken (Chef's Specialties) - $13.85
--  L22. Sesame Chicken (Lunch Special) - $10.25, served with pork fried rice and choice of one egg roll or one can of soda
--  C16. Sesame Chicken (Special Combination Plates) - $11.95, served with pork fried rice and one egg roll
+Here are your Sesame Chicken options:
 
-You can place your order online via DoorDash at https://www.doordash.com/store/ming-house-31558607/.
+- S7. Sesame Chicken (Chef's Specialties) - $13.85
+- L22. Sesame Chicken (Lunch Special) - $10.25 (served with pork fried rice and a choice of one egg roll or one can of soda)
+- C16. Sesame Chicken (Special Combination Plates) - $11.95 (served with pork fried rice and one egg roll)
+
+You can order any of these online via DoorDash's Ming House page.
 
 
 Customer: I'm looking for something spicy. What do you recommend?
+
+--- MENU CONSTRAINTS ---
+category=None group_type=None protein=None spicy=True exclude_categories=[] min_price=None max_price=None size=None option=None menu_number=None dish_name=None
+
+--- CHROMA WHERE ---
+{'spicy': True}
+
+ MENU SCORES
+INFO SCORES
 
 --- I'm looking for something spicy. What do you recommend? ---
 
@@ -626,10 +927,10 @@ FOLLOW-UP:
 False
 
 ACTIVE MENU ITEM:
-{'number': 'S7', 'name': 'Sesame Chicken', 'category': 'Chefs Specialties'}
+None
 
 ACTIVE INFORMATION TOPIC:
-None
+ordering
 
 ROUTE:
 menu
@@ -649,7 +950,7 @@ Spicy: Yes
 Available sizes and prices:
 - Price: $14.75
 
-score=0.36976220000000004
+score=0.36976284000000004
 Menu number: C15
 Name: Hot & Spicy Chicken
 Category: Special Combination Plates
@@ -665,7 +966,7 @@ Spicy: Yes
 Available sizes and prices:
 - Price: $14.85
 
-score=0.35970616
+score=0.35973200000000005
 Menu number: L26
 Name: Hot & Spicy Chicken or Beef
 Category: Lunch Special
@@ -674,13 +975,93 @@ Available sizes and prices:
 - (Chicken): $10.25
 - (Beef): $10.25
 
-score=0.35626846999999995
+score=0.35627359999999997
 Menu number: 68
 Name: Hot & Spicy Chicken
 Category: Poultry
 Spicy: Yes
 Available sizes and prices:
 - Price: $14.45
+
+score=0.3433779
+Menu number: S12
+Name: Chicken w. Orange Flavor
+Category: Chefs Specialties
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.05
+
+score=0.34244895
+Menu number: S9
+Name: Triple Delight w. Garlic Sauce
+Category: Chefs Specialties
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.35
+
+score=0.34157309999999996
+Menu number: 80
+Name: Beef w. Garlic Sauce
+Category: Beef
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.75
+
+score=0.33781320000000004
+Menu number: 72
+Name: Chicken w. Eggplant w. Garlic Sc
+Category: Poultry
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.45
+
+score=0.33479499999999995
+Menu number: 100
+Name: Shrimp w. Chili Sauce
+Category: Shrimp
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.75
+
+score=0.3276635
+Menu number: 78
+Name: Szechuan Beef
+Category: Beef
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.75
+
+score=0.32677140000000005
+Menu number: 101
+Name: Hot & Spicy Shrimp
+Category: Shrimp
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.75
+
+score=0.3260537
+Menu number: 79
+Name: Hunan Beef
+Category: Beef
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.75
+
+score=0.32449185999999997
+Menu number: C14
+Name: Chicken w. Garlic Sauce
+Category: Special Combination Plates
+Spicy: Yes
+Available sizes and prices:
+- Price: $11.95
+
+score=0.32289636
+Menu number: 113
+Name: Eggplant w. Garlic Sauce
+Category: Vegetable
+Spicy: Yes
+Available sizes and prices:
+- Price: $10.35
 
 
 FILTERED MENU RESULTS:
@@ -692,7 +1073,7 @@ Spicy: Yes
 Available sizes and prices:
 - Price: $14.75
 
-score=0.36976220000000004
+score=0.36976284000000004
 Menu number: C15
 Name: Hot & Spicy Chicken
 Category: Special Combination Plates
@@ -708,7 +1089,7 @@ Spicy: Yes
 Available sizes and prices:
 - Price: $14.85
 
-score=0.35970616
+score=0.35973200000000005
 Menu number: L26
 Name: Hot & Spicy Chicken or Beef
 Category: Lunch Special
@@ -717,7 +1098,7 @@ Available sizes and prices:
 - (Chicken): $10.25
 - (Beef): $10.25
 
-score=0.35626846999999995
+score=0.35627359999999997
 Menu number: 68
 Name: Hot & Spicy Chicken
 Category: Poultry
@@ -725,22 +1106,112 @@ Spicy: Yes
 Available sizes and prices:
 - Price: $14.45
 
+score=0.3433779
+Menu number: S12
+Name: Chicken w. Orange Flavor
+Category: Chefs Specialties
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.05
+
+score=0.34244895
+Menu number: S9
+Name: Triple Delight w. Garlic Sauce
+Category: Chefs Specialties
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.35
+
+score=0.34157309999999996
+Menu number: 80
+Name: Beef w. Garlic Sauce
+Category: Beef
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.75
+
+score=0.33781320000000004
+Menu number: 72
+Name: Chicken w. Eggplant w. Garlic Sc
+Category: Poultry
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.45
+
+score=0.33479499999999995
+Menu number: 100
+Name: Shrimp w. Chili Sauce
+Category: Shrimp
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.75
+
+score=0.3276635
+Menu number: 78
+Name: Szechuan Beef
+Category: Beef
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.75
+
+score=0.32677140000000005
+Menu number: 101
+Name: Hot & Spicy Shrimp
+Category: Shrimp
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.75
+
+score=0.3260537
+Menu number: 79
+Name: Hunan Beef
+Category: Beef
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.75
+
+score=0.32449185999999997
+Menu number: C14
+Name: Chicken w. Garlic Sauce
+Category: Special Combination Plates
+Spicy: Yes
+Available sizes and prices:
+- Price: $11.95
+
+score=0.32289636
+Menu number: 113
+Name: Eggplant w. Garlic Sauce
+Category: Vegetable
+Spicy: Yes
+Available sizes and prices:
+- Price: $10.35
+
 
 RAW INFO RESULTS:
 
 FILTERED INFO RESULTS:
-Assistant: For something spicy at Ming House, here are some recommendations from different categories:
+Assistant: Here are some spicy dishes I recommend from Ming House:
 
 - 82. Hot & Spicy Beef (Beef) - $14.75
-- C15. Hot & Spicy Chicken (Special Combination Plates) - $11.95, served with pork fried rice and one egg roll
-- S6. Beef w. Orange Flavor (Chefs Specialties) - $14.85
-- L26. Hot & Spicy Chicken or Beef (Lunch Special) - Chicken or Beef for $10.25 each, served with pork fried rice and a choice of one egg roll or one can of soda
-- 68. Hot & Spicy Chicken (Poultry) - $14.45, served with a side of white rice
+- C15. Hot & Spicy Chicken (Special Combination Plate) - $11.95 (served with pork fried rice and one egg roll)
+- S6. Beef w. Orange Flavor (Chef's Specialties) - $14.85
+- L26. Hot & Spicy Chicken or Beef (Lunch Special) - Chicken: $10.25, Beef: $10.25 (served with pork fried rice and choice of one egg roll or one can of soda)
+- 100. Shrimp w. Chili Sauce (Shrimp) - $14.75
+- 78. Szechuan Beef (Beef) - $14.75
 
-If you want me to help narrow it down based on your preferences or meal time, please let me know!
+If you want, I can help narrow down choices based on your preferences for meat type or meal size.
 
 
 Customer: Do you sell pizza?
+
+--- MENU CONSTRAINTS ---
+category=None group_type=None protein=None spicy=None exclude_categories=[] min_price=None max_price=None size=None option=None menu_number=None dish_name=None
+
+--- CHROMA WHERE ---
+None
+
+ MENU SCORES
+INFO SCORES
 
 --- Do you sell pizza? ---
 
@@ -748,10 +1219,10 @@ FOLLOW-UP:
 False
 
 ACTIVE MENU ITEM:
-{'number': '82', 'name': 'Hot & Spicy Beef', 'category': 'Beef'}
+None
 
 ACTIVE INFORMATION TOPIC:
-None
+ordering
 
 ROUTE:
 both
@@ -763,6 +1234,14 @@ REWRITTEN QUERY:
 Do you sell pizza?
 
 RAW MENU RESULTS:
+score=0.2938853
+Menu number: O1
+Name: Fortune Cookies
+Category: Other
+Spicy: No
+Available sizes and prices:
+- (6 Per Bag): $1.50
+
 score=0.29369140000000005
 Menu number: S9
 Name: Triple Delight w. Garlic Sauce
@@ -771,15 +1250,7 @@ Spicy: Yes
 Available sizes and prices:
 - Price: $14.35
 
-score=0.29368209999999995
-Menu number: O1
-Name: Fortune Cookies
-Category: Other
-Spicy: No
-Available sizes and prices:
-- (6 Per Bag): $1.50
-
-score=0.29259895999999996
+score=0.2925814
 Menu number: 113
 Name: Eggplant w. Garlic Sauce
 Category: Vegetable
@@ -787,7 +1258,7 @@ Spicy: Yes
 Available sizes and prices:
 - Price: $10.35
 
-score=0.27751519999999996
+score=0.27756864000000003
 Menu number: S4
 Name: Triple Delight
 Category: Chefs Specialties
@@ -802,9 +1273,100 @@ Category: Chefs Specialties
 Spicy: No
 Available sizes and prices:
 - Price: $14.35
+
+score=0.26741123
+Menu number: O2
+Name: Made Crisp Noodles
+Category: Other
+Spicy: No
+Available sizes and prices:
+- (1): $1.00
+
+score=0.26696980000000003
+Menu number: S1
+Name: Happy Family
+Category: Chefs Specialties
+Spicy: No
+Available sizes and prices:
+- Price: $14.85
+
+score=0.2651445
+Menu number: 39
+Name: Roast Pork Lo Mein
+Category: Lo Mein
+Spicy: No
+Available sizes and prices:
+- (Pt): $8.05
+- (Qt): $11.25
+
+score=0.26394839999999997
+Menu number: 65
+Name: Chicken w. Garlic Sauce
+Category: Poultry
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.45
+
+score=0.26387154999999995
+Menu number: 38
+Name: Vegetable Lo Mein
+Category: Lo Mein
+Spicy: No
+Available sizes and prices:
+- (Pt): $7.85
+- (Qt): $10.85
+
+score=0.26140772999999995
+Menu number: 72
+Name: Chicken w. Eggplant w. Garlic Sc
+Category: Poultry
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.45
+
+score=0.26104474
+Menu number: 53
+Name: Pork w. Garlic Sauce
+Category: Pork
+Spicy: Yes
+Available sizes and prices:
+- Price: $12.95
+
+score=0.260467
+Menu number: 68
+Name: Hot & Spicy Chicken
+Category: Poultry
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.45
+
+score=0.25858749999999997
+Menu number: 17B
+Name: Scallion Pancakes
+Category: Appetizer
+Spicy: No
+Available sizes and prices:
+- Price: $6.45
+
+score=0.25678897
+Menu number: 60
+Name: Chicken w. Mushrooms
+Category: Poultry
+Spicy: No
+Available sizes and prices:
+- (Pt): $9.95
+- (Qt): $14.45
 
 
 FILTERED MENU RESULTS:
+score=0.2938853
+Menu number: O1
+Name: Fortune Cookies
+Category: Other
+Spicy: No
+Available sizes and prices:
+- (6 Per Bag): $1.50
+
 score=0.29369140000000005
 Menu number: S9
 Name: Triple Delight w. Garlic Sauce
@@ -813,15 +1375,7 @@ Spicy: Yes
 Available sizes and prices:
 - Price: $14.35
 
-score=0.29368209999999995
-Menu number: O1
-Name: Fortune Cookies
-Category: Other
-Spicy: No
-Available sizes and prices:
-- (6 Per Bag): $1.50
-
-score=0.29259895999999996
+score=0.2925814
 Menu number: 113
 Name: Eggplant w. Garlic Sauce
 Category: Vegetable
@@ -829,25 +1383,9 @@ Spicy: Yes
 Available sizes and prices:
 - Price: $10.35
 
-score=0.27751519999999996
-Menu number: S4
-Name: Triple Delight
-Category: Chefs Specialties
-Spicy: No
-Available sizes and prices:
-- Price: $14.85
-
-score=0.2765801
-Menu number: S5
-Name: Dragon & Pheonix
-Category: Chefs Specialties
-Spicy: No
-Available sizes and prices:
-- Price: $14.35
-
 
 RAW INFO RESULTS:
-score=0.32123106999999995
+score=0.32118270000000004
 Source: faq
 Topic: delivery
 Title: Do you deliver?
@@ -855,7 +1393,7 @@ Text: Ming House delivery information.
 Question: Do you deliver?
 Answer: Yes, we deliver to most locations in Worcester within approximately 4 miles.
 
-score=0.31772005999999997
+score=0.3176688
 Source: faq
 Topic: service_options
 Title: Is your restaurant dine-in or takeout only?
@@ -863,14 +1401,14 @@ Text: Ming House service options information.
 Question: Is your restaurant dine-in or takeout only?
 Answer: We offer dine-in, pickup, delivery, party orders, catering, and ordering through DoorDash.
 
-score=0.2951958
+score=0.29517099999999996
 Source: restaurant_info
 Topic: online_ordering
 Title: Online Ordering
 Text: Ming House Online Ordering:
 provider: DoorDash, url: https://www.doordash.com/store/ming-house-31558607/
 
-score=0.27041817
+score=0.2704065
 Source: faq
 Topic: online_ordering
 Title: Can I order online?
@@ -880,7 +1418,7 @@ Answer: Yes. Online ordering is currently available through DoorDash.
 
 
 FILTERED INFO RESULTS:
-score=0.32123106999999995
+score=0.32118270000000004
 Source: faq
 Topic: delivery
 Title: Do you deliver?
@@ -888,7 +1426,7 @@ Text: Ming House delivery information.
 Question: Do you deliver?
 Answer: Yes, we deliver to most locations in Worcester within approximately 4 miles.
 
-score=0.31772005999999997
+score=0.3176688
 Source: faq
 Topic: service_options
 Title: Is your restaurant dine-in or takeout only?
@@ -896,14 +1434,14 @@ Text: Ming House service options information.
 Question: Is your restaurant dine-in or takeout only?
 Answer: We offer dine-in, pickup, delivery, party orders, catering, and ordering through DoorDash.
 
-score=0.2951958
+score=0.29517099999999996
 Source: restaurant_info
 Topic: online_ordering
 Title: Online Ordering
 Text: Ming House Online Ordering:
 provider: DoorDash, url: https://www.doordash.com/store/ming-house-31558607/
 
-score=0.27041817
+score=0.2704065
 Source: faq
 Topic: online_ordering
 Title: Can I order online?
@@ -911,10 +1449,19 @@ Text: Ming House online ordering information.
 Question: Can I order online?
 Answer: Yes. Online ordering is currently available through DoorDash.
 
-Assistant: Ming House does not sell pizza. The menu focuses on Chinese cuisine specialties and does not list any pizza items. If you are looking for something specific from the menu, I would be happy to help with recommendations.
+Assistant: Ming House does not sell pizza. The menu features Chinese takeout items such as Fortune Cookies, Triple Delight with Garlic Sauce, Eggplant with Garlic Sauce, and more, but no pizza is listed. If you want to explore other menu options or need recommendations, feel free to ask!
 
 
 Customer: What's your phone number?
+
+--- MENU CONSTRAINTS ---
+None
+
+--- CHROMA WHERE ---
+None
+
+ MENU SCORES
+INFO SCORES
 
 --- What's your phone number? ---
 
@@ -922,10 +1469,10 @@ FOLLOW-UP:
 False
 
 ACTIVE MENU ITEM:
-{'number': 'S9', 'name': 'Triple Delight w. Garlic Sauce', 'category': 'Chefs Specialties'}
+None
 
 ACTIVE INFORMATION TOPIC:
-None
+ordering
 
 ROUTE:
 info
@@ -993,28 +1540,30 @@ Text: Ming House phone ordering information.
 Question: Can I order over the phone?
 Answer: Yes. Customers may place orders directly over the phone.
 
-score=0.3124285
-Source: restaurant_info
-Topic: address
-Title: Address
-Text: Ming House Address:
-217A Chandler St, Worcester, MA 01609
-
-Assistant: Ming House's phone number is 508-756-6888. You can call this number to place orders or for any inquiries.
+Assistant: Ming House phone number is 508-756-6888. You can call this number to place an order or ask any questions.
 
 
 Customer: Can you deliver to me?
 
+--- MENU CONSTRAINTS ---
+None
+
+--- CHROMA WHERE ---
+None
+
+ MENU SCORES
+INFO SCORES
+
 --- Can you deliver to me? ---
 
 FOLLOW-UP:
-False
+True
 
 ACTIVE MENU ITEM:
-{'number': 'S9', 'name': 'Triple Delight w. Garlic Sauce', 'category': 'Chefs Specialties'}
+None
 
 ACTIVE INFORMATION TOPIC:
-None
+ordering
 
 ROUTE:
 info
@@ -1023,30 +1572,14 @@ ORIGINAL QUERY:
 Can you deliver to me?
 
 REWRITTEN QUERY:
-Can you deliver to me?
+Ming House ordering. Customer follow-up: Can you deliver to me?
 
 RAW MENU RESULTS:
 
 FILTERED MENU RESULTS:
 
 RAW INFO RESULTS:
-score=0.45552813999999997
-Source: faq
-Topic: delivery
-Title: Do you deliver?
-Text: Ming House delivery information.
-Question: Do you deliver?
-Answer: Yes, we deliver to most locations in Worcester within approximately 4 miles.
-
-score=0.3811605
-Source: faq
-Topic: delivery
-Title: Is there a delivery fee?
-Text: Ming House delivery information.
-Question: Is there a delivery fee?
-Answer: The delivery fee is usually $2.00, but it may vary depending on distance, weather, or holidays.
-
-score=0.35053396000000003
+score=0.66167492
 Source: faq
 Topic: online_ordering
 Title: Can I order online?
@@ -1054,32 +1587,32 @@ Text: Ming House online ordering information.
 Question: Can I order online?
 Answer: Yes. Online ordering is currently available through DoorDash.
 
-score=0.32954779999999995
+score=0.63061482
+Source: faq
+Topic: phone_ordering
+Title: Can I order over the phone?
+Text: Ming House phone ordering information.
+Question: Can I order over the phone?
+Answer: Yes. Customers may place orders directly over the phone.
+
+score=0.62526035
 Source: restaurant_info
-Topic: delivery_radius
-Title: Delivery Radius
-Text: Ming House Delivery Radius:
-Most locations in Worcester within approximately 4 miles. The delivery fee may vary.
+Topic: online_ordering
+Title: Online Ordering
+Text: Ming House Online Ordering:
+provider: DoorDash, url: https://www.doordash.com/store/ming-house-31558607/
+
+score=0.59234488
+Source: faq
+Topic: scheduled_orders
+Title: Can I schedule an order for later?
+Text: Ming House scheduled orders information.
+Question: Can I schedule an order for later?
+Answer: Scheduled orders may be available, particularly for larger orders. Please call the restaurant to arrange one.
 
 
 FILTERED INFO RESULTS:
-score=0.45552813999999997
-Source: faq
-Topic: delivery
-Title: Do you deliver?
-Text: Ming House delivery information.
-Question: Do you deliver?
-Answer: Yes, we deliver to most locations in Worcester within approximately 4 miles.
-
-score=0.3811605
-Source: faq
-Topic: delivery
-Title: Is there a delivery fee?
-Text: Ming House delivery information.
-Question: Is there a delivery fee?
-Answer: The delivery fee is usually $2.00, but it may vary depending on distance, weather, or holidays.
-
-score=0.35053396000000003
+score=0.66167492
 Source: faq
 Topic: online_ordering
 Title: Can I order online?
@@ -1087,17 +1620,42 @@ Text: Ming House online ordering information.
 Question: Can I order online?
 Answer: Yes. Online ordering is currently available through DoorDash.
 
-score=0.32954779999999995
-Source: restaurant_info
-Topic: delivery_radius
-Title: Delivery Radius
-Text: Ming House Delivery Radius:
-Most locations in Worcester within approximately 4 miles. The delivery fee may vary.
+score=0.63061482
+Source: faq
+Topic: phone_ordering
+Title: Can I order over the phone?
+Text: Ming House phone ordering information.
+Question: Can I order over the phone?
+Answer: Yes. Customers may place orders directly over the phone.
 
-Assistant: Yes, Ming House delivers to most locations in Worcester within approximately 4 miles. There is usually a $2.00 delivery fee, which may vary depending on the distance, weather, or holidays. You can place a delivery order by calling Ming House or ordering online through DoorDash.
+score=0.62526035
+Source: restaurant_info
+Topic: online_ordering
+Title: Online Ordering
+Text: Ming House Online Ordering:
+provider: DoorDash, url: https://www.doordash.com/store/ming-house-31558607/
+
+score=0.59234488
+Source: faq
+Topic: scheduled_orders
+Title: Can I schedule an order for later?
+Text: Ming House scheduled orders information.
+Question: Can I schedule an order for later?
+Answer: Scheduled orders may be available, particularly for larger orders. Please call the restaurant to arrange one.
+
+Assistant: Ming House offers delivery through DoorDash, so you can have your order delivered to you via their service. You can place your delivery order online at DoorDash's website for Ming House. If you want to schedule a larger order for later delivery, you may call the restaurant directly to arrange that.
 
 
 Customer: I'd like to order General Tso's Chicken for delivery. Can I do that online, and how long will it take?
+
+--- MENU CONSTRAINTS ---
+category=None group_type=None protein=None spicy=None exclude_categories=[] min_price=None max_price=None size=None option=None menu_number=None dish_name="General Tso's Chicken"
+
+--- CHROMA WHERE ---
+None
+
+ MENU SCORES
+INFO SCORES
 
 --- I'd like to order General Tso's Chicken for delivery. Can I do that online, and how long will it take? ---
 
@@ -1105,10 +1663,10 @@ FOLLOW-UP:
 False
 
 ACTIVE MENU ITEM:
-{'number': 'S9', 'name': 'Triple Delight w. Garlic Sauce', 'category': 'Chefs Specialties'}
+None
 
 ACTIVE INFORMATION TOPIC:
-None
+ordering
 
 ROUTE:
 both
@@ -1120,7 +1678,7 @@ REWRITTEN QUERY:
 I'd like to order General Tso's Chicken for delivery. Can I do that online, and how long will it take?
 
 RAW MENU RESULTS:
-score=0.55093178
+score=0.55091327
 Menu number: S10
 Name: General Tsos Chicken
 Category: Chefs Specialties
@@ -1128,7 +1686,7 @@ Spicy: Yes
 Available sizes and prices:
 - Price: $13.85
 
-score=0.54212165
+score=0.54213226
 Menu number: L20
 Name: General Tsos Chicken
 Category: Lunch Special
@@ -1136,7 +1694,7 @@ Spicy: Yes
 Available sizes and prices:
 - Price: $10.25
 
-score=0.5151086
+score=0.51655924
 Menu number: C17
 Name: General Tsos Chicken
 Category: Special Combination Plates
@@ -1144,7 +1702,7 @@ Spicy: Yes
 Available sizes and prices:
 - Price: $11.95
 
-score=0.5107901
+score=0.51086992
 Menu number: D1
 Name: General Tsos Chicken: Crab Rangoons: Chicken Wings
 Category: All Day Special
@@ -1152,7 +1710,7 @@ Spicy: Yes
 Available sizes and prices:
 - Price: $12.65
 
-score=0.508133
+score=0.5081043199999999
 Menu number: E2
 Name: General Tsos Chicken: Crab Rangoon
 Category: All Day Special
@@ -1160,9 +1718,25 @@ Spicy: Yes
 Available sizes and prices:
 - Price: $10.85
 
+score=0.49798620000000005
+Menu number: D5
+Name: General Tsos Chicken: Egg Roll: Crab Rangoon
+Category: All Day Special
+Spicy: Yes
+Available sizes and prices:
+- Price: $12.65
+
+score=0.48951160000000005
+Menu number: E1
+Name: General Tsos Chicken: Chicken Fingers
+Category: All Day Special
+Spicy: Yes
+Available sizes and prices:
+- Price: $10.85
+
 
 FILTERED MENU RESULTS:
-score=0.55093178
+score=0.55091327
 Menu number: S10
 Name: General Tsos Chicken
 Category: Chefs Specialties
@@ -1170,7 +1744,7 @@ Spicy: Yes
 Available sizes and prices:
 - Price: $13.85
 
-score=0.54212165
+score=0.54213226
 Menu number: L20
 Name: General Tsos Chicken
 Category: Lunch Special
@@ -1178,7 +1752,7 @@ Spicy: Yes
 Available sizes and prices:
 - Price: $10.25
 
-score=0.5151086
+score=0.51655924
 Menu number: C17
 Name: General Tsos Chicken
 Category: Special Combination Plates
@@ -1186,7 +1760,7 @@ Spicy: Yes
 Available sizes and prices:
 - Price: $11.95
 
-score=0.5107901
+score=0.51086992
 Menu number: D1
 Name: General Tsos Chicken: Crab Rangoons: Chicken Wings
 Category: All Day Special
@@ -1194,9 +1768,25 @@ Spicy: Yes
 Available sizes and prices:
 - Price: $12.65
 
-score=0.508133
+score=0.5081043199999999
 Menu number: E2
 Name: General Tsos Chicken: Crab Rangoon
+Category: All Day Special
+Spicy: Yes
+Available sizes and prices:
+- Price: $10.85
+
+score=0.49798620000000005
+Menu number: D5
+Name: General Tsos Chicken: Egg Roll: Crab Rangoon
+Category: All Day Special
+Spicy: Yes
+Available sizes and prices:
+- Price: $12.65
+
+score=0.48951160000000005
+Menu number: E1
+Name: General Tsos Chicken: Chicken Fingers
 Category: All Day Special
 Spicy: Yes
 Available sizes and prices:
@@ -1268,10 +1858,10 @@ Text: Ming House cancellations information.
 Question: Can I cancel my order?
 Answer: An order may be canceled if the restaurant is contacted shortly after it was placed. Orders are often prepared quickly, so cancellation is not guaranteed.
 
-Assistant: Yes, you can order General Tsos Chicken for delivery online through DoorDash at this link: https://www.doordash.com/store/ming-house-31558607/. 
+Assistant: Yes, you can order General Tsos Chicken for delivery online through DoorDash at this link: https://www.doordash.com/store/ming-house-31558607/.
 
-The usual delivery time is approximately 45 minutes, but this may vary depending on how busy the restaurant is, the size of the order, and the delivery distance. 
+Regarding delivery time, the usual estimate is approximately 45 minutes, but this may vary depending on how busy the restaurant is, the size of your order, and the delivery distance.
 
-If you would like, I can also provide the specific General Tsos Chicken options available to order.
+If you want, I can provide details on different General Tsos Chicken options available at Ming House. Would you like that?
 
 

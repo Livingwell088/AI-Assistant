@@ -1,0 +1,623 @@
+Running conversation_memory_info...
+
+Hello from Ming House AI Assistant!
+Type 'Exit' to quit and close the assistant.
+Type 'reset' to start a new conversation.
+Customer: Do you deliver?
+
+--- STATE ENTERING ASK ---
+ASSISTANT ID: 2131591069008
+HISTORY LENGTH: 0
+MENU SUBJECT: None
+MENU ITEM: None
+INFO TOPIC: None
+
+--- MENU CONSTRAINTS ---
+None
+
+--- CHROMA WHERE ---
+None
+
+ MENU SCORES
+INFO SCORES
+
+--- Do you deliver? ---
+
+FOLLOW-UP:
+False
+
+ACTIVE MENU ITEM:
+None
+
+ACTIVE INFORMATION TOPIC:
+delivery
+
+ROUTE:
+info
+
+ORIGINAL QUERY:
+Do you deliver?
+
+REWRITTEN QUERY:
+Do you deliver?
+
+RAW MENU RESULTS:
+
+FILTERED MENU RESULTS:
+
+RAW INFO RESULTS:
+score=0.49574050000000003
+Source: faq
+Topic: delivery
+Title: Do you deliver?
+Text: Ming House delivery information.
+Question: Do you deliver?
+Answer: Yes, we deliver to most locations in Worcester within approximately 4 miles.
+
+score=0.41084339999999997
+Source: faq
+Topic: delivery
+Title: Is there a delivery fee?
+Text: Ming House delivery information.
+Question: Is there a delivery fee?
+Answer: The delivery fee is usually $2.00, but it may vary depending on distance, weather, or holidays.
+
+score=0.354066
+Source: restaurant_info
+Topic: delivery_radius
+Title: Delivery Radius
+Text: Ming House Delivery Radius:
+Most locations in Worcester within approximately 4 miles. The delivery fee may vary.
+
+score=0.33999409999999997
+Source: faq
+Topic: service_options
+Title: Is your restaurant dine-in or takeout only?
+Text: Ming House service options information.
+Question: Is your restaurant dine-in or takeout only?
+Answer: We offer dine-in, pickup, delivery, party orders, catering, and ordering through DoorDash.
+
+
+FILTERED INFO RESULTS:
+score=0.49574050000000003
+Source: faq
+Topic: delivery
+Title: Do you deliver?
+Text: Ming House delivery information.
+Question: Do you deliver?
+Answer: Yes, we deliver to most locations in Worcester within approximately 4 miles.
+
+score=0.41084339999999997
+Source: faq
+Topic: delivery
+Title: Is there a delivery fee?
+Text: Ming House delivery information.
+Question: Is there a delivery fee?
+Answer: The delivery fee is usually $2.00, but it may vary depending on distance, weather, or holidays.
+
+Assistant: Yes, Ming House delivers to most locations in Worcester within approximately 4 miles. The delivery fee is usually $2.00, but it may vary depending on distance, weather, or holidays.
+
+
+Customer: How much is it?
+
+--- STATE ENTERING ASK ---
+ASSISTANT ID: 2131591069008
+HISTORY LENGTH: 2
+MENU SUBJECT: None
+MENU ITEM: None
+INFO TOPIC: delivery
+
+--- MENU CONSTRAINTS ---
+None
+
+--- CHROMA WHERE ---
+None
+
+ MENU SCORES
+INFO SCORES
+
+--- How much is it? ---
+
+FOLLOW-UP:
+True
+
+ACTIVE MENU ITEM:
+None
+
+ACTIVE INFORMATION TOPIC:
+delivery
+
+ROUTE:
+info
+
+ORIGINAL QUERY:
+How much is it?
+
+REWRITTEN QUERY:
+Ming House delivery information. Customer follow-up: How much is it?
+
+RAW MENU RESULTS:
+
+FILTERED MENU RESULTS:
+
+RAW INFO RESULTS:
+score=0.69458866
+Source: faq
+Topic: delivery
+Title: Is there a delivery fee?
+Text: Ming House delivery information.
+Question: Is there a delivery fee?
+Answer: The delivery fee is usually $2.00, but it may vary depending on distance, weather, or holidays.
+
+score=0.63003427
+Source: faq
+Topic: delivery_time
+Title: How long does delivery usually take?
+Text: Ming House delivery time information.
+Question: How long does delivery usually take?
+Answer: The usual delivery estimate is approximately 45 minutes. The time may vary depending on how busy the restaurant is, the order size, and the delivery distance.
+
+score=0.62133014
+Source: restaurant_info
+Topic: online_ordering
+Title: Online Ordering
+Text: Ming House Online Ordering:
+provider: DoorDash, url: https://www.doordash.com/store/ming-house-31558607/
+
+score=0.59055138
+Source: faq
+Topic: online_ordering
+Title: Can I order online?
+Text: Ming House online ordering information.
+Question: Can I order online?
+Answer: Yes. Online ordering is currently available through DoorDash.
+
+
+FILTERED INFO RESULTS:
+score=0.69458866
+Source: faq
+Topic: delivery
+Title: Is there a delivery fee?
+Text: Ming House delivery information.
+Question: Is there a delivery fee?
+Answer: The delivery fee is usually $2.00, but it may vary depending on distance, weather, or holidays.
+
+score=0.63003427
+Source: faq
+Topic: delivery_time
+Title: How long does delivery usually take?
+Text: Ming House delivery time information.
+Question: How long does delivery usually take?
+Answer: The usual delivery estimate is approximately 45 minutes. The time may vary depending on how busy the restaurant is, the order size, and the delivery distance.
+
+score=0.62133014
+Source: restaurant_info
+Topic: online_ordering
+Title: Online Ordering
+Text: Ming House Online Ordering:
+provider: DoorDash, url: https://www.doordash.com/store/ming-house-31558607/
+
+score=0.59055138
+Source: faq
+Topic: online_ordering
+Title: Can I order online?
+Text: Ming House online ordering information.
+Question: Can I order online?
+Answer: Yes. Online ordering is currently available through DoorDash.
+
+Assistant: The delivery fee for Ming House is usually $2.00, but it may vary depending on distance, weather, or holidays.
+
+
+Customer: How long does it take?
+
+--- STATE ENTERING ASK ---
+ASSISTANT ID: 2131591069008
+HISTORY LENGTH: 4
+MENU SUBJECT: None
+MENU ITEM: None
+INFO TOPIC: delivery
+
+--- MENU CONSTRAINTS ---
+None
+
+--- CHROMA WHERE ---
+None
+
+ MENU SCORES
+INFO SCORES
+
+--- How long does it take? ---
+
+FOLLOW-UP:
+True
+
+ACTIVE MENU ITEM:
+None
+
+ACTIVE INFORMATION TOPIC:
+delivery
+
+ROUTE:
+info
+
+ORIGINAL QUERY:
+How long does it take?
+
+REWRITTEN QUERY:
+Ming House delivery information. Customer follow-up: How long does it take?
+
+RAW MENU RESULTS:
+
+FILTERED MENU RESULTS:
+
+RAW INFO RESULTS:
+score=0.71678358
+Source: faq
+Topic: delivery_time
+Title: How long does delivery usually take?
+Text: Ming House delivery time information.
+Question: How long does delivery usually take?
+Answer: The usual delivery estimate is approximately 45 minutes. The time may vary depending on how busy the restaurant is, the order size, and the delivery distance.
+
+score=0.6781182299999999
+Source: faq
+Topic: pickup_time
+Title: How long does pickup usually take?
+Text: Ming House pickup time information.
+Question: How long does pickup usually take?
+Answer: Pickup orders usually take approximately 10 to 15 minutes.
+
+score=0.61256635
+Source: restaurant_info
+Topic: online_ordering
+Title: Online Ordering
+Text: Ming House Online Ordering:
+provider: DoorDash, url: https://www.doordash.com/store/ming-house-31558607/
+
+score=0.6066419000000001
+Source: faq
+Topic: delivery
+Title: Is there a delivery fee?
+Text: Ming House delivery information.
+Question: Is there a delivery fee?
+Answer: The delivery fee is usually $2.00, but it may vary depending on distance, weather, or holidays.
+
+
+FILTERED INFO RESULTS:
+score=0.71678358
+Source: faq
+Topic: delivery_time
+Title: How long does delivery usually take?
+Text: Ming House delivery time information.
+Question: How long does delivery usually take?
+Answer: The usual delivery estimate is approximately 45 minutes. The time may vary depending on how busy the restaurant is, the order size, and the delivery distance.
+
+score=0.6781182299999999
+Source: faq
+Topic: pickup_time
+Title: How long does pickup usually take?
+Text: Ming House pickup time information.
+Question: How long does pickup usually take?
+Answer: Pickup orders usually take approximately 10 to 15 minutes.
+
+score=0.61256635
+Source: restaurant_info
+Topic: online_ordering
+Title: Online Ordering
+Text: Ming House Online Ordering:
+provider: DoorDash, url: https://www.doordash.com/store/ming-house-31558607/
+
+score=0.6066419000000001
+Source: faq
+Topic: delivery
+Title: Is there a delivery fee?
+Text: Ming House delivery information.
+Question: Is there a delivery fee?
+Answer: The delivery fee is usually $2.00, but it may vary depending on distance, weather, or holidays.
+
+Assistant: The usual delivery estimate from Ming House is approximately 45 minutes. The time may vary depending on how busy the restaurant is, the order size, and the delivery distance.
+
+
+Customer: How far do you go?
+
+--- STATE ENTERING ASK ---
+ASSISTANT ID: 2131591069008
+HISTORY LENGTH: 6
+MENU SUBJECT: None
+MENU ITEM: None
+INFO TOPIC: delivery
+
+--- MENU CONSTRAINTS ---
+None
+
+--- CHROMA WHERE ---
+None
+
+ MENU SCORES
+INFO SCORES
+
+--- How far do you go? ---
+
+FOLLOW-UP:
+True
+
+ACTIVE MENU ITEM:
+None
+
+ACTIVE INFORMATION TOPIC:
+delivery
+
+ROUTE:
+info
+
+ORIGINAL QUERY:
+How far do you go?
+
+REWRITTEN QUERY:
+Ming House delivery information. Customer follow-up: How far do you go?
+
+RAW MENU RESULTS:
+
+FILTERED MENU RESULTS:
+
+RAW INFO RESULTS:
+score=0.6195092799999999
+Source: faq
+Topic: delivery
+Title: Is there a delivery fee?
+Text: Ming House delivery information.
+Question: Is there a delivery fee?
+Answer: The delivery fee is usually $2.00, but it may vary depending on distance, weather, or holidays.
+
+score=0.6110025
+Source: faq
+Topic: delivery_time
+Title: How long does delivery usually take?
+Text: Ming House delivery time information.
+Question: How long does delivery usually take?
+Answer: The usual delivery estimate is approximately 45 minutes. The time may vary depending on how busy the restaurant is, the order size, and the delivery distance.
+
+score=0.60016555
+Source: faq
+Topic: delivery
+Title: Do you deliver?
+Text: Ming House delivery information.
+Question: Do you deliver?
+Answer: Yes, we deliver to most locations in Worcester within approximately 4 miles.
+
+score=0.6000616
+Source: restaurant_info
+Topic: delivery_radius
+Title: Delivery Radius
+Text: Ming House Delivery Radius:
+Most locations in Worcester within approximately 4 miles. The delivery fee may vary.
+
+
+FILTERED INFO RESULTS:
+score=0.6195092799999999
+Source: faq
+Topic: delivery
+Title: Is there a delivery fee?
+Text: Ming House delivery information.
+Question: Is there a delivery fee?
+Answer: The delivery fee is usually $2.00, but it may vary depending on distance, weather, or holidays.
+
+score=0.6110025
+Source: faq
+Topic: delivery_time
+Title: How long does delivery usually take?
+Text: Ming House delivery time information.
+Question: How long does delivery usually take?
+Answer: The usual delivery estimate is approximately 45 minutes. The time may vary depending on how busy the restaurant is, the order size, and the delivery distance.
+
+score=0.60016555
+Source: faq
+Topic: delivery
+Title: Do you deliver?
+Text: Ming House delivery information.
+Question: Do you deliver?
+Answer: Yes, we deliver to most locations in Worcester within approximately 4 miles.
+
+score=0.6000616
+Source: restaurant_info
+Topic: delivery_radius
+Title: Delivery Radius
+Text: Ming House Delivery Radius:
+Most locations in Worcester within approximately 4 miles. The delivery fee may vary.
+
+Assistant: Ming House delivers to most locations in Worcester within approximately 4 miles.
+
+
+Customer: Can I order over the phone?
+
+--- STATE ENTERING ASK ---
+ASSISTANT ID: 2131591069008
+HISTORY LENGTH: 6
+MENU SUBJECT: None
+MENU ITEM: None
+INFO TOPIC: delivery
+
+--- MENU CONSTRAINTS ---
+None
+
+--- CHROMA WHERE ---
+None
+
+ MENU SCORES
+INFO SCORES
+
+--- Can I order over the phone? ---
+
+FOLLOW-UP:
+False
+
+ACTIVE MENU ITEM:
+None
+
+ACTIVE INFORMATION TOPIC:
+ordering
+
+ROUTE:
+info
+
+ORIGINAL QUERY:
+Can I order over the phone?
+
+REWRITTEN QUERY:
+Can I order over the phone?
+
+RAW MENU RESULTS:
+
+FILTERED MENU RESULTS:
+
+RAW INFO RESULTS:
+score=0.6939302
+Source: faq
+Topic: phone_ordering
+Title: Can I order over the phone?
+Text: Ming House phone ordering information.
+Question: Can I order over the phone?
+Answer: Yes. Customers may place orders directly over the phone.
+
+score=0.49150649999999996
+Source: faq
+Topic: online_ordering
+Title: Can I order online?
+Text: Ming House online ordering information.
+Question: Can I order online?
+Answer: Yes. Online ordering is currently available through DoorDash.
+
+score=0.48443174
+Source: faq
+Topic: scheduled_orders
+Title: Can I schedule an order for later?
+Text: Ming House scheduled orders information.
+Question: Can I schedule an order for later?
+Answer: Scheduled orders may be available, particularly for larger orders. Please call the restaurant to arrange one.
+
+score=0.43454539999999997
+Source: restaurant_info
+Topic: online_ordering
+Title: Online Ordering
+Text: Ming House Online Ordering:
+provider: DoorDash, url: https://www.doordash.com/store/ming-house-31558607/
+
+
+FILTERED INFO RESULTS:
+score=0.6939302
+Source: faq
+Topic: phone_ordering
+Title: Can I order over the phone?
+Text: Ming House phone ordering information.
+Question: Can I order over the phone?
+Answer: Yes. Customers may place orders directly over the phone.
+
+Assistant: Yes, you can order over the phone at Ming House.
+
+
+Customer: What's the number?
+
+--- STATE ENTERING ASK ---
+ASSISTANT ID: 2131591069008
+HISTORY LENGTH: 6
+MENU SUBJECT: None
+MENU ITEM: None
+INFO TOPIC: ordering
+
+--- MENU CONSTRAINTS ---
+None
+
+--- CHROMA WHERE ---
+None
+
+ MENU SCORES
+INFO SCORES
+
+--- What's the number? ---
+
+FOLLOW-UP:
+True
+
+ACTIVE MENU ITEM:
+None
+
+ACTIVE INFORMATION TOPIC:
+ordering
+
+ROUTE:
+info
+
+ORIGINAL QUERY:
+What's the number?
+
+REWRITTEN QUERY:
+Ming House ordering. Customer follow-up: What's the number?
+
+RAW MENU RESULTS:
+
+FILTERED MENU RESULTS:
+
+RAW INFO RESULTS:
+score=0.67290503
+Source: restaurant_info
+Topic: phone
+Title: Phone
+Text: Ming House Phone:
+508-756-6888
+
+score=0.65224463
+Source: faq
+Topic: phone_ordering
+Title: Can I order over the phone?
+Text: Ming House phone ordering information.
+Question: Can I order over the phone?
+Answer: Yes. Customers may place orders directly over the phone.
+
+score=0.64716613
+Source: restaurant_info
+Topic: online_ordering
+Title: Online Ordering
+Text: Ming House Online Ordering:
+provider: DoorDash, url: https://www.doordash.com/store/ming-house-31558607/
+
+score=0.59423178
+Source: restaurant_info
+Topic: name
+Title: Name
+Text: Ming House Name:
+Ming House
+
+
+FILTERED INFO RESULTS:
+score=0.67290503
+Source: restaurant_info
+Topic: phone
+Title: Phone
+Text: Ming House Phone:
+508-756-6888
+
+score=0.65224463
+Source: faq
+Topic: phone_ordering
+Title: Can I order over the phone?
+Text: Ming House phone ordering information.
+Question: Can I order over the phone?
+Answer: Yes. Customers may place orders directly over the phone.
+
+score=0.64716613
+Source: restaurant_info
+Topic: online_ordering
+Title: Online Ordering
+Text: Ming House Online Ordering:
+provider: DoorDash, url: https://www.doordash.com/store/ming-house-31558607/
+
+score=0.59423178
+Source: restaurant_info
+Topic: name
+Title: Name
+Text: Ming House Name:
+Ming House
+
+Assistant: You can order over the phone at Ming House by calling 508-756-6888.
+
+
