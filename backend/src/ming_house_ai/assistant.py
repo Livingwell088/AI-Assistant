@@ -1042,19 +1042,37 @@ class MingHouseAssistant:
 
         text = str(result.get("text", "")).lower()
 
+        options = [
+            line.strip()
+            for line in text.splitlines()
+            if line.strip().startswith("-")
+        ]
+
         for exclusion in exclusions:
             normalized = exclusion.strip().lower()
-
             normalized_name = self.normalize_menu_name(exclusion)
 
             if normalized == category:
                 return False
 
+            # If name has the exclusion
             if normalized_name in name:
-                return False
 
-            if normalized in text:
-                return False
+                # Number of options that should be excluded
+                invalid = sum(normalized in option for option in options)
+
+
+                if not options:
+                    return False
+
+                if invalid == len(options):
+                    return False
+
+                if invalid == 0:
+                    return False
+
+                return True
+
 
         return True
 

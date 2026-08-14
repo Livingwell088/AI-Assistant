@@ -170,12 +170,15 @@ def test_current():
         # "I don't eat beef.",
         # "Under $13."
 
-        "Show me shrimp dishes.",
-        "No lunch specials.",
-        "Under $12."
+        # "Show me shrimp dishes.",
+        # "No lunch specials.",
+        # "Under $12."
 
         # "I want something spicy.",
         # "Actually, not spicy."
+
+        "Show me spicy lunch specials.",
+        "I don't eat beef."
 
     ]
     # main_test(questions)
