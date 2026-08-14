@@ -389,33 +389,48 @@ class MingHouseAssistant:
 
 
 
-    def filter_context(self, menu_results: list[dict], info_results: list[dict]) -> tuple[list[dict], list[dict]]:
+    def filter_context(self, menu_results: list[dict], info_results: list[dict], constraints: MenuConstraints | None = None) -> tuple[list[dict], list[dict]]:
         """Filter the retrieved menu and restaurant information context to keep only the relevant results based on score thresholds."""
 
-        print(f"\n MENU SCORES")
-        menu_results = self.filter_relative(
-            menu_results, max_score_drop=0.1, min_score=0.28
+        has_menu_constraints = bool(
+            constraints
+            and (
+                constraints.category is not None
+                or constraints.group_type is not None
+                or constraints.protein is not None
+                or constraints.spicy is not None
+                or constraints.min_price is not None
+                or constraints.max_price is not None
+                or constraints.size is not None
+                or constraints.option is not None
+                or constraints.menu_number is not None
+                or constraints.dish_name is not None
+                or constraints.exclude
+            )
         )
 
-        # for  menu in menu_results:
-            # print(f"Menu result: {menu['text']}")
-            # print(f"Metadata: {menu['metadata']}")
-            # print(f"Distance: {menu['distance']}")
-            # print(f"Score: {menu['score']}")
-            # print("\n")
+        print(f"\n MENU SCORES")
+
+        if has_menu_constraints:
+            # Since constraints narrowed the retrieval already
+            # Use a set min score to reject obvious bad matches
+            menu_results = [
+                result for result in menu_results
+                if result.get("score", 0) >= 0.28
+            ]
+
+        else:
+            # Normal filtering
+            menu_results = self.filter_relative(
+                menu_results, max_score_drop=0.1, min_score=0.28
+            )
+
 
         print(f"INFO SCORES")
         info_results = self.filter_relative(
             info_results, max_score_drop=0.12, min_score=0.24
         )
-
-        # for info in info_results:
-        #     print(f"Information result: {info['text']}")
-        #     print(f"Metadata: {info['metadata']}")
-        #     print(f"Distance: {info['distance']}")
-        #     print(f"Score: {info['score']}")
-        #     print("\n")
-
+        
         return menu_results, info_results
 
     def format_contexts(self, menu_results: list[dict], info_results: list[dict]) -> tuple[list[dict], list[dict]]:
@@ -1236,7 +1251,7 @@ class MingHouseAssistant:
             menu_results = self.apply_menu_constraints(menu_results, constraints)
         
         # 8. Apply context filtering
-        filtered_menu_results, filtered_info_results = self.filter_context(menu_results, info_results)
+        filtered_menu_results, filtered_info_results = self.filter_context(menu_results, info_results, constraints)
 
         
 
