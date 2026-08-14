@@ -160,9 +160,23 @@ def test_multiple():
 def test_current():
     # print("Running current test... \n")
     questions = [
-        "Can I order over the phone?",
-        "What is the number?",
-        "What time do you close tonight?",
+        # "How much is Shrimp w. Lobster Sauce?",
+        # "What about the pint?",
+        # "What's good for someone who doesn't like spicy food?",
+        # "What's similar to General Tso's Chicken?",
+        # "How much is Shrimp w. Lobster Sauce?",
+        # "How much is General Tso's Chicken?"
+        # "I'm looking for something spicy.",
+        # "I don't eat beef.",
+        # "Under $13."
+
+        "Show me shrimp dishes.",
+        "No lunch specials.",
+        "Under $12."
+
+        # "I want something spicy.",
+        # "Actually, not spicy."
+
     ]
     # main_test(questions)
     # print()
@@ -170,13 +184,13 @@ def test_current():
 
 
 if __name__ == "__main__":
-    test_repeatable()
-    test_conversation_memory()
+    # test_repeatable()
+    # test_conversation_memory()
     # test_conversation_memory_info()
-    test_restaurant_info()
-    test_edge_cases()
-    test_recommendations()
-    test_multiple()
+    # test_restaurant_info()
+    # test_edge_cases()
+    # test_recommendations()
+    # test_multiple()
 
-    # test_current()
+    test_current()
 

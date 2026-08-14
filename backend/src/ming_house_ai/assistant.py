@@ -57,6 +57,9 @@ class MingHouseAssistant:
         self.active_menu_item: dict[str, Any] | None = None
         self.active_info_topic: str | None = None
 
+        self.active_menu_constraints: MenuConstraints | None = None
+
+
 
     def debug_results(self, label, results):
         print(f"\n--- {label} ---")
@@ -124,54 +127,45 @@ class MingHouseAssistant:
     def is_follow_up_question(self, question: str) -> bool:
         """Determine whether the current question depends on recent context."""
 
-        # if not self.history:
-        #     return False
-
-        # normalized = question.strip().lower()
-
-        # obvious_follow_up_starts = (
-        #     "what about",
-        #     "how about",
-        #     "and ",
-        #     "is it",
-        #     "does it",
-        #     "can i get it",
-        #     "how much is it",
-        #     "what comes with it",
-        # )
-
-        # if normalized.startswith(obvious_follow_up_starts):
-        #     return True
-
-        # obvious_references = {
-        #     "it",
-        #     "that",
-        #     "that one",
-        #     "this one",
-        #     "the pint",
-        #     "the quart",
-        #     "the lunch one",
-        #     "the first one",
-        #     "the second one",
-        # }
-
-        # if normalized in obvious_references:
-        #     return True
 
         response = self.client.responses.create(
             model="gpt-4.1-mini",
             instructions=("""
             Determine whether the CURRENT customer question requires the recent
-conversation in order to be understood.
+            conversation in order to be understood.
 
-Return only Yes or No.
+            A message that adds/removes/modifies a constraint on the previous request 
+            is a follow-up even if the message is grammatically understandable by itself.
 
-Rules:
-- Return No if the current question is complete and understandable by itself.
-- A question is not a follow-up merely because it is about a similar topic.
-- Return Yes only when the question contains a reference whose meaning
-  depends on prior context, such as 'it', 'that one', 'the pint',
-  'the first one', or an omitted subject.
+            Return only Yes or No.
+
+            Rules:
+            - Return No if the current question is complete and understandable by itself.
+            - A question is not a follow-up merely because it is about a similar topic.
+            - Return Yes only when the question contains a reference whose meaning
+            depends on prior context, such as 'it', 'that one', 'the pint',
+            'the first one', or an omitted subject.
+
+            Examples:
+            Previous: "Show me shrimp dishes."
+            Current: "No lunch specials."
+            -> Yes
+
+            Previous: "Show me chicken dishes."
+            Current: "Nothing with broccoli."
+            -> Yes
+
+            Previous: "Show me combination plates."
+            Current: "No pork."
+            -> Yes
+
+            Previous: "I want shrimp."
+            Current: "Under $12."
+            -> Yes
+
+            Previous: "Do you deliver?",
+            Current: "How much is it?",
+            -> Yes
 """
 ),
             input=f"""
@@ -644,6 +638,7 @@ Rules:
         self.active_info_topic = None
         self.active_menu_subject = None
         self.active_menu_item = None
+        self.active_menu_constraints = None
 
 
     def extract_menu_constraints(self, query: str) -> MenuConstraints:
@@ -662,7 +657,7 @@ Rules:
     - category
     - group_type
     - protein
-    - exclude_categories
+    - exclude
     - spicy
     - min_price
     - max_price
@@ -673,7 +668,7 @@ Rules:
 
     Rules:
     - Use null when a scalar constraint is not present.
-    - Use an empty list when there are no excluded categories.
+    - Use an empty list when there are no excluded.
     - Do not invent constraints.
     - Preserve menu names or numbers when explicitly provided. 
     - category is for a specific printed menu category.  
@@ -701,6 +696,12 @@ Rules:
     - "Shrimp with Lobster Sauce" -> dish_name = "Shrimp with Lobster Sauce", option = null
     - "Fried Half Chicken with Pork Fried Rice" -> dish_name = "Fried Half Chicken", option = "Pork Fried Rice"
 
+    Exclusion Rules:
+    - exclude contains anything the customer explicitly does not want.
+    - "I don't eat beef" -> exclude = ["beef"]
+    - "No lunch specials" -> exclude = ["lunch special"]
+    - "Anything except shrimp fried rice" -> exclude = ["shrimp fried rice"]
+    - "No spicy dishes" should use spicy = false, not exclude = ["spicy"].
     """,
             input=query,
             text_format=MenuConstraints,
@@ -887,24 +888,24 @@ Rules:
                 "number": constraints.menu_number.strip().upper()
             })
 
-        if constraints.exclude_categories:
-            normalized_exclusions = [
-                self.normalize_category(category)
-                for category in constraints.exclude_categories
-            ]
+        # if constraints.exclude_categories:
+        #     normalized_exclusions = [
+        #         self.normalize_category(category)
+        #         for category in constraints.exclude_categories
+        #     ]
 
-            normalized_exclusions = [
-                category
-                for category in normalized_exclusions
-                if category is not None
-            ]
+        #     normalized_exclusions = [
+        #         category
+        #         for category in normalized_exclusions
+        #         if category is not None
+        #     ]
 
-            if normalized_exclusions:
-                filters.append({
-                    "category": {
-                        "$nin": normalized_exclusions
-                    }
-                })
+        #     if normalized_exclusions:
+        #         filters.append({
+        #             "category": {
+        #                 "$nin": normalized_exclusions
+        #             }
+                # })
 
         if not filters:
             return None
@@ -1027,8 +1028,35 @@ Rules:
         return overlap >= 0.8
 
 
+    def matches_exclusions(self, result: dict, exclusions: list[str]) -> bool:
+        """Check whether or not the item excludes what the user requested"""
 
+        if not exclusions:
+            return True
 
+        metadata = result.get("metadata", {})
+
+        name = self.normalize_menu_name(str(metadata.get("name", "")))
+
+        category = self.normalize_category(str(metadata.get("category", ""))).strip().lower()
+
+        text = str(result.get("text", "")).lower()
+
+        for exclusion in exclusions:
+            normalized = exclusion.strip().lower()
+
+            normalized_name = self.normalize_menu_name(exclusion)
+
+            if normalized == category:
+                return False
+
+            if normalized_name in name:
+                return False
+
+            if normalized in text:
+                return False
+
+        return True
 
 
     def apply_menu_constraints(self, results: list[dict], constraints: MenuConstraints) -> list[dict]:
@@ -1045,6 +1073,9 @@ Rules:
                 continue
 
             if not self.matches_price(result, constraints):
+                continue
+
+            if not self.matches_exclusions(result, constraints.exclude):
                 continue
 
             filtered_results.append(result)
@@ -1073,39 +1104,80 @@ Rules:
         return filtered_results    
 
 
-    def lookup_by_menu_number():
-        """Search by the menu number when given"""
-        pass
+    def merge_menu_constraints(self, previous: MenuConstraints | None, current:MenuConstraints) -> MenuConstraints:
+        """Merges the previous constraints with the current if following up"""
+
+        if previous is None:
+            return current
+
+        merged = previous.model_copy(deep=True)
+
+        fields = (
+            "category",
+            "group_type",
+            "protein",
+            "spicy",
+            "min_price",
+            "max_price",
+            "size",
+            "option",
+            "menu_number",
+            "dish_name",
+        )
+
+        for field in fields:
+            current_value = getattr(current, field)
+
+            if current_value is not None:
+                setattr(merged, field, current_value)
+
+        # exclusions accumulate
+        merged.exclude = list({
+            *previous.exclude,
+            *current.exclude,
+        })
+
+        return merged
 
 
         
     def ask(self, question: str) -> str:
         """Send a customer question to the AI assistant and return the response."""
 
-        # print("\n--- STATE ENTERING ASK ---")
-        # print("ASSISTANT ID:", id(self))
-        # print("HISTORY LENGTH:", len(self.history))
-        # print("MENU SUBJECT:", self.active_menu_subject)
-        # print("MENU ITEM:", self.active_menu_item)
-        # print("INFO TOPIC:", self.active_info_topic)
+
         # 1. Validate
         cleaned_question = self.validate_question(question)
 
         # 2. Determine whether this is a follow up question (depends on conversation memory)
         is_follow_up = self.is_follow_up_question(cleaned_question)
 
-        # 3. Rewrite the query (only genuine follow-ups)
-        retrieval_query = self.build_retrieval_query(cleaned_question, is_follow_up)
-
-        # 4. Determine the route
         route = self.route_question(cleaned_question)
 
-        if is_follow_up:
+        current_constraints = None
+
+        if route in {"menu", "both"}:
+            current_constraints = self.extract_menu_constraints(cleaned_question)
+
+        has_explicit_menu_subject = bool(current_constraints and (current_constraints.menu_number or current_constraints.dish_name))
+
+        if has_explicit_menu_subject:
+            self.active_menu_subject = None
+            self.active_menu_item = None
+
+
+        if has_explicit_menu_subject:
+            retrieval_query = cleaned_question
+
+        else:
+            retrieval_query = self.build_retrieval_query(cleaned_question, is_follow_up)
+
+
+        if is_follow_up and not has_explicit_menu_subject:
             if self.active_menu_item or self.active_menu_subject:
                 route = self.route_menu_follow_up(cleaned_question)
             elif self.active_info_topic:
                 route = "info"
-
+        
         if (
             not is_follow_up
             and route in {"menu", "both"}
@@ -1119,14 +1191,20 @@ Rules:
         menu_where = None
         constraints = None
 
-        if route in {"menu", "both"}:
-            constraint_query = (retrieval_query if is_follow_up else cleaned_question)
+        if current_constraints is not None:
+            if is_follow_up and not has_explicit_menu_subject:
+                constraints = self.merge_menu_constraints(previous=self.active_menu_constraints, current=current_constraints)
+            else:
+                constraints = current_constraints
 
-            constraints = self.extract_menu_constraints(constraint_query)
-
+        if constraints is not None:
             menu_where = self.build_menu_where(constraints)
 
-        print("\n--- MENU CONSTRAINTS ---")
+            
+        print("\n--- CURRENT MENU CONSTRAINTS ---")
+        print(current_constraints)
+
+        print("\n--- EFFECTIVE MENU CONSTRAINTS ---")
         print(constraints)
 
         print("\n--- CHROMA WHERE ---")
@@ -1151,6 +1229,9 @@ Rules:
         # print("MENU SUBJECT:", self.active_menu_subject)
         # print("MENU ITEM:", self.active_menu_item)
         # print("INFO TOPIC:", self.active_info_topic)
+
+        if constraints is not None:
+            self.active_menu_constraints = constraints
 
         # 9. Debug
         self.debug_query(question=question,

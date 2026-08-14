@@ -7,7 +7,7 @@ class MenuConstraints(BaseModel):
 
     protein: str | None = None
     spicy: bool | None = None
-    exclude_categories: list[str] = Field(default_factory=list)
+    exclude: list[str] = Field(default_factory=list)
 
     min_price: float | None = None
     max_price: float | None = None

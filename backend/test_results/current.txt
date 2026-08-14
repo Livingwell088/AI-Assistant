@@ -3,10 +3,13 @@ Running current...
 Hello from Ming House AI Assistant!
 Type 'Exit' to quit and close the assistant.
 Type 'reset' to start a new conversation.
-Customer: Can I order over the phone?
+Customer: Show me shrimp dishes.
 
---- MENU CONSTRAINTS ---
-None
+--- CURRENT MENU CONSTRAINTS ---
+category=None group_type=None protein='shrimp' spicy=None exclude=[] min_price=None max_price=None size=None option=None menu_number=None dish_name=None
+
+--- EFFECTIVE MENU CONSTRAINTS ---
+category=None group_type=None protein='shrimp' spicy=None exclude=[] min_price=None max_price=None size=None option=None menu_number=None dish_name=None
 
 --- CHROMA WHERE ---
 None
@@ -14,7 +17,7 @@ None
  MENU SCORES
 INFO SCORES
 
---- Can I order over the phone? ---
+--- Show me shrimp dishes. ---
 
 FOLLOW-UP:
 False
@@ -26,67 +29,365 @@ ACTIVE INFORMATION TOPIC:
 None
 
 ROUTE:
-info
+menu
 
 ORIGINAL QUERY:
-Can I order over the phone?
+Show me shrimp dishes.
 
 REWRITTEN QUERY:
-Can I order over the phone?
+Show me shrimp dishes.
 
 RAW MENU RESULTS:
+score=0.5458261
+Menu number: 91
+Name: Shrimp w. Mixed Vegetable
+Category: Shrimp
+Spicy: No
+Available sizes and prices:
+- (Pt): $10.45
+- (Qt): $14.75
+
+score=0.54447383
+Menu number: 89
+Name: Shrimp w. Snow Peas
+Category: Shrimp
+Spicy: No
+Available sizes and prices:
+- (Pt): $10.45
+- (Qt): $14.75
+
+score=0.54053372
+Menu number: 98
+Name: Shrimp w. Coconut
+Category: Shrimp
+Spicy: No
+Available sizes and prices:
+- Price: $14.75
+
+score=0.53917348
+Menu number: 90
+Name: Shrimp w. Curry Sauce
+Category: Shrimp
+Spicy: Yes
+Available sizes and prices:
+- (Pt): $10.45
+- (Qt): $14.75
+
+score=0.53872627
+Menu number: 88
+Name: Shrimp w. Chinese Veg
+Category: Shrimp
+Spicy: No
+Available sizes and prices:
+- (Pt): $10.45
+- (Qt): $14.75
+
+score=0.5372692299999999
+Menu number: 97
+Name: Shrimp w. Broccoli
+Category: Shrimp
+Spicy: No
+Available sizes and prices:
+- (Pt): $10.45
+- (Qt): $14.75
+
+score=0.53560707
+Menu number: 95
+Name: Shrimp w. Cashew Nuts
+Category: Shrimp
+Spicy: No
+Available sizes and prices:
+- Price: $14.75
+
+score=0.5335917
+Menu number: 87
+Name: Shrimp w. Lobster Sauce
+Category: Shrimp
+Spicy: No
+Available sizes and prices:
+- (Pt): $10.45
+- (Qt): $14.75
+
+score=0.52827984
+Menu number: 86
+Name: Shrimp w. Bean Curd
+Category: Shrimp
+Spicy: No
+Available sizes and prices:
+- (Pt): $10.45
+- (Qt): $14.75
+
+score=0.5270049
+Menu number: C4
+Name: Shrimp w. Lobster Sauce
+Category: Special Combination Plates
+Spicy: No
+Available sizes and prices:
+- Price: $11.95
+
+score=0.5235753000000001
+Menu number: A4
+Name: Fried Jumbo Shrimp (5)
+Category: American Dishes
+Spicy: No
+Available sizes and prices:
+- [w. French Fries]: $11.05
+- [w. Plain Fried Rice]: $11.05
+- [w. Pork Fried Rice]: $11.85
+- [w. Chicken Fried Rice]: $11.85
+- [w. Vegetable Fried Rice]: $11.85
+- [w. Beef Fried Rice]: $12.35
+- [w. Shrimp Fried Rice]: $12.35
+
+score=0.5234061
+Menu number: 92
+Name: Shrimp w. Garlic Sauce
+Category: Shrimp
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.75
+
+score=0.52277386
+Menu number: C12
+Name: Shrimp w. Broccoli
+Category: Special Combination Plates
+Spicy: No
+Available sizes and prices:
+- Price: $11.95
+
+score=0.52118427
+Menu number: S15
+Name: Sesame Shrimp
+Category: Chefs Specialties
+Spicy: No
+Available sizes and prices:
+- Price: $14.85
+
+score=0.51599184
+Menu number: 100
+Name: Shrimp w. Chili Sauce
+Category: Shrimp
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.75
+
 
 FILTERED MENU RESULTS:
+score=0.5458261
+Menu number: 91
+Name: Shrimp w. Mixed Vegetable
+Category: Shrimp
+Spicy: No
+Available sizes and prices:
+- (Pt): $10.45
+- (Qt): $14.75
+
+score=0.54447383
+Menu number: 89
+Name: Shrimp w. Snow Peas
+Category: Shrimp
+Spicy: No
+Available sizes and prices:
+- (Pt): $10.45
+- (Qt): $14.75
+
+score=0.54053372
+Menu number: 98
+Name: Shrimp w. Coconut
+Category: Shrimp
+Spicy: No
+Available sizes and prices:
+- Price: $14.75
+
+score=0.53917348
+Menu number: 90
+Name: Shrimp w. Curry Sauce
+Category: Shrimp
+Spicy: Yes
+Available sizes and prices:
+- (Pt): $10.45
+- (Qt): $14.75
+
+score=0.53872627
+Menu number: 88
+Name: Shrimp w. Chinese Veg
+Category: Shrimp
+Spicy: No
+Available sizes and prices:
+- (Pt): $10.45
+- (Qt): $14.75
+
+score=0.5372692299999999
+Menu number: 97
+Name: Shrimp w. Broccoli
+Category: Shrimp
+Spicy: No
+Available sizes and prices:
+- (Pt): $10.45
+- (Qt): $14.75
+
+score=0.53560707
+Menu number: 95
+Name: Shrimp w. Cashew Nuts
+Category: Shrimp
+Spicy: No
+Available sizes and prices:
+- Price: $14.75
+
+score=0.5335917
+Menu number: 87
+Name: Shrimp w. Lobster Sauce
+Category: Shrimp
+Spicy: No
+Available sizes and prices:
+- (Pt): $10.45
+- (Qt): $14.75
+
+score=0.52827984
+Menu number: 86
+Name: Shrimp w. Bean Curd
+Category: Shrimp
+Spicy: No
+Available sizes and prices:
+- (Pt): $10.45
+- (Qt): $14.75
+
+score=0.5270049
+Menu number: C4
+Name: Shrimp w. Lobster Sauce
+Category: Special Combination Plates
+Spicy: No
+Available sizes and prices:
+- Price: $11.95
+
+score=0.5235753000000001
+Menu number: A4
+Name: Fried Jumbo Shrimp (5)
+Category: American Dishes
+Spicy: No
+Available sizes and prices:
+- [w. French Fries]: $11.05
+- [w. Plain Fried Rice]: $11.05
+- [w. Pork Fried Rice]: $11.85
+- [w. Chicken Fried Rice]: $11.85
+- [w. Vegetable Fried Rice]: $11.85
+- [w. Beef Fried Rice]: $12.35
+- [w. Shrimp Fried Rice]: $12.35
+
+score=0.5234061
+Menu number: 92
+Name: Shrimp w. Garlic Sauce
+Category: Shrimp
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.75
+
+score=0.52277386
+Menu number: C12
+Name: Shrimp w. Broccoli
+Category: Special Combination Plates
+Spicy: No
+Available sizes and prices:
+- Price: $11.95
+
+score=0.52118427
+Menu number: S15
+Name: Sesame Shrimp
+Category: Chefs Specialties
+Spicy: No
+Available sizes and prices:
+- Price: $14.85
+
+score=0.51599184
+Menu number: 100
+Name: Shrimp w. Chili Sauce
+Category: Shrimp
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.75
+
 
 RAW INFO RESULTS:
-score=0.6939302
-Source: faq
-Topic: phone_ordering
-Title: Can I order over the phone?
-Text: Ming House phone ordering information.
-Question: Can I order over the phone?
-Answer: Yes. Customers may place orders directly over the phone.
-
-score=0.49150649999999996
-Source: faq
-Topic: online_ordering
-Title: Can I order online?
-Text: Ming House online ordering information.
-Question: Can I order online?
-Answer: Yes. Online ordering is currently available through DoorDash.
-
-score=0.48443174
-Source: faq
-Topic: scheduled_orders
-Title: Can I schedule an order for later?
-Text: Ming House scheduled orders information.
-Question: Can I schedule an order for later?
-Answer: Scheduled orders may be available, particularly for larger orders. Please call the restaurant to arrange one.
-
-score=0.43454539999999997
-Source: restaurant_info
-Topic: online_ordering
-Title: Online Ordering
-Text: Ming House Online Ordering:
-provider: DoorDash, url: https://www.doordash.com/store/ming-house-31558607/
-
 
 FILTERED INFO RESULTS:
-score=0.6939302
-Source: faq
-Topic: phone_ordering
-Title: Can I order over the phone?
-Text: Ming House phone ordering information.
-Question: Can I order over the phone?
-Answer: Yes. Customers may place orders directly over the phone.
+Assistant: Here are the shrimp dishes available at Ming House:
 
-Assistant: Yes, you can place an order over the phone at Ming House.
+- 86. Shrimp w. Bean Curd
+  - Pint: $10.45
+  - Quart: $14.75
+
+- 87. Shrimp w. Lobster Sauce
+  - Pint: $10.45
+  - Quart: $14.75
+
+- 88. Shrimp w. Chinese Veg
+  - Pint: $10.45
+  - Quart: $14.75
+
+- 89. Shrimp w. Snow Peas
+  - Pint: $10.45
+  - Quart: $14.75
+
+- 90. Shrimp w. Curry Sauce (Spicy)
+  - Pint: $10.45
+  - Quart: $14.75
+
+- 91. Shrimp w. Mixed Vegetable
+  - Pint: $10.45
+  - Quart: $14.75
+
+- 92. Shrimp w. Garlic Sauce (Spicy)
+  - Price: $14.75
+
+- 95. Shrimp w. Cashew Nuts
+  - Price: $14.75
+
+- 97. Shrimp w. Broccoli
+  - Pint: $10.45
+  - Quart: $14.75
+
+- 98. Shrimp w. Coconut
+  - Price: $14.75
+
+- 100. Shrimp w. Chili Sauce (Spicy)
+  - Price: $14.75
+
+Special Combination Plates with shrimp:
+
+- C4. Shrimp w. Lobster Sauce
+  - Price: $11.95
+  - Served with pork fried rice and one egg roll
+
+- C12. Shrimp w. Broccoli
+  - Price: $11.95
+  - Served with pork fried rice and one egg roll
+
+Chefs Specialties:
+
+- S15. Sesame Shrimp
+  - Price: $14.85
+
+American Dishes:
+
+- A4. Fried Jumbo Shrimp (5)
+  - With French Fries: $11.05
+  - With Plain Fried Rice: $11.05
+  - With Pork Fried Rice: $11.85
+  - With Chicken Fried Rice: $11.85
+  - With Vegetable Fried Rice: $11.85
+  - With Beef Fried Rice: $12.35
+  - With Shrimp Fried Rice: $12.35
+
+Let me know if you want recommendations or details about any specific shrimp dish!
 
 
-Customer: What is the number?
+Customer: No lunch specials.
 
---- MENU CONSTRAINTS ---
-None
+--- CURRENT MENU CONSTRAINTS ---
+category=None group_type=None protein=None spicy=None exclude=['lunch special'] min_price=None max_price=None size=None option=None menu_number=None dish_name=None
+
+--- EFFECTIVE MENU CONSTRAINTS ---
+category=None group_type=None protein='shrimp' spicy=None exclude=['lunch special'] min_price=None max_price=None size=None option=None menu_number=None dish_name=None
 
 --- CHROMA WHERE ---
 None
@@ -94,7 +395,7 @@ None
  MENU SCORES
 INFO SCORES
 
---- What is the number? ---
+--- No lunch specials. ---
 
 FOLLOW-UP:
 True
@@ -106,64 +407,193 @@ ACTIVE INFORMATION TOPIC:
 None
 
 ROUTE:
-info
+both
 
 ORIGINAL QUERY:
-What is the number?
+No lunch specials.
 
 REWRITTEN QUERY:
-What is the number?
+Previous customer question: Show me shrimp dishes.. 
+Customer follow-up: No lunch specials.
 
 RAW MENU RESULTS:
+score=0.53414896
+Menu number: C12
+Name: Shrimp w. Broccoli
+Category: Special Combination Plates
+Spicy: No
+Available sizes and prices:
+- Price: $11.95
+
+score=0.5339056799999999
+Menu number: C4
+Name: Shrimp w. Lobster Sauce
+Category: Special Combination Plates
+Spicy: No
+Available sizes and prices:
+- Price: $11.95
+
+score=0.52562302
+Menu number: H6
+Name: Steamed Shrimp w. Mixed Vegetable
+Category: Special Healthy Diet
+Spicy: No
+Available sizes and prices:
+- Price: $13.55
+
+score=0.52465454
+Menu number: 35
+Name: Shrimp Fried Rice
+Category: Fried Rice
+Spicy: No
+Available sizes and prices:
+- (Pt): $7.75
+- (Qt): $11.05
+
+score=0.51564345
+Menu number: 91
+Name: Shrimp w. Mixed Vegetable
+Category: Shrimp
+Spicy: No
+Available sizes and prices:
+- (Pt): $10.45
+- (Qt): $14.75
+
 
 FILTERED MENU RESULTS:
+score=0.53414896
+Menu number: C12
+Name: Shrimp w. Broccoli
+Category: Special Combination Plates
+Spicy: No
+Available sizes and prices:
+- Price: $11.95
+
+score=0.5339056799999999
+Menu number: C4
+Name: Shrimp w. Lobster Sauce
+Category: Special Combination Plates
+Spicy: No
+Available sizes and prices:
+- Price: $11.95
+
+score=0.52562302
+Menu number: H6
+Name: Steamed Shrimp w. Mixed Vegetable
+Category: Special Healthy Diet
+Spicy: No
+Available sizes and prices:
+- Price: $13.55
+
+score=0.52465454
+Menu number: 35
+Name: Shrimp Fried Rice
+Category: Fried Rice
+Spicy: No
+Available sizes and prices:
+- (Pt): $7.75
+- (Qt): $11.05
+
+score=0.51564345
+Menu number: 91
+Name: Shrimp w. Mixed Vegetable
+Category: Shrimp
+Spicy: No
+Available sizes and prices:
+- (Pt): $10.45
+- (Qt): $14.75
+
 
 RAW INFO RESULTS:
-score=0.34882559999999996
-Source: restaurant_info
-Topic: phone
-Title: Phone
-Text: Ming House Phone:
-508-756-6888
+score=0.50567076
+Source: menu_information
+Topic: lunch_specials
+Title: Lunch Specials
+Text: Ming House Lunch Specials menu information.
+Lunch Specials are served with pork fried rice and a choice between one egg roll or one can of soda. Lunch Specials are served only during lunch time from the time of opening to 3:00 PM.
 
-score=0.2390774
-Source: restaurant_info
-Topic: address
-Title: Address
-Text: Ming House Address:
-217A Chandler St, Worcester, MA 01609
+score=0.47470330000000005
+Source: menu_information
+Topic: all_day_specials
+Title: All Day Specials
+Text: Ming House All Day Specials menu information.
+All Day Specials have two types. There is a D# type with 3 sides with pork fried rice. There is a E# type with 2 sides with pork fried rice.
 
-score=0.2156806
-Source: restaurant_info
-Topic: online_ordering
-Title: Online Ordering
-Text: Ming House Online Ordering:
-provider: DoorDash, url: https://www.doordash.com/store/ming-house-31558607/
+score=0.44881713
+Source: menu_information
+Topic: seafood
+Title: Seafood
+Text: Ming House Seafood menu information.
+The seafood or shrimp entrees are served with a side of white rice
 
-score=0.20703629999999995
-Source: faq
-Topic: phone_ordering
-Title: Can I order over the phone?
-Text: Ming House phone ordering information.
-Question: Can I order over the phone?
-Answer: Yes. Customers may place orders directly over the phone.
+score=0.43311714999999995
+Source: menu_information
+Topic: chef_specialties
+Title: Chef's Specialties
+Text: Ming House Chef's Specialties menu information.
+Chef's Specialties are served with a side of white rice. One size
 
 
 FILTERED INFO RESULTS:
-score=0.34882559999999996
-Source: restaurant_info
-Topic: phone
-Title: Phone
-Text: Ming House Phone:
-508-756-6888
+score=0.50567076
+Source: menu_information
+Topic: lunch_specials
+Title: Lunch Specials
+Text: Ming House Lunch Specials menu information.
+Lunch Specials are served with pork fried rice and a choice between one egg roll or one can of soda. Lunch Specials are served only during lunch time from the time of opening to 3:00 PM.
 
-Assistant: The phone number for Ming House is 508-756-6888. If you need to place an order or have any questions, you can call this number.
+score=0.47470330000000005
+Source: menu_information
+Topic: all_day_specials
+Title: All Day Specials
+Text: Ming House All Day Specials menu information.
+All Day Specials have two types. There is a D# type with 3 sides with pork fried rice. There is a E# type with 2 sides with pork fried rice.
+
+score=0.44881713
+Source: menu_information
+Topic: seafood
+Title: Seafood
+Text: Ming House Seafood menu information.
+The seafood or shrimp entrees are served with a side of white rice
+
+score=0.43311714999999995
+Source: menu_information
+Topic: chef_specialties
+Title: Chef's Specialties
+Text: Ming House Chef's Specialties menu information.
+Chef's Specialties are served with a side of white rice. One size
+
+Assistant: There are no shrimp dishes available as lunch specials at Ming House.
+
+However, here are shrimp options from other categories you might consider:
+
+- Special Combination Plates (served with pork fried rice and one egg roll):
+  - C4. Shrimp w. Lobster Sauce: $11.95
+  - C12. Shrimp w. Broccoli: $11.95
+
+- Special Healthy Diet:
+  - H6. Steamed Shrimp w. Mixed Vegetable: $13.55
+
+- Fried Rice (served with no additional sides):
+  - 35. Shrimp Fried Rice
+    - Pint: $7.75
+    - Quart: $11.05
+
+- Shrimp Entrée (served with white rice):
+  - 91. Shrimp w. Mixed Vegetable
+    - Pint: $10.45
+    - Quart: $14.75
+
+Let me know if you'd like more information or recommendations!
 
 
-Customer: What time do you close tonight?
+Customer: Under $12.
 
---- MENU CONSTRAINTS ---
-None
+--- CURRENT MENU CONSTRAINTS ---
+category=None group_type=None protein=None spicy=None exclude=[] min_price=None max_price=12.0 size=None option=None menu_number=None dish_name=None
+
+--- EFFECTIVE MENU CONSTRAINTS ---
+category=None group_type=None protein='shrimp' spicy=None exclude=['lunch special'] min_price=None max_price=12.0 size=None option=None menu_number=None dish_name=None
 
 --- CHROMA WHERE ---
 None
@@ -171,10 +601,10 @@ None
  MENU SCORES
 INFO SCORES
 
---- What time do you close tonight? ---
+--- Under $12. ---
 
 FOLLOW-UP:
-False
+True
 
 ACTIVE MENU ITEM:
 None
@@ -183,86 +613,94 @@ ACTIVE INFORMATION TOPIC:
 None
 
 ROUTE:
-info
+both
 
 ORIGINAL QUERY:
-What time do you close tonight?
+Under $12.
 
 REWRITTEN QUERY:
-What time do you close tonight?
+Previous customer question: No lunch specials.. 
+Customer follow-up: Under $12.
 
 RAW MENU RESULTS:
 
 FILTERED MENU RESULTS:
 
 RAW INFO RESULTS:
-score=0.39781195
-Source: hours
-Topic: regular_hours
-Title: Regular Business Hours
-Text: Ming House regular opening and closing hours:
-Sunday: We open at 12:00 Noon and close at 10:30 PM
-Monday: We open at 11:00 AM and close at 10:30 PM
-Tuesday: We open at 11:00 AM and close at 10:30 PM
-Wednesday: We open at 11:00 AM and close at 10:30 PM
-Thursday: We open at 11:00 AM and close at 10:30 PM
-Friday: We open at 11:00 AM and close at 11:00 PM
-Saturday: We open at 11:00 AM and close at 11:00 PM
+score=0.47543806
+Source: menu_information
+Topic: lunch_specials
+Title: Lunch Specials
+Text: Ming House Lunch Specials menu information.
+Lunch Specials are served with pork fried rice and a choice between one egg roll or one can of soda. Lunch Specials are served only during lunch time from the time of opening to 3:00 PM.
 
-score=0.35143899999999995
-Source: hours
-Topic: holiday_hours
-Title: Holiday Hours
-Text: Ming House holiday opening and closing hours:
-Thanksgiving: Closed
-Christmas Eve: Normal hours
-Christmas Day: Normal hours
-New Year's Eve: Normal hours
-New Year's Day: Normal hours
-Other holidays: Normal hours unless otherwise announced
+score=0.42247813999999995
+Source: menu_information
+Topic: all_day_specials
+Title: All Day Specials
+Text: Ming House All Day Specials menu information.
+All Day Specials have two types. There is a D# type with 3 sides with pork fried rice. There is a E# type with 2 sides with pork fried rice.
 
-score=0.24728762999999998
+score=0.37208146
 Source: faq
-Topic: pickup_time
-Title: How long does pickup usually take?
-Text: Ming House pickup time information.
-Question: How long does pickup usually take?
-Answer: Pickup orders usually take approximately 10 to 15 minutes.
+Topic: minimum_order
+Title: Is there a minimum order?
+Text: Ming House minimum order information.
+Question: Is there a minimum order?
+Answer: There is no minimum for pickup or dine-in orders. The delivery minimum is $15.00. The minimum for credit card, debit card, or tap-to-pay purchases is $10.00.
 
-score=0.24484300000000003
+score=0.36680349999999995
 Source: restaurant_info
-Topic: phone
-Title: Phone
-Text: Ming House Phone:
-508-756-6888
+Topic: online_ordering
+Title: Online Ordering
+Text: Ming House Online Ordering:
+provider: DoorDash, url: https://www.doordash.com/store/ming-house-31558607/
 
 
 FILTERED INFO RESULTS:
-score=0.39781195
-Source: hours
-Topic: regular_hours
-Title: Regular Business Hours
-Text: Ming House regular opening and closing hours:
-Sunday: We open at 12:00 Noon and close at 10:30 PM
-Monday: We open at 11:00 AM and close at 10:30 PM
-Tuesday: We open at 11:00 AM and close at 10:30 PM
-Wednesday: We open at 11:00 AM and close at 10:30 PM
-Thursday: We open at 11:00 AM and close at 10:30 PM
-Friday: We open at 11:00 AM and close at 11:00 PM
-Saturday: We open at 11:00 AM and close at 11:00 PM
+score=0.47543806
+Source: menu_information
+Topic: lunch_specials
+Title: Lunch Specials
+Text: Ming House Lunch Specials menu information.
+Lunch Specials are served with pork fried rice and a choice between one egg roll or one can of soda. Lunch Specials are served only during lunch time from the time of opening to 3:00 PM.
 
-score=0.35143899999999995
-Source: hours
-Topic: holiday_hours
-Title: Holiday Hours
-Text: Ming House holiday opening and closing hours:
-Thanksgiving: Closed
-Christmas Eve: Normal hours
-Christmas Day: Normal hours
-New Year's Eve: Normal hours
-New Year's Day: Normal hours
-Other holidays: Normal hours unless otherwise announced
+score=0.42247813999999995
+Source: menu_information
+Topic: all_day_specials
+Title: All Day Specials
+Text: Ming House All Day Specials menu information.
+All Day Specials have two types. There is a D# type with 3 sides with pork fried rice. There is a E# type with 2 sides with pork fried rice.
 
-Assistant: Ming House closes tonight at 10:30 PM if today is Sunday through Thursday. If it is Friday or Saturday, the restaurant closes at 11:00 PM.
+score=0.37208146
+Source: faq
+Topic: minimum_order
+Title: Is there a minimum order?
+Text: Ming House minimum order information.
+Question: Is there a minimum order?
+Answer: There is no minimum for pickup or dine-in orders. The delivery minimum is $15.00. The minimum for credit card, debit card, or tap-to-pay purchases is $10.00.
+
+score=0.36680349999999995
+Source: restaurant_info
+Topic: online_ordering
+Title: Online Ordering
+Text: Ming House Online Ordering:
+provider: DoorDash, url: https://www.doordash.com/store/ming-house-31558607/
+
+Assistant: For shrimp dishes under $12 at Ming House, you can consider the following:
+
+- Special Combination Plates (served with pork fried rice and one egg roll):
+  - C4. Shrimp w. Lobster Sauce: $11.95
+  - C12. Shrimp w. Broccoli: $11.95
+
+- Fried Rice:
+  - 35. Shrimp Fried Rice
+    - Pint: $7.75
+    - Quart: $11.05
+
+- American Dishes:
+  - A4. Fried Jumbo Shrimp (5) with French Fries or Plain Fried Rice: $11.05
+
+Let me know if you want more help!
 
 
