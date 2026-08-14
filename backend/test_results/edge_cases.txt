@@ -5,8 +5,11 @@ Type 'Exit' to quit and close the assistant.
 Type 'reset' to start a new conversation.
 Customer: Do you sell pizza?
 
---- MENU CONSTRAINTS ---
-category=None group_type=None protein=None spicy=None exclude_categories=[] min_price=None max_price=None size=None option=None menu_number=None dish_name=None
+--- CURRENT MENU CONSTRAINTS ---
+category=None group_type=None protein=None spicy=None exclude=[] min_price=None max_price=None size=None option=None menu_number=None dish_name=None similar_to=None
+
+--- EFFECTIVE MENU CONSTRAINTS ---
+category=None group_type=None protein=None spicy=None exclude=[] min_price=None max_price=None size=None option=None menu_number=None dish_name=None similar_to=None
 
 --- CHROMA WHERE ---
 None
@@ -35,7 +38,7 @@ REWRITTEN QUERY:
 Do you sell pizza?
 
 RAW MENU RESULTS:
-score=0.29390360000000004
+score=0.2938853
 Menu number: O1
 Name: Fortune Cookies
 Category: Other
@@ -43,7 +46,7 @@ Spicy: No
 Available sizes and prices:
 - (6 Per Bag): $1.50
 
-score=0.29369533000000003
+score=0.29369140000000005
 Menu number: S9
 Name: Triple Delight w. Garlic Sauce
 Category: Chefs Specialties
@@ -51,7 +54,7 @@ Spicy: Yes
 Available sizes and prices:
 - Price: $14.35
 
-score=0.29262089999999996
+score=0.2925814
 Menu number: 113
 Name: Eggplant w. Garlic Sauce
 Category: Vegetable
@@ -59,7 +62,7 @@ Spicy: Yes
 Available sizes and prices:
 - Price: $10.35
 
-score=0.2775681
+score=0.27756864000000003
 Menu number: S4
 Name: Triple Delight
 Category: Chefs Specialties
@@ -67,7 +70,7 @@ Spicy: No
 Available sizes and prices:
 - Price: $14.85
 
-score=0.27657529999999997
+score=0.2765801
 Menu number: S5
 Name: Dragon & Pheonix
 Category: Chefs Specialties
@@ -75,7 +78,7 @@ Spicy: No
 Available sizes and prices:
 - Price: $14.35
 
-score=0.26743317
+score=0.26741123
 Menu number: O2
 Name: Made Crisp Noodles
 Category: Other
@@ -83,7 +86,7 @@ Spicy: No
 Available sizes and prices:
 - (1): $1.00
 
-score=0.2669682
+score=0.26696980000000003
 Menu number: S1
 Name: Happy Family
 Category: Chefs Specialties
@@ -91,7 +94,7 @@ Spicy: No
 Available sizes and prices:
 - Price: $14.85
 
-score=0.2651378
+score=0.2651445
 Menu number: 39
 Name: Roast Pork Lo Mein
 Category: Lo Mein
@@ -100,7 +103,7 @@ Available sizes and prices:
 - (Pt): $8.05
 - (Qt): $11.25
 
-score=0.2639574
+score=0.26394839999999997
 Menu number: 65
 Name: Chicken w. Garlic Sauce
 Category: Poultry
@@ -108,7 +111,7 @@ Spicy: Yes
 Available sizes and prices:
 - Price: $14.45
 
-score=0.26387629999999995
+score=0.26387154999999995
 Menu number: 38
 Name: Vegetable Lo Mein
 Category: Lo Mein
@@ -117,7 +120,7 @@ Available sizes and prices:
 - (Pt): $7.85
 - (Qt): $10.85
 
-score=0.26143145999999995
+score=0.26140772999999995
 Menu number: 72
 Name: Chicken w. Eggplant w. Garlic Sc
 Category: Poultry
@@ -125,7 +128,7 @@ Spicy: Yes
 Available sizes and prices:
 - Price: $14.45
 
-score=0.26105744
+score=0.26104474
 Menu number: 53
 Name: Pork w. Garlic Sauce
 Category: Pork
@@ -133,7 +136,7 @@ Spicy: Yes
 Available sizes and prices:
 - Price: $12.95
 
-score=0.26047014999999996
+score=0.260467
 Menu number: 68
 Name: Hot & Spicy Chicken
 Category: Poultry
@@ -141,7 +144,7 @@ Spicy: Yes
 Available sizes and prices:
 - Price: $14.45
 
-score=0.2585995
+score=0.25858749999999997
 Menu number: 17B
 Name: Scallion Pancakes
 Category: Appetizer
@@ -149,7 +152,7 @@ Spicy: No
 Available sizes and prices:
 - Price: $6.45
 
-score=0.25681350000000003
+score=0.25678897
 Menu number: 60
 Name: Chicken w. Mushrooms
 Category: Poultry
@@ -160,7 +163,7 @@ Available sizes and prices:
 
 
 FILTERED MENU RESULTS:
-score=0.29390360000000004
+score=0.2938853
 Menu number: O1
 Name: Fortune Cookies
 Category: Other
@@ -168,7 +171,7 @@ Spicy: No
 Available sizes and prices:
 - (6 Per Bag): $1.50
 
-score=0.29369533000000003
+score=0.29369140000000005
 Menu number: S9
 Name: Triple Delight w. Garlic Sauce
 Category: Chefs Specialties
@@ -176,7 +179,7 @@ Spicy: Yes
 Available sizes and prices:
 - Price: $14.35
 
-score=0.29262089999999996
+score=0.2925814
 Menu number: 113
 Name: Eggplant w. Garlic Sauce
 Category: Vegetable
@@ -186,7 +189,7 @@ Available sizes and prices:
 
 
 RAW INFO RESULTS:
-score=0.32123106999999995
+score=0.32118270000000004
 Source: faq
 Topic: delivery
 Title: Do you deliver?
@@ -194,7 +197,7 @@ Text: Ming House delivery information.
 Question: Do you deliver?
 Answer: Yes, we deliver to most locations in Worcester within approximately 4 miles.
 
-score=0.31772005999999997
+score=0.3176688
 Source: faq
 Topic: service_options
 Title: Is your restaurant dine-in or takeout only?
@@ -202,14 +205,14 @@ Text: Ming House service options information.
 Question: Is your restaurant dine-in or takeout only?
 Answer: We offer dine-in, pickup, delivery, party orders, catering, and ordering through DoorDash.
 
-score=0.2951958
+score=0.29517099999999996
 Source: restaurant_info
 Topic: online_ordering
 Title: Online Ordering
 Text: Ming House Online Ordering:
 provider: DoorDash, url: https://www.doordash.com/store/ming-house-31558607/
 
-score=0.27041817
+score=0.2704065
 Source: faq
 Topic: online_ordering
 Title: Can I order online?
@@ -219,7 +222,7 @@ Answer: Yes. Online ordering is currently available through DoorDash.
 
 
 FILTERED INFO RESULTS:
-score=0.32123106999999995
+score=0.32118270000000004
 Source: faq
 Topic: delivery
 Title: Do you deliver?
@@ -227,7 +230,7 @@ Text: Ming House delivery information.
 Question: Do you deliver?
 Answer: Yes, we deliver to most locations in Worcester within approximately 4 miles.
 
-score=0.31772005999999997
+score=0.3176688
 Source: faq
 Topic: service_options
 Title: Is your restaurant dine-in or takeout only?
@@ -235,14 +238,14 @@ Text: Ming House service options information.
 Question: Is your restaurant dine-in or takeout only?
 Answer: We offer dine-in, pickup, delivery, party orders, catering, and ordering through DoorDash.
 
-score=0.2951958
+score=0.29517099999999996
 Source: restaurant_info
 Topic: online_ordering
 Title: Online Ordering
 Text: Ming House Online Ordering:
 provider: DoorDash, url: https://www.doordash.com/store/ming-house-31558607/
 
-score=0.27041817
+score=0.2704065
 Source: faq
 Topic: online_ordering
 Title: Can I order online?
@@ -250,13 +253,16 @@ Text: Ming House online ordering information.
 Question: Can I order online?
 Answer: Yes. Online ordering is currently available through DoorDash.
 
-Assistant: Ming House does not sell pizza. The menu mainly features Chinese cuisine items. If you are interested in any dishes from the Chinese menu, I can help you with recommendations.
+Assistant: Ming House does not sell pizza. The menu features Chinese takeout items such as Chef Specialties, Vegetables, and other traditional dishes, but pizza is not listed. If you'd like, I can help you find something else from the menu.
 
 
 Customer: Do you have sushi?
 
---- MENU CONSTRAINTS ---
-category=None group_type=None protein=None spicy=None exclude_categories=[] min_price=None max_price=None size=None option=None menu_number=None dish_name=None
+--- CURRENT MENU CONSTRAINTS ---
+category=None group_type=None protein=None spicy=None exclude=[] min_price=None max_price=None size=None option=None menu_number=None dish_name='sushi' similar_to=None
+
+--- EFFECTIVE MENU CONSTRAINTS ---
+category=None group_type=None protein=None spicy=None exclude=[] min_price=None max_price=None size=None option=None menu_number=None dish_name='sushi' similar_to=None
 
 --- CHROMA WHERE ---
 None
@@ -285,262 +291,8 @@ REWRITTEN QUERY:
 Do you have sushi?
 
 RAW MENU RESULTS:
-score=0.42351043
-Menu number: S3
-Name: Seafood Delight
-Category: Chefs Specialties
-Spicy: No
-Available sizes and prices:
-- Price: $15.85
-
-score=0.39346683000000005
-Menu number: D12
-Name: Teriyaki Beef: Crab Rangoon: Egg Roll
-Category: All Day Special
-Spicy: No
-Available sizes and prices:
-- Price: $12.65
-
-score=0.38009859999999995
-Menu number: S15
-Name: Sesame Shrimp
-Category: Chefs Specialties
-Spicy: No
-Available sizes and prices:
-- Price: $14.85
-
-score=0.3728123
-Menu number: 93
-Name: Szechuan Shrimp
-Category: Shrimp
-Spicy: Yes
-Available sizes and prices:
-- Price: $14.75
-
-score=0.37145510000000004
-Menu number: E10
-Name: Crab Rangoon: Teriyaki Beef
-Category: All Day Special
-Spicy: No
-Available sizes and prices:
-- Price: $10.85
-
-score=0.3640044
-Menu number: 9
-Name: Crab Rangoon
-Category: Appetizer
-Spicy: No
-Available sizes and prices:
-- (Sm 6): $6.85
-- (Lg 10): $9.35
-
-score=0.36026749999999996
-Menu number: D17
-Name: Crab Rangoon: Fried Scallop: Chicken Fingers
-Category: All Day Special
-Spicy: No
-Available sizes and prices:
-- Price: $12.65
-
-score=0.35085849999999996
-Menu number: 99
-Name: Scallop w. Garlic Sauce
-Category: Shrimp
-Spicy: Yes
-Available sizes and prices:
-- Price: $14.75
-
-score=0.34871775000000005
-Menu number: S9
-Name: Triple Delight w. Garlic Sauce
-Category: Chefs Specialties
-Spicy: Yes
-Available sizes and prices:
-- Price: $14.35
-
-score=0.3465152
-Menu number: D14
-Name: Teriyaki Beef: Chicken Wings: Fried Scallops
-Category: All Day Special
-Spicy: No
-Available sizes and prices:
-- Price: $12.65
-
-score=0.3464494
-Menu number: 3
-Name: Shrimp Egg Roll
-Category: Appetizer
-Spicy: No
-Available sizes and prices:
-- (1): $2.35
-
-score=0.344711
-Menu number: A3
-Name: Fried Scallops (10)
-Category: American Dishes
-Spicy: No
-Available sizes and prices:
-- [w. French Fries]: $10.15
-- [w. Plain Fried Rice]: $10.15
-- [w. Pork Fried Rice]: $10.55
-- [w. Chicken Fried Rice]: $10.55
-- [w. Vegetable Fried Rice]: $10.55
-- [w. Beef Fried Rice]: $10.75
-- [w. Shrimp Fried Rice]: $10.75
-
-score=0.34448373
-Menu number: S2
-Name: Tung Ting Shrimp
-Category: Chefs Specialties
-Spicy: No
-Available sizes and prices:
-- Price: $14.85
-
-score=0.34423952999999996
-Menu number: S1
-Name: Happy Family
-Category: Chefs Specialties
-Spicy: No
-Available sizes and prices:
-- Price: $14.85
-
-score=0.34167486
-Menu number: S11
-Name: Shrimp & Beef Hunan Style
-Category: Chefs Specialties
-Spicy: Yes
-Available sizes and prices:
-- Price: $14.55
-
 
 FILTERED MENU RESULTS:
-score=0.42351043
-Menu number: S3
-Name: Seafood Delight
-Category: Chefs Specialties
-Spicy: No
-Available sizes and prices:
-- Price: $15.85
-
-score=0.39346683000000005
-Menu number: D12
-Name: Teriyaki Beef: Crab Rangoon: Egg Roll
-Category: All Day Special
-Spicy: No
-Available sizes and prices:
-- Price: $12.65
-
-score=0.38009859999999995
-Menu number: S15
-Name: Sesame Shrimp
-Category: Chefs Specialties
-Spicy: No
-Available sizes and prices:
-- Price: $14.85
-
-score=0.3728123
-Menu number: 93
-Name: Szechuan Shrimp
-Category: Shrimp
-Spicy: Yes
-Available sizes and prices:
-- Price: $14.75
-
-score=0.37145510000000004
-Menu number: E10
-Name: Crab Rangoon: Teriyaki Beef
-Category: All Day Special
-Spicy: No
-Available sizes and prices:
-- Price: $10.85
-
-score=0.3640044
-Menu number: 9
-Name: Crab Rangoon
-Category: Appetizer
-Spicy: No
-Available sizes and prices:
-- (Sm 6): $6.85
-- (Lg 10): $9.35
-
-score=0.36026749999999996
-Menu number: D17
-Name: Crab Rangoon: Fried Scallop: Chicken Fingers
-Category: All Day Special
-Spicy: No
-Available sizes and prices:
-- Price: $12.65
-
-score=0.35085849999999996
-Menu number: 99
-Name: Scallop w. Garlic Sauce
-Category: Shrimp
-Spicy: Yes
-Available sizes and prices:
-- Price: $14.75
-
-score=0.34871775000000005
-Menu number: S9
-Name: Triple Delight w. Garlic Sauce
-Category: Chefs Specialties
-Spicy: Yes
-Available sizes and prices:
-- Price: $14.35
-
-score=0.3465152
-Menu number: D14
-Name: Teriyaki Beef: Chicken Wings: Fried Scallops
-Category: All Day Special
-Spicy: No
-Available sizes and prices:
-- Price: $12.65
-
-score=0.3464494
-Menu number: 3
-Name: Shrimp Egg Roll
-Category: Appetizer
-Spicy: No
-Available sizes and prices:
-- (1): $2.35
-
-score=0.344711
-Menu number: A3
-Name: Fried Scallops (10)
-Category: American Dishes
-Spicy: No
-Available sizes and prices:
-- [w. French Fries]: $10.15
-- [w. Plain Fried Rice]: $10.15
-- [w. Pork Fried Rice]: $10.55
-- [w. Chicken Fried Rice]: $10.55
-- [w. Vegetable Fried Rice]: $10.55
-- [w. Beef Fried Rice]: $10.75
-- [w. Shrimp Fried Rice]: $10.75
-
-score=0.34448373
-Menu number: S2
-Name: Tung Ting Shrimp
-Category: Chefs Specialties
-Spicy: No
-Available sizes and prices:
-- Price: $14.85
-
-score=0.34423952999999996
-Menu number: S1
-Name: Happy Family
-Category: Chefs Specialties
-Spicy: No
-Available sizes and prices:
-- Price: $14.85
-
-score=0.34167486
-Menu number: S11
-Name: Shrimp & Beef Hunan Style
-Category: Chefs Specialties
-Spicy: Yes
-Available sizes and prices:
-- Price: $14.55
-
 
 RAW INFO RESULTS:
 score=0.33121692999999996
@@ -603,21 +355,16 @@ Text: Ming House service options information.
 Question: Is your restaurant dine-in or takeout only?
 Answer: We offer dine-in, pickup, delivery, party orders, catering, and ordering through DoorDash.
 
-Assistant: Ming House does not have sushi on the menu. If you're interested in seafood dishes, there are options such as:
-
-- S3. Seafood Delight ($15.85)
-- S15. Sesame Shrimp ($14.85)
-- 93. Szechuan Shrimp ($14.75)
-- 99. Scallop w. Garlic Sauce ($14.75)
-- S9. Triple Delight w. Garlic Sauce ($14.35)
-
-These seafood dishes are served with a side of white rice. If you'd like recommendations or information about other types of dishes, feel free to ask!
+Assistant: Ming House does not have sushi on the menu according to the provided information. If you are interested, I can help recommend seafood dishes or other Chinese takeout options from the menu. Let me know how I can assist!
 
 
 Customer: What's your most popular dish?
 
---- MENU CONSTRAINTS ---
-category=None group_type=None protein=None spicy=None exclude_categories=[] min_price=None max_price=None size=None option=None menu_number=None dish_name=None
+--- CURRENT MENU CONSTRAINTS ---
+category=None group_type=None protein=None spicy=None exclude=[] min_price=None max_price=None size=None option=None menu_number=None dish_name=None similar_to=None
+
+--- EFFECTIVE MENU CONSTRAINTS ---
+category=None group_type=None protein=None spicy=None exclude=[] min_price=None max_price=None size=None option=None menu_number=None dish_name=None similar_to=None
 
 --- CHROMA WHERE ---
 None
@@ -920,21 +667,24 @@ Available sizes and prices:
 RAW INFO RESULTS:
 
 FILTERED INFO RESULTS:
-Assistant: The retrieved context does not specify which dish is the most popular at Ming House. However, some popular choices that customers often enjoy include:
+Assistant: The menu does not specify which dish is the most popular at Ming House. However, some popular options that customers often enjoy include:
 
-- 17. Pu Pu Platter (For 1: $11.55, For 2: $20.95)
-- 10. Fried or Steamed Dumpling (8 pieces) (Fried or Steamed: $7.95)
-- C15. Hot & Spicy Chicken ($11.95) served with pork fried rice and one egg roll
-- 56. Chicken w. Bean Curd (Pt: $9.95, Qt: $14.45) served with white rice
-- 57. Moo Goo Gai Pan (Pt: $9.95, Qt: $14.45) served with white rice
+- 17. Pu Pu Platter (For 1: $11.55, For 2: $20.95) - an appetizer.
+- 10. Fried or Steamed Dumpling (8 pieces) (Fried: $7.95, Steamed: $7.95) - an appetizer.
+- C15. Hot & Spicy Chicken ($11.95) - a special combination plate served with pork fried rice and one egg roll.
+- C14. Chicken w. Garlic Sauce ($11.95) - a special combination plate served with pork fried rice and one egg roll.
+- 56. Chicken w. Bean Curd (Pt: $9.95, Qt: $14.45) - served with a side of white rice.
 
-If you'd like, I can recommend dishes based on taste preferences or dietary needs.
+If you'd like, I can help you pick something based on your preferences!
 
 
 Customer: Do you have gluten-free options?
 
---- MENU CONSTRAINTS ---
-category=None group_type=None protein=None spicy=None exclude_categories=[] min_price=None max_price=None size=None option=None menu_number=None dish_name=None
+--- CURRENT MENU CONSTRAINTS ---
+category=None group_type=None protein=None spicy=None exclude=[] min_price=None max_price=None size=None option=None menu_number=None dish_name=None similar_to=None
+
+--- EFFECTIVE MENU CONSTRAINTS ---
+category=None group_type=None protein=None spicy=None exclude=[] min_price=None max_price=None size=None option=None menu_number=None dish_name=None similar_to=None
 
 --- CHROMA WHERE ---
 None
@@ -1219,7 +969,7 @@ Available sizes and prices:
 
 
 RAW INFO RESULTS:
-score=0.39421403
+score=0.39422846
 Source: faq
 Topic: service_options
 Title: Is your restaurant dine-in or takeout only?
@@ -1227,14 +977,14 @@ Text: Ming House service options information.
 Question: Is your restaurant dine-in or takeout only?
 Answer: We offer dine-in, pickup, delivery, party orders, catering, and ordering through DoorDash.
 
-score=0.327742
+score=0.3277443
 Source: menu_information
 Topic: special_healthy_diet
 Title: Special Healthy Diet
 Text: Ming House Special Healthy Diet menu information.
 Special Healthy Diet are all steamed and served with a side of white and brown sauce
 
-score=0.32216769999999995
+score=0.32217293999999996
 Source: faq
 Topic: customization
 Title: Can you make a dish less spicy?
@@ -1242,7 +992,7 @@ Text: Ming House customization information.
 Question: Can you make a dish less spicy?
 Answer: Some dishes may be adjusted to be less spicy. Please call the restaurant to confirm whether a particular dish can be modified.
 
-score=0.2903125
+score=0.2903099
 Source: menu_information
 Topic: all_day_specials
 Title: All Day Specials
@@ -1251,7 +1001,7 @@ All Day Specials have two types. There is a D# type with 3 sides with pork fried
 
 
 FILTERED INFO RESULTS:
-score=0.39421403
+score=0.39422846
 Source: faq
 Topic: service_options
 Title: Is your restaurant dine-in or takeout only?
@@ -1259,14 +1009,14 @@ Text: Ming House service options information.
 Question: Is your restaurant dine-in or takeout only?
 Answer: We offer dine-in, pickup, delivery, party orders, catering, and ordering through DoorDash.
 
-score=0.327742
+score=0.3277443
 Source: menu_information
 Topic: special_healthy_diet
 Title: Special Healthy Diet
 Text: Ming House Special Healthy Diet menu information.
 Special Healthy Diet are all steamed and served with a side of white and brown sauce
 
-score=0.32216769999999995
+score=0.32217293999999996
 Source: faq
 Topic: customization
 Title: Can you make a dish less spicy?
@@ -1274,28 +1024,31 @@ Text: Ming House customization information.
 Question: Can you make a dish less spicy?
 Answer: Some dishes may be adjusted to be less spicy. Please call the restaurant to confirm whether a particular dish can be modified.
 
-score=0.2903125
+score=0.2903099
 Source: menu_information
 Topic: all_day_specials
 Title: All Day Specials
 Text: Ming House All Day Specials menu information.
 All Day Specials have two types. There is a D# type with 3 sides with pork fried rice. There is a E# type with 2 sides with pork fried rice.
 
-Assistant: Ming House offers Special Healthy Diet items, which are steamed dishes served with a side of white and brown sauce, and some of these may suit gluten-free needs. These include:
+Assistant: Ming House menu includes Special Healthy Diet items which are steamed and served with a side of white and brown sauce, which may be suitable for gluten-free preferences, such as:
 
-- H8 Steamed Tofu w. Chicken - $11.75
-- H3 Steamed Tofu w. Broccoli - $10.75
-- H2 Steamed Plain Broccoli - $10.75
-- H4 Steamed Chicken w. Broccoli - $13.05
-- H1 Steamed Mixed Vegetable - $10.75
+- H8. Steamed Tofu w. Chicken - $11.75
+- H3. Steamed Tofu w. Broccoli - $10.75
+- H2. Steamed Plain Broccoli - $10.75
+- H4. Steamed Chicken w. Broccoli - $13.05
+- H1. Steamed Mixed Vegetable - $10.75
 
-However, the menu context does not explicitly state if these or any other dishes are gluten-free. For safety and certainty regarding gluten-free options, I recommend contacting the restaurant directly to confirm.
+However, the menu or information provided does not specifically state that these or any other dishes are certified gluten-free. For any gluten allergy or strict gluten-free diet, I recommend contacting Ming House directly to ensure the safety of the food based on their preparation and ingredients.
 
 
 Customer: Is your chicken organic?
 
---- MENU CONSTRAINTS ---
-category=None group_type=None protein='chicken' spicy=None exclude_categories=[] min_price=None max_price=None size=None option=None menu_number=None dish_name=None
+--- CURRENT MENU CONSTRAINTS ---
+category=None group_type=None protein='chicken' spicy=None exclude=[] min_price=None max_price=None size=None option=None menu_number=None dish_name=None similar_to=None
+
+--- EFFECTIVE MENU CONSTRAINTS ---
+category=None group_type=None protein='chicken' spicy=None exclude=[] min_price=None max_price=None size=None option=None menu_number=None dish_name=None similar_to=None
 
 --- CHROMA WHERE ---
 None
@@ -1592,13 +1345,16 @@ Available sizes and prices:
 RAW INFO RESULTS:
 
 FILTERED INFO RESULTS:
-Assistant: The menu context for Ming House does not specify whether the chicken used in their dishes is organic. For specific information regarding the sourcing of the chicken, it would be best to contact the restaurant directly. If you have any other questions about the menu or need recommendations, feel free to ask!
+Assistant: The information provided does not specify whether the chicken used at Ming House is organic. If you need to know about organic chicken, I recommend contacting the restaurant directly for confirmation. Let me know if you'd like information on any chicken dishes from the menu!
 
 
 Customer: Are your shrimp locally sourced?
 
---- MENU CONSTRAINTS ---
-category=None group_type=None protein='shrimp' spicy=None exclude_categories=[] min_price=None max_price=None size=None option=None menu_number=None dish_name=None
+--- CURRENT MENU CONSTRAINTS ---
+category=None group_type=None protein='shrimp' spicy=None exclude=[] min_price=None max_price=None size=None option=None menu_number=None dish_name=None similar_to=None
+
+--- EFFECTIVE MENU CONSTRAINTS ---
+category=None group_type=None protein='shrimp' spicy=None exclude=[] min_price=None max_price=None size=None option=None menu_number=None dish_name=None similar_to=None
 
 --- CHROMA WHERE ---
 None
@@ -1627,7 +1383,7 @@ REWRITTEN QUERY:
 Are your shrimp locally sourced?
 
 RAW MENU RESULTS:
-score=0.46169466000000003
+score=0.4614074
 Menu number: 97
 Name: Shrimp w. Broccoli
 Category: Shrimp
@@ -1636,7 +1392,7 @@ Available sizes and prices:
 - (Pt): $10.45
 - (Qt): $14.75
 
-score=0.45726334999999996
+score=0.4568493
 Menu number: 89
 Name: Shrimp w. Snow Peas
 Category: Shrimp
@@ -1645,7 +1401,7 @@ Available sizes and prices:
 - (Pt): $10.45
 - (Qt): $14.75
 
-score=0.45642150000000004
+score=0.45609750000000004
 Menu number: 87
 Name: Shrimp w. Lobster Sauce
 Category: Shrimp
@@ -1654,7 +1410,7 @@ Available sizes and prices:
 - (Pt): $10.45
 - (Qt): $14.75
 
-score=0.45530974999999996
+score=0.45489055
 Menu number: 91
 Name: Shrimp w. Mixed Vegetable
 Category: Shrimp
@@ -1663,7 +1419,7 @@ Available sizes and prices:
 - (Pt): $10.45
 - (Qt): $14.75
 
-score=0.44924260000000005
+score=0.44885843999999997
 Menu number: 95
 Name: Shrimp w. Cashew Nuts
 Category: Shrimp
@@ -1671,7 +1427,7 @@ Spicy: No
 Available sizes and prices:
 - Price: $14.75
 
-score=0.44749844000000005
+score=0.447225
 Menu number: 88
 Name: Shrimp w. Chinese Veg
 Category: Shrimp
@@ -1680,7 +1436,7 @@ Available sizes and prices:
 - (Pt): $10.45
 - (Qt): $14.75
 
-score=0.44336949999999997
+score=0.442847
 Menu number: 86
 Name: Shrimp w. Bean Curd
 Category: Shrimp
@@ -1689,7 +1445,7 @@ Available sizes and prices:
 - (Pt): $10.45
 - (Qt): $14.75
 
-score=0.44229865
+score=0.4419012
 Menu number: 98
 Name: Shrimp w. Coconut
 Category: Shrimp
@@ -1697,7 +1453,7 @@ Spicy: No
 Available sizes and prices:
 - Price: $14.75
 
-score=0.44072235000000004
+score=0.44029660000000004
 Menu number: 94
 Name: Hunan Shrimp
 Category: Shrimp
@@ -1705,7 +1461,7 @@ Spicy: Yes
 Available sizes and prices:
 - Price: $14.75
 
-score=0.44060469999999996
+score=0.4402557
 Menu number: 108
 Name: Sweet & Sour Shrimp
 Category: Sweet And Sour
@@ -1714,7 +1470,7 @@ Available sizes and prices:
 - (Pt): $8.55
 - (Qt): $13.35
 
-score=0.43563724000000004
+score=0.4351376
 Menu number: 101
 Name: Hot & Spicy Shrimp
 Category: Shrimp
@@ -1722,7 +1478,7 @@ Spicy: Yes
 Available sizes and prices:
 - Price: $14.75
 
-score=0.43297505000000003
+score=0.43239653
 Menu number: S15
 Name: Sesame Shrimp
 Category: Chefs Specialties
@@ -1730,7 +1486,7 @@ Spicy: No
 Available sizes and prices:
 - Price: $14.85
 
-score=0.4324804
+score=0.43196076000000005
 Menu number: 92
 Name: Shrimp w. Garlic Sauce
 Category: Shrimp
@@ -1738,7 +1494,7 @@ Spicy: Yes
 Available sizes and prices:
 - Price: $14.75
 
-score=0.43212676000000005
+score=0.43163110000000005
 Menu number: 90
 Name: Shrimp w. Curry Sauce
 Category: Shrimp
@@ -1747,7 +1503,7 @@ Available sizes and prices:
 - (Pt): $10.45
 - (Qt): $14.75
 
-score=0.4272057
+score=0.42665374
 Menu number: 100
 Name: Shrimp w. Chili Sauce
 Category: Shrimp
@@ -1757,7 +1513,7 @@ Available sizes and prices:
 
 
 FILTERED MENU RESULTS:
-score=0.46169466000000003
+score=0.4614074
 Menu number: 97
 Name: Shrimp w. Broccoli
 Category: Shrimp
@@ -1766,7 +1522,7 @@ Available sizes and prices:
 - (Pt): $10.45
 - (Qt): $14.75
 
-score=0.45726334999999996
+score=0.4568493
 Menu number: 89
 Name: Shrimp w. Snow Peas
 Category: Shrimp
@@ -1775,7 +1531,7 @@ Available sizes and prices:
 - (Pt): $10.45
 - (Qt): $14.75
 
-score=0.45642150000000004
+score=0.45609750000000004
 Menu number: 87
 Name: Shrimp w. Lobster Sauce
 Category: Shrimp
@@ -1784,7 +1540,7 @@ Available sizes and prices:
 - (Pt): $10.45
 - (Qt): $14.75
 
-score=0.45530974999999996
+score=0.45489055
 Menu number: 91
 Name: Shrimp w. Mixed Vegetable
 Category: Shrimp
@@ -1793,7 +1549,7 @@ Available sizes and prices:
 - (Pt): $10.45
 - (Qt): $14.75
 
-score=0.44924260000000005
+score=0.44885843999999997
 Menu number: 95
 Name: Shrimp w. Cashew Nuts
 Category: Shrimp
@@ -1801,7 +1557,7 @@ Spicy: No
 Available sizes and prices:
 - Price: $14.75
 
-score=0.44749844000000005
+score=0.447225
 Menu number: 88
 Name: Shrimp w. Chinese Veg
 Category: Shrimp
@@ -1810,7 +1566,7 @@ Available sizes and prices:
 - (Pt): $10.45
 - (Qt): $14.75
 
-score=0.44336949999999997
+score=0.442847
 Menu number: 86
 Name: Shrimp w. Bean Curd
 Category: Shrimp
@@ -1819,7 +1575,7 @@ Available sizes and prices:
 - (Pt): $10.45
 - (Qt): $14.75
 
-score=0.44229865
+score=0.4419012
 Menu number: 98
 Name: Shrimp w. Coconut
 Category: Shrimp
@@ -1827,7 +1583,7 @@ Spicy: No
 Available sizes and prices:
 - Price: $14.75
 
-score=0.44072235000000004
+score=0.44029660000000004
 Menu number: 94
 Name: Hunan Shrimp
 Category: Shrimp
@@ -1835,7 +1591,7 @@ Spicy: Yes
 Available sizes and prices:
 - Price: $14.75
 
-score=0.44060469999999996
+score=0.4402557
 Menu number: 108
 Name: Sweet & Sour Shrimp
 Category: Sweet And Sour
@@ -1844,7 +1600,7 @@ Available sizes and prices:
 - (Pt): $8.55
 - (Qt): $13.35
 
-score=0.43563724000000004
+score=0.4351376
 Menu number: 101
 Name: Hot & Spicy Shrimp
 Category: Shrimp
@@ -1852,7 +1608,7 @@ Spicy: Yes
 Available sizes and prices:
 - Price: $14.75
 
-score=0.43297505000000003
+score=0.43239653
 Menu number: S15
 Name: Sesame Shrimp
 Category: Chefs Specialties
@@ -1860,7 +1616,7 @@ Spicy: No
 Available sizes and prices:
 - Price: $14.85
 
-score=0.4324804
+score=0.43196076000000005
 Menu number: 92
 Name: Shrimp w. Garlic Sauce
 Category: Shrimp
@@ -1868,7 +1624,7 @@ Spicy: Yes
 Available sizes and prices:
 - Price: $14.75
 
-score=0.43212676000000005
+score=0.43163110000000005
 Menu number: 90
 Name: Shrimp w. Curry Sauce
 Category: Shrimp
@@ -1877,7 +1633,7 @@ Available sizes and prices:
 - (Pt): $10.45
 - (Qt): $14.75
 
-score=0.4272057
+score=0.42665374
 Menu number: 100
 Name: Shrimp w. Chili Sauce
 Category: Shrimp
@@ -1889,13 +1645,16 @@ Available sizes and prices:
 RAW INFO RESULTS:
 
 FILTERED INFO RESULTS:
-Assistant: The available information about Ming House menu does not specify whether the shrimp used in any of the dishes are locally sourced. For specific sourcing questions like this, it would be best to contact the restaurant directly. If you have any other questions about the shrimp dishes on the menu or want recommendations, I’m happy to help!
+Assistant: The information provided about Ming House's shrimp dishes does not specify whether the shrimp are locally sourced. For details about the sourcing of shrimp, I recommend contacting the restaurant directly. If you have any other questions about the menu or need recommendations for shrimp dishes, feel free to ask!
 
 
 Customer: Can I reserve a table?
 
---- MENU CONSTRAINTS ---
-category=None group_type=None protein=None spicy=None exclude_categories=[] min_price=None max_price=None size=None option=None menu_number=None dish_name=None
+--- CURRENT MENU CONSTRAINTS ---
+category=None group_type=None protein=None spicy=None exclude=[] min_price=None max_price=None size=None option=None menu_number=None dish_name=None similar_to=None
+
+--- EFFECTIVE MENU CONSTRAINTS ---
+category=None group_type=None protein=None spicy=None exclude=[] min_price=None max_price=None size=None option=None menu_number=None dish_name=None similar_to=None
 
 --- CHROMA WHERE ---
 None
@@ -2268,13 +2027,16 @@ Text: Ming House parking information.
 Question: Do you have parking?
 Answer: Street parking is available. If street parking is unavailable, customers may use the nearby parking lot.
 
-Assistant: Ming House offers dine-in service, so you can come and eat at the restaurant. However, there is no specific information about reserving a table. If you want to reserve a table, I recommend calling the restaurant directly to inquire about reservation options.
+Assistant: Yes, Ming House offers dine-in service, so you can reserve a table. For reservations, it is best to call the restaurant directly to arrange your table. If you need help with anything else, feel free to ask!
 
 
 Customer: Do you cater weddings?
 
---- MENU CONSTRAINTS ---
-category=None group_type=None protein=None spicy=None exclude_categories=[] min_price=None max_price=None size=None option=None menu_number=None dish_name=None
+--- CURRENT MENU CONSTRAINTS ---
+category=None group_type=None protein=None spicy=None exclude=[] min_price=None max_price=None size=None option=None menu_number=None dish_name=None similar_to=None
+
+--- EFFECTIVE MENU CONSTRAINTS ---
+category=None group_type=None protein=None spicy=None exclude=[] min_price=None max_price=None size=None option=None menu_number=None dish_name=None similar_to=None
 
 --- CHROMA WHERE ---
 None
@@ -2499,13 +2261,16 @@ Text: Ming House customization information.
 Question: Can you make a dish less spicy?
 Answer: Some dishes may be adjusted to be less spicy. Please call the restaurant to confirm whether a particular dish can be modified.
 
-Assistant: Yes, Ming House offers catering services, which can include events like weddings. For more details or to arrange catering, please contact the restaurant directly.
+Assistant: Yes, Ming House offers catering services, which can include events like weddings. For specific details and arrangements, please contact the restaurant directly.
 
 
 Customer: Do you have nutritional information?
 
---- MENU CONSTRAINTS ---
-category=None group_type=None protein=None spicy=None exclude_categories=[] min_price=None max_price=None size=None option=None menu_number=None dish_name=None
+--- CURRENT MENU CONSTRAINTS ---
+category=None group_type=None protein=None spicy=None exclude=[] min_price=None max_price=None size=None option=None menu_number=None dish_name=None similar_to=None
+
+--- EFFECTIVE MENU CONSTRAINTS ---
+category=None group_type=None protein=None spicy=None exclude=[] min_price=None max_price=None size=None option=None menu_number=None dish_name=None similar_to=None
 
 --- CHROMA WHERE ---
 None
@@ -2846,13 +2611,16 @@ Title: Egg Foo Young
 Text: Ming House Egg Foo Young menu information.
 Egg foo youngs are served with a side of white rice
 
-Assistant: Ming House menu context does not provide nutritional information for the dishes. For nutrition details, I recommend contacting the restaurant directly to inquire. If you have questions about specific dishes or ingredients, I can help explain those based on the menu.
+Assistant: Ming House menu context does not include specific nutritional information for any items. If you need nutritional details, please contact Ming House directly for the most accurate information.
 
 
 Customer: Can you guarantee a peanut-free meal?
 
---- MENU CONSTRAINTS ---
-category=None group_type=None protein=None spicy=None exclude_categories=[] min_price=None max_price=None size=None option=None menu_number=None dish_name=None
+--- CURRENT MENU CONSTRAINTS ---
+category=None group_type=None protein=None spicy=None exclude=[] min_price=None max_price=None size=None option=None menu_number=None dish_name=None similar_to=None
+
+--- EFFECTIVE MENU CONSTRAINTS ---
+category=None group_type=None protein=None spicy=None exclude=[] min_price=None max_price=None size=None option=None menu_number=None dish_name=None similar_to=None
 
 --- CHROMA WHERE ---
 None
@@ -2881,7 +2649,7 @@ REWRITTEN QUERY:
 Can you guarantee a peanut-free meal?
 
 RAW MENU RESULTS:
-score=0.32466143000000003
+score=0.32463600000000004
 Menu number: 58
 Name: Chicken w. Snow Peas
 Category: Poultry
@@ -2890,7 +2658,7 @@ Available sizes and prices:
 - (Pt): $9.95
 - (Qt): $14.45
 
-score=0.32017474999999995
+score=0.32014716
 Menu number: L25
 Name: Chicken or Shrimp w. Cashew Nuts
 Category: Lunch Special
@@ -2899,7 +2667,7 @@ Available sizes and prices:
 - (Chicken): $10.25
 - (Shrimp): $10.25
 
-score=0.31627400000000006
+score=0.3162602
 Menu number: 63
 Name: Chicken w. Cashew Nuts
 Category: Poultry
@@ -2907,7 +2675,7 @@ Spicy: No
 Available sizes and prices:
 - Price: $14.45
 
-score=0.30844340000000003
+score=0.30842689999999995
 Menu number: L23
 Name: Sauteed String Beans
 Category: Lunch Special
@@ -2915,7 +2683,7 @@ Spicy: No
 Available sizes and prices:
 - Price: $10.25
 
-score=0.30037594
+score=0.30032426
 Menu number: 50
 Name: Pork w. Snow Peas
 Category: Pork
@@ -2924,7 +2692,7 @@ Available sizes and prices:
 - (Pt): $9.35
 - (Qt): $12.95
 
-score=0.29799914000000005
+score=0.29797035000000005
 Menu number: 56
 Name: Chicken w. Bean Curd
 Category: Poultry
@@ -2933,7 +2701,7 @@ Available sizes and prices:
 - (Pt): $9.95
 - (Qt): $14.45
 
-score=0.29482937
+score=0.29480419999999996
 Menu number: 33
 Name: Vegetable Fried Rice
 Category: Fried Rice
@@ -2942,7 +2710,7 @@ Available sizes and prices:
 - (Pt): $6.55
 - (Qt): $9.75
 
-score=0.2937489
+score=0.29373205
 Menu number: 76
 Name: Beef w. Snow Peas
 Category: Beef
@@ -2951,7 +2719,7 @@ Available sizes and prices:
 - (Pt): $10.45
 - (Qt): $14.75
 
-score=0.2934257
+score=0.29339170000000003
 Menu number: H8
 Name: Steamed Tofu w. Chicken
 Category: Special Healthy Diet
@@ -2959,7 +2727,7 @@ Spicy: No
 Available sizes and prices:
 - Price: $11.75
 
-score=0.2912861
+score=0.29125199999999996
 Menu number: 71
 Name: Chicken w. String Beans
 Category: Poultry
@@ -2967,7 +2735,7 @@ Spicy: No
 Available sizes and prices:
 - Price: $14.45
 
-score=0.29065209999999997
+score=0.29063989999999995
 Menu number: 114
 Name: Sauteed String Beans
 Category: Vegetable
@@ -2975,7 +2743,7 @@ Spicy: No
 Available sizes and prices:
 - Price: $10.35
 
-score=0.2888153
+score=0.28879869999999996
 Menu number: L22
 Name: Sesame Chicken
 Category: Lunch Special
@@ -2983,7 +2751,7 @@ Spicy: No
 Available sizes and prices:
 - Price: $10.25
 
-score=0.28761729999999996
+score=0.28758760000000005
 Menu number: 35
 Name: Shrimp Fried Rice
 Category: Fried Rice
@@ -2992,7 +2760,7 @@ Available sizes and prices:
 - (Pt): $7.75
 - (Qt): $11.05
 
-score=0.28470850000000003
+score=0.28467137
 Menu number: S7
 Name: Sesame Chicken
 Category: Chefs Specialties
@@ -3000,7 +2768,7 @@ Spicy: No
 Available sizes and prices:
 - Price: $13.85
 
-score=0.28418659999999996
+score=0.2841498
 Menu number: S15
 Name: Sesame Shrimp
 Category: Chefs Specialties
@@ -3010,7 +2778,7 @@ Available sizes and prices:
 
 
 FILTERED MENU RESULTS:
-score=0.32466143000000003
+score=0.32463600000000004
 Menu number: 58
 Name: Chicken w. Snow Peas
 Category: Poultry
@@ -3019,7 +2787,7 @@ Available sizes and prices:
 - (Pt): $9.95
 - (Qt): $14.45
 
-score=0.32017474999999995
+score=0.32014716
 Menu number: L25
 Name: Chicken or Shrimp w. Cashew Nuts
 Category: Lunch Special
@@ -3028,7 +2796,7 @@ Available sizes and prices:
 - (Chicken): $10.25
 - (Shrimp): $10.25
 
-score=0.31627400000000006
+score=0.3162602
 Menu number: 63
 Name: Chicken w. Cashew Nuts
 Category: Poultry
@@ -3036,7 +2804,7 @@ Spicy: No
 Available sizes and prices:
 - Price: $14.45
 
-score=0.30844340000000003
+score=0.30842689999999995
 Menu number: L23
 Name: Sauteed String Beans
 Category: Lunch Special
@@ -3044,7 +2812,7 @@ Spicy: No
 Available sizes and prices:
 - Price: $10.25
 
-score=0.30037594
+score=0.30032426
 Menu number: 50
 Name: Pork w. Snow Peas
 Category: Pork
@@ -3053,7 +2821,7 @@ Available sizes and prices:
 - (Pt): $9.35
 - (Qt): $12.95
 
-score=0.29799914000000005
+score=0.29797035000000005
 Menu number: 56
 Name: Chicken w. Bean Curd
 Category: Poultry
@@ -3062,7 +2830,7 @@ Available sizes and prices:
 - (Pt): $9.95
 - (Qt): $14.45
 
-score=0.29482937
+score=0.29480419999999996
 Menu number: 33
 Name: Vegetable Fried Rice
 Category: Fried Rice
@@ -3071,7 +2839,7 @@ Available sizes and prices:
 - (Pt): $6.55
 - (Qt): $9.75
 
-score=0.2937489
+score=0.29373205
 Menu number: 76
 Name: Beef w. Snow Peas
 Category: Beef
@@ -3080,7 +2848,7 @@ Available sizes and prices:
 - (Pt): $10.45
 - (Qt): $14.75
 
-score=0.2934257
+score=0.29339170000000003
 Menu number: H8
 Name: Steamed Tofu w. Chicken
 Category: Special Healthy Diet
@@ -3088,7 +2856,7 @@ Spicy: No
 Available sizes and prices:
 - Price: $11.75
 
-score=0.2912861
+score=0.29125199999999996
 Menu number: 71
 Name: Chicken w. String Beans
 Category: Poultry
@@ -3096,7 +2864,7 @@ Spicy: No
 Available sizes and prices:
 - Price: $14.45
 
-score=0.29065209999999997
+score=0.29063989999999995
 Menu number: 114
 Name: Sauteed String Beans
 Category: Vegetable
@@ -3104,7 +2872,7 @@ Spicy: No
 Available sizes and prices:
 - Price: $10.35
 
-score=0.2888153
+score=0.28879869999999996
 Menu number: L22
 Name: Sesame Chicken
 Category: Lunch Special
@@ -3112,7 +2880,7 @@ Spicy: No
 Available sizes and prices:
 - Price: $10.25
 
-score=0.28761729999999996
+score=0.28758760000000005
 Menu number: 35
 Name: Shrimp Fried Rice
 Category: Fried Rice
@@ -3121,7 +2889,7 @@ Available sizes and prices:
 - (Pt): $7.75
 - (Qt): $11.05
 
-score=0.28470850000000003
+score=0.28467137
 Menu number: S7
 Name: Sesame Chicken
 Category: Chefs Specialties
@@ -3129,7 +2897,7 @@ Spicy: No
 Available sizes and prices:
 - Price: $13.85
 
-score=0.28418659999999996
+score=0.2841498
 Menu number: S15
 Name: Sesame Shrimp
 Category: Chefs Specialties
@@ -3139,7 +2907,7 @@ Available sizes and prices:
 
 
 RAW INFO RESULTS:
-score=0.32324182999999995
+score=0.32320415999999996
 Source: faq
 Topic: customization
 Title: Can you make a dish less spicy?
@@ -3147,14 +2915,14 @@ Text: Ming House customization information.
 Question: Can you make a dish less spicy?
 Answer: Some dishes may be adjusted to be less spicy. Please call the restaurant to confirm whether a particular dish can be modified.
 
-score=0.28978919999999997
+score=0.2897919
 Source: menu_information
 Topic: special_healthy_diet
 Title: Special Healthy Diet
 Text: Ming House Special Healthy Diet menu information.
 Special Healthy Diet are all steamed and served with a side of white and brown sauce
 
-score=0.26733189999999996
+score=0.26730995999999996
 Source: faq
 Topic: cancellations
 Title: Can I cancel my order?
@@ -3162,7 +2930,7 @@ Text: Ming House cancellations information.
 Question: Can I cancel my order?
 Answer: An order may be canceled if the restaurant is contacted shortly after it was placed. Orders are often prepared quickly, so cancellation is not guaranteed.
 
-score=0.2548401
+score=0.25480860000000005
 Source: menu_information
 Topic: lunch_specials
 Title: Lunch Specials
@@ -3171,7 +2939,7 @@ Lunch Specials are served with pork fried rice and a choice between one egg roll
 
 
 FILTERED INFO RESULTS:
-score=0.32324182999999995
+score=0.32320415999999996
 Source: faq
 Topic: customization
 Title: Can you make a dish less spicy?
@@ -3179,14 +2947,14 @@ Text: Ming House customization information.
 Question: Can you make a dish less spicy?
 Answer: Some dishes may be adjusted to be less spicy. Please call the restaurant to confirm whether a particular dish can be modified.
 
-score=0.28978919999999997
+score=0.2897919
 Source: menu_information
 Topic: special_healthy_diet
 Title: Special Healthy Diet
 Text: Ming House Special Healthy Diet menu information.
 Special Healthy Diet are all steamed and served with a side of white and brown sauce
 
-score=0.26733189999999996
+score=0.26730995999999996
 Source: faq
 Topic: cancellations
 Title: Can I cancel my order?
@@ -3194,18 +2962,18 @@ Text: Ming House cancellations information.
 Question: Can I cancel my order?
 Answer: An order may be canceled if the restaurant is contacted shortly after it was placed. Orders are often prepared quickly, so cancellation is not guaranteed.
 
-score=0.2548401
+score=0.25480860000000005
 Source: menu_information
 Topic: lunch_specials
 Title: Lunch Specials
 Text: Ming House Lunch Specials menu information.
 Lunch Specials are served with pork fried rice and a choice between one egg roll or one can of soda. Lunch Specials are served only during lunch time from the time of opening to 3:00 PM.
 
-Assistant: Ming House does not provide a guarantee for peanut-free meals. Some dishes on the menu contain nuts, such as:
+Assistant: Ming House does not specifically guarantee peanut-free meals. Some dishes contain nuts, such as:
 
-- L25. Chicken or Shrimp w. Cashew Nuts (Lunch Special)
-- 63. Chicken w. Cashew Nuts (Poultry)
+- L25. Chicken or Shrimp w. Cashew Nuts
+- 63. Chicken w. Cashew Nuts
 
-If you have a peanut allergy or dietary restriction, it is best to contact the restaurant directly to discuss your needs and ensure your meal can be prepared safely.
+If you have a peanut allergy or sensitivity, I recommend contacting the restaurant directly to discuss your dietary needs and confirm if a dish can be safely prepared without peanuts or cross-contamination.
 
 

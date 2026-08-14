@@ -191,13 +191,13 @@ def test_current():
 
 
 if __name__ == "__main__":
-    # test_repeatable()
-    # test_conversation_memory()
-    # test_conversation_memory_info()
-    # test_restaurant_info()
-    # test_edge_cases()
-    # test_recommendations()
-    # test_multiple()
+    test_repeatable()
+    test_conversation_memory()
+    test_conversation_memory_info()
+    test_restaurant_info()
+    test_edge_cases()
+    test_recommendations()
+    test_multiple()
 
-    test_current()
+    # test_current()
 

@@ -5,7 +5,10 @@ Type 'Exit' to quit and close the assistant.
 Type 'reset' to start a new conversation.
 Customer: What are your business hours?
 
---- MENU CONSTRAINTS ---
+--- CURRENT MENU CONSTRAINTS ---
+None
+
+--- EFFECTIVE MENU CONSTRAINTS ---
 None
 
 --- CHROMA WHERE ---
@@ -95,16 +98,34 @@ Thursday: We open at 11:00 AM and close at 10:30 PM
 Friday: We open at 11:00 AM and close at 11:00 PM
 Saturday: We open at 11:00 AM and close at 11:00 PM
 
-Assistant: Ming House business hours are:
+score=0.42313206000000003
+Source: hours
+Topic: holiday_hours
+Title: Holiday Hours
+Text: Ming House holiday opening and closing hours:
+Thanksgiving: Closed
+Christmas Eve: Normal hours
+Christmas Day: Normal hours
+New Year's Eve: Normal hours
+New Year's Day: Normal hours
+Other holidays: Normal hours unless otherwise announced
 
+Assistant: Ming House business hours are as follows:
 - Sunday: 12:00 Noon to 10:30 PM
 - Monday to Thursday: 11:00 AM to 10:30 PM
 - Friday and Saturday: 11:00 AM to 11:00 PM
 
+For holidays:
+- Closed on Thanksgiving
+- Normal hours on Christmas Eve, Christmas Day, New Year's Eve, New Year's Day, and other holidays unless otherwise announced.
+
 
 Customer: What time do you close on Saturday?
 
---- MENU CONSTRAINTS ---
+--- CURRENT MENU CONSTRAINTS ---
+None
+
+--- EFFECTIVE MENU CONSTRAINTS ---
 None
 
 --- CHROMA WHERE ---
@@ -138,7 +159,7 @@ RAW MENU RESULTS:
 FILTERED MENU RESULTS:
 
 RAW INFO RESULTS:
-score=0.7135476000000001
+score=0.71355307
 Source: hours
 Topic: regular_hours
 Title: Regular Business Hours
@@ -151,7 +172,7 @@ Thursday: We open at 11:00 AM and close at 10:30 PM
 Friday: We open at 11:00 AM and close at 11:00 PM
 Saturday: We open at 11:00 AM and close at 11:00 PM
 
-score=0.60518545
+score=0.60519528
 Source: hours
 Topic: holiday_hours
 Title: Holiday Hours
@@ -163,14 +184,14 @@ New Year's Eve: Normal hours
 New Year's Day: Normal hours
 Other holidays: Normal hours unless otherwise announced
 
-score=0.5463348299999999
+score=0.54629028
 Source: restaurant_info
 Topic: phone
 Title: Phone
 Text: Ming House Phone:
 508-756-6888
 
-score=0.5343384
+score=0.5342886
 Source: faq
 Topic: pickup_time
 Title: How long does pickup usually take?
@@ -180,7 +201,7 @@ Answer: Pickup orders usually take approximately 10 to 15 minutes.
 
 
 FILTERED INFO RESULTS:
-score=0.7135476000000001
+score=0.71355307
 Source: hours
 Topic: regular_hours
 Title: Regular Business Hours
@@ -193,7 +214,7 @@ Thursday: We open at 11:00 AM and close at 10:30 PM
 Friday: We open at 11:00 AM and close at 11:00 PM
 Saturday: We open at 11:00 AM and close at 11:00 PM
 
-score=0.60518545
+score=0.60519528
 Source: hours
 Topic: holiday_hours
 Title: Holiday Hours
@@ -210,7 +231,10 @@ Assistant: Ming House closes at 11:00 PM on Saturdays.
 
 Customer: Can I order online?
 
---- MENU CONSTRAINTS ---
+--- CURRENT MENU CONSTRAINTS ---
+None
+
+--- EFFECTIVE MENU CONSTRAINTS ---
 None
 
 --- CHROMA WHERE ---
@@ -300,12 +324,23 @@ Text: Ming House phone ordering information.
 Question: Can I order over the phone?
 Answer: Yes. Customers may place orders directly over the phone.
 
-Assistant: Yes, you can order online from Ming House. Online ordering is available through DoorDash at this link: https://www.doordash.com/store/ming-house-31558607/. You can also place orders directly over the phone if you prefer.
+score=0.47457737
+Source: faq
+Topic: scheduled_orders
+Title: Can I schedule an order for later?
+Text: Ming House scheduled orders information.
+Question: Can I schedule an order for later?
+Answer: Scheduled orders may be available, particularly for larger orders. Please call the restaurant to arrange one.
+
+Assistant: Yes, you can order online from Ming House through DoorDash. You can also place orders directly over the phone. If you want to schedule an order for later, especially for larger orders, please call the restaurant to arrange it.
 
 
 Customer: Can I order over the phone?
 
---- MENU CONSTRAINTS ---
+--- CURRENT MENU CONSTRAINTS ---
+None
+
+--- EFFECTIVE MENU CONSTRAINTS ---
 None
 
 --- CHROMA WHERE ---
@@ -317,7 +352,7 @@ INFO SCORES
 --- Can I order over the phone? ---
 
 FOLLOW-UP:
-False
+True
 
 ACTIVE MENU ITEM:
 None
@@ -332,14 +367,14 @@ ORIGINAL QUERY:
 Can I order over the phone?
 
 REWRITTEN QUERY:
-Can I order over the phone?
+Ming House ordering. Customer follow-up: Can I order over the phone?
 
 RAW MENU RESULTS:
 
 FILTERED MENU RESULTS:
 
 RAW INFO RESULTS:
-score=0.6939422
+score=0.81265628
 Source: faq
 Topic: phone_ordering
 Title: Can I order over the phone?
@@ -347,7 +382,7 @@ Text: Ming House phone ordering information.
 Question: Can I order over the phone?
 Answer: Yes. Customers may place orders directly over the phone.
 
-score=0.4915404
+score=0.68224782
 Source: faq
 Topic: online_ordering
 Title: Can I order online?
@@ -355,7 +390,14 @@ Text: Ming House online ordering information.
 Question: Can I order online?
 Answer: Yes. Online ordering is currently available through DoorDash.
 
-score=0.48446829999999996
+score=0.65692922
+Source: restaurant_info
+Topic: online_ordering
+Title: Online Ordering
+Text: Ming House Online Ordering:
+provider: DoorDash, url: https://www.doordash.com/store/ming-house-31558607/
+
+score=0.6465190000000001
 Source: faq
 Topic: scheduled_orders
 Title: Can I schedule an order for later?
@@ -363,16 +405,9 @@ Text: Ming House scheduled orders information.
 Question: Can I schedule an order for later?
 Answer: Scheduled orders may be available, particularly for larger orders. Please call the restaurant to arrange one.
 
-score=0.43458070000000004
-Source: restaurant_info
-Topic: online_ordering
-Title: Online Ordering
-Text: Ming House Online Ordering:
-provider: DoorDash, url: https://www.doordash.com/store/ming-house-31558607/
-
 
 FILTERED INFO RESULTS:
-score=0.6939422
+score=0.81265628
 Source: faq
 Topic: phone_ordering
 Title: Can I order over the phone?
@@ -380,12 +415,38 @@ Text: Ming House phone ordering information.
 Question: Can I order over the phone?
 Answer: Yes. Customers may place orders directly over the phone.
 
+score=0.68224782
+Source: faq
+Topic: online_ordering
+Title: Can I order online?
+Text: Ming House online ordering information.
+Question: Can I order online?
+Answer: Yes. Online ordering is currently available through DoorDash.
+
+score=0.65692922
+Source: restaurant_info
+Topic: online_ordering
+Title: Online Ordering
+Text: Ming House Online Ordering:
+provider: DoorDash, url: https://www.doordash.com/store/ming-house-31558607/
+
+score=0.6465190000000001
+Source: faq
+Topic: scheduled_orders
+Title: Can I schedule an order for later?
+Text: Ming House scheduled orders information.
+Question: Can I schedule an order for later?
+Answer: Scheduled orders may be available, particularly for larger orders. Please call the restaurant to arrange one.
+
 Assistant: Yes, you can order over the phone at Ming House.
 
 
 Customer: What's your phone number?
 
---- MENU CONSTRAINTS ---
+--- CURRENT MENU CONSTRAINTS ---
+None
+
+--- EFFECTIVE MENU CONSTRAINTS ---
 None
 
 --- CHROMA WHERE ---
@@ -403,7 +464,7 @@ ACTIVE MENU ITEM:
 None
 
 ACTIVE INFORMATION TOPIC:
-ordering
+phone
 
 ROUTE:
 info
@@ -457,34 +518,15 @@ Title: Phone
 Text: Ming House Phone:
 508-756-6888
 
-score=0.6689119299999999
-Source: faq
-Topic: phone_ordering
-Title: Can I order over the phone?
-Text: Ming House phone ordering information.
-Question: Can I order over the phone?
-Answer: Yes. Customers may place orders directly over the phone.
-
-score=0.62058616
-Source: restaurant_info
-Topic: online_ordering
-Title: Online Ordering
-Text: Ming House Online Ordering:
-provider: DoorDash, url: https://www.doordash.com/store/ming-house-31558607/
-
-score=0.5823598999999999
-Source: restaurant_info
-Topic: name
-Title: Name
-Text: Ming House Name:
-Ming House
-
-Assistant: The phone number for Ming House is 508-756-6888. You can call this number to place an order over the phone.
+Assistant: The phone number for Ming House is 508-756-6888.
 
 
 Customer: Do you deliver?
 
---- MENU CONSTRAINTS ---
+--- CURRENT MENU CONSTRAINTS ---
+None
+
+--- EFFECTIVE MENU CONSTRAINTS ---
 None
 
 --- CHROMA WHERE ---
@@ -496,13 +538,13 @@ INFO SCORES
 --- Do you deliver? ---
 
 FOLLOW-UP:
-False
+True
 
 ACTIVE MENU ITEM:
 None
 
 ACTIVE INFORMATION TOPIC:
-delivery
+phone
 
 ROUTE:
 info
@@ -511,68 +553,54 @@ ORIGINAL QUERY:
 Do you deliver?
 
 REWRITTEN QUERY:
-Do you deliver?
+Ming House phone number. Customer follow-up: Do you deliver?
 
 RAW MENU RESULTS:
 
 FILTERED MENU RESULTS:
 
 RAW INFO RESULTS:
-score=0.49574050000000003
-Source: faq
-Topic: delivery
-Title: Do you deliver?
-Text: Ming House delivery information.
-Question: Do you deliver?
-Answer: Yes, we deliver to most locations in Worcester within approximately 4 miles.
-
-score=0.41084339999999997
-Source: faq
-Topic: delivery
-Title: Is there a delivery fee?
-Text: Ming House delivery information.
-Question: Is there a delivery fee?
-Answer: The delivery fee is usually $2.00, but it may vary depending on distance, weather, or holidays.
-
-score=0.354066
+score=0.66633677
 Source: restaurant_info
-Topic: delivery_radius
-Title: Delivery Radius
-Text: Ming House Delivery Radius:
-Most locations in Worcester within approximately 4 miles. The delivery fee may vary.
+Topic: phone
+Title: Phone
+Text: Ming House Phone:
+508-756-6888
 
-score=0.33999409999999997
+score=0.6657714800000001
 Source: faq
-Topic: service_options
-Title: Is your restaurant dine-in or takeout only?
-Text: Ming House service options information.
-Question: Is your restaurant dine-in or takeout only?
-Answer: We offer dine-in, pickup, delivery, party orders, catering, and ordering through DoorDash.
+Topic: phone_ordering
+Title: Can I order over the phone?
+Text: Ming House phone ordering information.
+Question: Can I order over the phone?
+Answer: Yes. Customers may place orders directly over the phone.
+
+score=0.6033945700000001
+Source: faq
+Topic: online_ordering
+Title: Can I order online?
+Text: Ming House online ordering information.
+Question: Can I order online?
+Answer: Yes. Online ordering is currently available through DoorDash.
+
+score=0.5988571
+Source: restaurant_info
+Topic: online_ordering
+Title: Online Ordering
+Text: Ming House Online Ordering:
+provider: DoorDash, url: https://www.doordash.com/store/ming-house-31558607/
 
 
 FILTERED INFO RESULTS:
-score=0.49574050000000003
-Source: faq
-Topic: delivery
-Title: Do you deliver?
-Text: Ming House delivery information.
-Question: Do you deliver?
-Answer: Yes, we deliver to most locations in Worcester within approximately 4 miles.
-
-score=0.41084339999999997
-Source: faq
-Topic: delivery
-Title: Is there a delivery fee?
-Text: Ming House delivery information.
-Question: Is there a delivery fee?
-Answer: The delivery fee is usually $2.00, but it may vary depending on distance, weather, or holidays.
-
-Assistant: Yes, Ming House delivers to most locations in Worcester within approximately 4 miles. There is usually a delivery fee of $2.00, but it may vary depending on distance, weather, or holidays.
+Assistant: The retrieved context does not provide information about whether Ming House offers delivery. Please call the restaurant directly at 508-756-6888 to inquire about delivery options.
 
 
 Customer: How much is the delivery fee?
 
---- MENU CONSTRAINTS ---
+--- CURRENT MENU CONSTRAINTS ---
+None
+
+--- EFFECTIVE MENU CONSTRAINTS ---
 None
 
 --- CHROMA WHERE ---
@@ -584,7 +612,7 @@ INFO SCORES
 --- How much is the delivery fee? ---
 
 FOLLOW-UP:
-False
+True
 
 ACTIVE MENU ITEM:
 None
@@ -599,14 +627,14 @@ ORIGINAL QUERY:
 How much is the delivery fee?
 
 REWRITTEN QUERY:
-How much is the delivery fee?
+Ming House phone number. Customer follow-up: How much is the delivery fee?
 
 RAW MENU RESULTS:
 
 FILTERED MENU RESULTS:
 
 RAW INFO RESULTS:
-score=0.6194114
+score=0.70952666
 Source: faq
 Topic: delivery
 Title: Is there a delivery fee?
@@ -614,22 +642,22 @@ Text: Ming House delivery information.
 Question: Is there a delivery fee?
 Answer: The delivery fee is usually $2.00, but it may vary depending on distance, weather, or holidays.
 
-score=0.47278359999999997
+score=0.61239457
 Source: restaurant_info
-Topic: delivery_radius
-Title: Delivery Radius
-Text: Ming House Delivery Radius:
-Most locations in Worcester within approximately 4 miles. The delivery fee may vary.
+Topic: phone
+Title: Phone
+Text: Ming House Phone:
+508-756-6888
 
-score=0.43749119999999997
+score=0.6045785
 Source: faq
-Topic: delivery
-Title: Do you deliver?
-Text: Ming House delivery information.
-Question: Do you deliver?
-Answer: Yes, we deliver to most locations in Worcester within approximately 4 miles.
+Topic: phone_ordering
+Title: Can I order over the phone?
+Text: Ming House phone ordering information.
+Question: Can I order over the phone?
+Answer: Yes. Customers may place orders directly over the phone.
 
-score=0.40255700000000005
+score=0.56736165
 Source: faq
 Topic: delivery_time
 Title: How long does delivery usually take?
@@ -639,7 +667,7 @@ Answer: The usual delivery estimate is approximately 45 minutes. The time may va
 
 
 FILTERED INFO RESULTS:
-score=0.6194114
+score=0.70952666
 Source: faq
 Topic: delivery
 Title: Is there a delivery fee?
@@ -647,12 +675,23 @@ Text: Ming House delivery information.
 Question: Is there a delivery fee?
 Answer: The delivery fee is usually $2.00, but it may vary depending on distance, weather, or holidays.
 
+score=0.56736165
+Source: faq
+Topic: delivery_time
+Title: How long does delivery usually take?
+Text: Ming House delivery time information.
+Question: How long does delivery usually take?
+Answer: The usual delivery estimate is approximately 45 minutes. The time may vary depending on how busy the restaurant is, the order size, and the delivery distance.
+
 Assistant: The delivery fee at Ming House is usually $2.00, but it may vary depending on distance, weather, or holidays.
 
 
 Customer: Can I schedule an order for later?
 
---- MENU CONSTRAINTS ---
+--- CURRENT MENU CONSTRAINTS ---
+None
+
+--- EFFECTIVE MENU CONSTRAINTS ---
 None
 
 --- CHROMA WHERE ---
@@ -664,7 +703,7 @@ INFO SCORES
 --- Can I schedule an order for later? ---
 
 FOLLOW-UP:
-False
+True
 
 ACTIVE MENU ITEM:
 None
@@ -679,14 +718,14 @@ ORIGINAL QUERY:
 Can I schedule an order for later?
 
 REWRITTEN QUERY:
-Can I schedule an order for later?
+Ming House delivery information. Customer follow-up: Can I schedule an order for later?
 
 RAW MENU RESULTS:
 
 FILTERED MENU RESULTS:
 
 RAW INFO RESULTS:
-score=0.7212062
+score=0.7782932499999999
 Source: faq
 Topic: scheduled_orders
 Title: Can I schedule an order for later?
@@ -694,7 +733,7 @@ Text: Ming House scheduled orders information.
 Question: Can I schedule an order for later?
 Answer: Scheduled orders may be available, particularly for larger orders. Please call the restaurant to arrange one.
 
-score=0.43725723000000005
+score=0.6771108800000001
 Source: faq
 Topic: online_ordering
 Title: Can I order online?
@@ -702,7 +741,14 @@ Text: Ming House online ordering information.
 Question: Can I order online?
 Answer: Yes. Online ordering is currently available through DoorDash.
 
-score=0.43114909999999995
+score=0.66786966
+Source: restaurant_info
+Topic: online_ordering
+Title: Online Ordering
+Text: Ming House Online Ordering:
+provider: DoorDash, url: https://www.doordash.com/store/ming-house-31558607/
+
+score=0.6594095200000001
 Source: faq
 Topic: cancellations
 Title: Can I cancel my order?
@@ -710,16 +756,9 @@ Text: Ming House cancellations information.
 Question: Can I cancel my order?
 Answer: An order may be canceled if the restaurant is contacted shortly after it was placed. Orders are often prepared quickly, so cancellation is not guaranteed.
 
-score=0.4095523
-Source: restaurant_info
-Topic: online_ordering
-Title: Online Ordering
-Text: Ming House Online Ordering:
-provider: DoorDash, url: https://www.doordash.com/store/ming-house-31558607/
-
 
 FILTERED INFO RESULTS:
-score=0.7212062
+score=0.7782932499999999
 Source: faq
 Topic: scheduled_orders
 Title: Can I schedule an order for later?
@@ -727,12 +766,30 @@ Text: Ming House scheduled orders information.
 Question: Can I schedule an order for later?
 Answer: Scheduled orders may be available, particularly for larger orders. Please call the restaurant to arrange one.
 
-Assistant: You may be able to schedule an order for later, especially for larger orders. Please call Ming House directly to arrange a scheduled order.
+score=0.6771108800000001
+Source: faq
+Topic: online_ordering
+Title: Can I order online?
+Text: Ming House online ordering information.
+Question: Can I order online?
+Answer: Yes. Online ordering is currently available through DoorDash.
+
+score=0.66786966
+Source: restaurant_info
+Topic: online_ordering
+Title: Online Ordering
+Text: Ming House Online Ordering:
+provider: DoorDash, url: https://www.doordash.com/store/ming-house-31558607/
+
+Assistant: Yes, you may be able to schedule an order for later, especially for larger orders. Please call Ming House directly to arrange a scheduled order.
 
 
 Customer: Do you accept credit cards?
 
---- MENU CONSTRAINTS ---
+--- CURRENT MENU CONSTRAINTS ---
+None
+
+--- EFFECTIVE MENU CONSTRAINTS ---
 None
 
 --- CHROMA WHERE ---
@@ -816,13 +873,24 @@ Tap to pay
 Apple Pay
 Google Pay
 
-Assistant: Yes, Ming House accepts credit cards as a payment method. They also accept cash, debit cards, tap to pay, Apple Pay, and Google Pay.
+score=0.33840317
+Source: faq
+Topic: minimum_order
+Title: Is there a minimum order?
+Text: Ming House minimum order information.
+Question: Is there a minimum order?
+Answer: There is no minimum for pickup or dine-in orders. The delivery minimum is $15.00. The minimum for credit card, debit card, or tap-to-pay purchases is $10.00.
+
+Assistant: Yes, Ming House accepts credit cards as a payment method.
 
 
 Customer: Where are you located?
 
---- MENU CONSTRAINTS ---
-category=None group_type=None protein=None spicy=None exclude_categories=[] min_price=None max_price=None size=None option=None menu_number=None dish_name=None
+--- CURRENT MENU CONSTRAINTS ---
+category=None group_type=None protein=None spicy=None exclude=[] min_price=None max_price=None size=None option=None menu_number=None dish_name=None similar_to=None
+
+--- EFFECTIVE MENU CONSTRAINTS ---
+category=None group_type=None protein=None spicy=None exclude=[] min_price=None max_price=None size=None option=None menu_number=None dish_name=None similar_to=None
 
 --- CHROMA WHERE ---
 None
@@ -839,7 +907,7 @@ ACTIVE MENU ITEM:
 None
 
 ACTIVE INFORMATION TOPIC:
-payment
+address
 
 ROUTE:
 both
@@ -1018,27 +1086,12 @@ Text: Ming House Phone:
 
 
 FILTERED INFO RESULTS:
-score=0.3091545
-Source: faq
-Topic: delivery
-Title: Do you deliver?
-Text: Ming House delivery information.
-Question: Do you deliver?
-Answer: Yes, we deliver to most locations in Worcester within approximately 4 miles.
-
 score=0.27502970000000004
 Source: restaurant_info
 Topic: address
 Title: Address
 Text: Ming House Address:
 217A Chandler St, Worcester, MA 01609
-
-score=0.2639142
-Source: restaurant_info
-Topic: delivery_radius
-Title: Delivery Radius
-Text: Ming House Delivery Radius:
-Most locations in Worcester within approximately 4 miles. The delivery fee may vary.
 
 Assistant: Ming House is located at 217A Chandler St, Worcester, MA 01609.
 

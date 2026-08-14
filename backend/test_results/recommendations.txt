@@ -5,8 +5,11 @@ Type 'Exit' to quit and close the assistant.
 Type 'reset' to start a new conversation.
 Customer: I'm looking for something spicy.
 
---- MENU CONSTRAINTS ---
-category=None group_type=None protein=None spicy=True exclude_categories=[] min_price=None max_price=None size=None option=None menu_number=None dish_name=None
+--- CURRENT MENU CONSTRAINTS ---
+category=None group_type=None protein=None spicy=True exclude=[] min_price=None max_price=None size=None option=None menu_number=None dish_name=None similar_to=None
+
+--- EFFECTIVE MENU CONSTRAINTS ---
+category=None group_type=None protein=None spicy=True exclude=[] min_price=None max_price=None size=None option=None menu_number=None dish_name=None similar_to=None
 
 --- CHROMA WHERE ---
 {'spicy': True}
@@ -283,30 +286,30 @@ Available sizes and prices:
 RAW INFO RESULTS:
 
 FILTERED INFO RESULTS:
-Assistant: Here are some spicy options from the Ming House menu you can choose from:
+Assistant: Here are some spicy dishes available at Ming House that you might enjoy:
 
-- 82. Hot & Spicy Beef - $14.75
-- S6. Beef w. Orange Flavor (Chef's Specialties) - $14.85
-- C15. Hot & Spicy Chicken (Special Combination Plate) - $11.95 (served with pork fried rice and one egg roll)
-- L26. Hot & Spicy Chicken or Beef (Lunch Special) - $10.25 (served with pork fried rice and choice of one egg roll or one can of soda)
-- 68. Hot & Spicy Chicken (Poultry) - $14.45 (served with a side of white rice)
-- 101. Hot & Spicy Shrimp - $14.75
-- 100. Shrimp w. Chili Sauce - $14.75
-- S9. Triple Delight w. Garlic Sauce (Chef's Specialties) - $14.35
-- 80. Beef w. Garlic Sauce - $14.75
-- 72. Chicken w. Eggplant w. Garlic Sauce (Poultry) - $14.45 (served with a side of white rice)
-- 79. Hunan Beef - $14.75
-- 78. Szechuan Beef - $14.75
-- 113. Eggplant w. Garlic Sauce (Vegetable) - $10.35
-- 53. Pork w. Garlic Sauce - $12.95
+- 82. Hot & Spicy Beef ($14.75)
+- C15. Hot & Spicy Chicken (Special Combination Plate) served with pork fried rice and one egg roll ($11.95)
+- L26. Hot & Spicy Chicken or Beef (Lunch Special) served with pork fried rice and a choice of one egg roll or one can of soda ($10.25)
+- 68. Hot & Spicy Chicken (Poultry) served with a side of white rice ($14.45)
+- 101. Hot & Spicy Shrimp ($14.75)
+- 100. Shrimp w. Chili Sauce ($14.75)
+- 80. Beef w. Garlic Sauce ($14.75)
+- 79. Hunan Beef ($14.75)
+- 78. Szechuan Beef ($14.75)
+- 113. Eggplant w. Garlic Sauce (Vegetable) ($10.35)
+- 53. Pork w. Garlic Sauce ($12.95)
 
-Let me know if you want recommendations for a specific meat type or category!
+If you'd like, I can help you narrow down choices based on your protein preference or meal type.
 
 
 Customer: I don't eat beef. What do you recommend?
 
---- MENU CONSTRAINTS ---
-category=None group_type=None protein=None spicy=True exclude_categories=[] min_price=None max_price=None size=None option=None menu_number=None dish_name=None
+--- CURRENT MENU CONSTRAINTS ---
+category=None group_type=None protein=None spicy=None exclude=['beef'] min_price=None max_price=None size=None option=None menu_number=None dish_name=None similar_to=None
+
+--- EFFECTIVE MENU CONSTRAINTS ---
+category=None group_type=None protein=None spicy=True exclude=['beef'] min_price=None max_price=None size=None option=None menu_number=None dish_name=None similar_to=None
 
 --- CHROMA WHERE ---
 {'spicy': True}
@@ -336,22 +339,6 @@ Previous customer question: I'm looking for something spicy..
 Customer follow-up: I don't eat beef. What do you recommend?
 
 RAW MENU RESULTS:
-score=0.4958599
-Menu number: 82
-Name: Hot & Spicy Beef
-Category: Beef
-Spicy: Yes
-Available sizes and prices:
-- Price: $14.75
-
-score=0.48074234000000005
-Menu number: S6
-Name: Beef w. Orange Flavor
-Category: Chefs Specialties
-Spicy: Yes
-Available sizes and prices:
-- Price: $14.85
-
 score=0.4485878
 Menu number: L26
 Name: Hot & Spicy Chicken or Beef
@@ -360,30 +347,6 @@ Spicy: Yes
 Available sizes and prices:
 - (Chicken): $10.25
 - (Beef): $10.25
-
-score=0.44220780000000004
-Menu number: 80
-Name: Beef w. Garlic Sauce
-Category: Beef
-Spicy: Yes
-Available sizes and prices:
-- Price: $14.75
-
-score=0.44208013999999995
-Menu number: 78
-Name: Szechuan Beef
-Category: Beef
-Spicy: Yes
-Available sizes and prices:
-- Price: $14.75
-
-score=0.43519944
-Menu number: 79
-Name: Hunan Beef
-Category: Beef
-Spicy: Yes
-Available sizes and prices:
-- Price: $14.75
 
 score=0.37457419999999997
 Menu number: 68
@@ -417,14 +380,6 @@ Spicy: Yes
 Available sizes and prices:
 - (Chicken): $10.25
 - (Beef): $10.25
-
-score=0.3560987
-Menu number: S11
-Name: Shrimp & Beef Hunan Style
-Category: Chefs Specialties
-Spicy: Yes
-Available sizes and prices:
-- Price: $14.55
 
 score=0.3555355
 Menu number: 110A
@@ -460,22 +415,6 @@ Available sizes and prices:
 
 
 FILTERED MENU RESULTS:
-score=0.4958599
-Menu number: 82
-Name: Hot & Spicy Beef
-Category: Beef
-Spicy: Yes
-Available sizes and prices:
-- Price: $14.75
-
-score=0.48074234000000005
-Menu number: S6
-Name: Beef w. Orange Flavor
-Category: Chefs Specialties
-Spicy: Yes
-Available sizes and prices:
-- Price: $14.85
-
 score=0.4485878
 Menu number: L26
 Name: Hot & Spicy Chicken or Beef
@@ -485,49 +424,98 @@ Available sizes and prices:
 - (Chicken): $10.25
 - (Beef): $10.25
 
-score=0.44220780000000004
-Menu number: 80
-Name: Beef w. Garlic Sauce
-Category: Beef
+score=0.37457419999999997
+Menu number: 68
+Name: Hot & Spicy Chicken
+Category: Poultry
 Spicy: Yes
 Available sizes and prices:
-- Price: $14.75
+- Price: $14.45
 
-score=0.44208013999999995
-Menu number: 78
-Name: Szechuan Beef
-Category: Beef
+score=0.3720262
+Menu number: 110
+Name: Szechuan Tofu
+Category: Vegetable
 Spicy: Yes
 Available sizes and prices:
-- Price: $14.75
+- Price: $10.35
 
-score=0.43519944
-Menu number: 79
-Name: Hunan Beef
-Category: Beef
+score=0.37093469999999995
+Menu number: C15
+Name: Hot & Spicy Chicken
+Category: Special Combination Plates
 Spicy: Yes
 Available sizes and prices:
-- Price: $14.75
+- Price: $11.95
+
+score=0.3704054
+Menu number: L24
+Name: Hunan Chicken or Beef
+Category: Lunch Special
+Spicy: Yes
+Available sizes and prices:
+- (Chicken): $10.25
+- (Beef): $10.25
+
+score=0.3555355
+Menu number: 110A
+Name: Mapo Tofu
+Category: Vegetable
+Spicy: Yes
+Available sizes and prices:
+- Price: $10.35
+
+score=0.3554003
+Menu number: S12
+Name: Chicken w. Orange Flavor
+Category: Chefs Specialties
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.05
+
+score=0.3448131
+Menu number: 54
+Name: Hunan Pork
+Category: Pork
+Spicy: Yes
+Available sizes and prices:
+- Price: $12.95
+
+score=0.34461129999999995
+Menu number: S9
+Name: Triple Delight w. Garlic Sauce
+Category: Chefs Specialties
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.35
 
 
 RAW INFO RESULTS:
 
 FILTERED INFO RESULTS:
-Assistant: Since you don't eat beef and are looking for something spicy, here are some spicy chicken and other non-beef options from the menu:
+Assistant: Since you don't eat beef and want something spicy, here are some great options for you:
 
-- L26. Hot & Spicy Chicken (Lunch Special) - $10.25  
-  Served with pork fried rice and choice of one egg roll or one can of soda.
+- L26. Hot & Spicy Chicken (Lunch Special) served with pork fried rice and a choice of one egg roll or one can of soda ($10.25)
+- 68. Hot & Spicy Chicken (Poultry) served with a side of white rice ($14.45)
+- C15. Hot & Spicy Chicken (Special Combination Plate) served with pork fried rice and one egg roll ($11.95)
+- L24. Hunan Chicken (Lunch Special) served with pork fried rice and a choice of one egg roll or one can of soda ($10.25)
+- 110. Szechuan Tofu (Vegetable) ($10.35)
+- 110A. Mapo Tofu (Vegetable) ($10.35)
+- S12. Chicken w. Orange Flavor (Chefs Specialties) ($14.05)
 
-Please let me know if you want recommendations from other categories like poultry, seafood, or vegetarian dishes.
+If you'd like more details about any dish or additional recommendations, just let me know!
 
 
 Customer: I love shrimp. What should I order?
 
---- MENU CONSTRAINTS ---
-category=None group_type=None protein='shrimp' spicy=None exclude_categories=[] min_price=None max_price=None size=None option=None menu_number=None dish_name=None
+--- CURRENT MENU CONSTRAINTS ---
+category=None group_type=None protein='shrimp' spicy=None exclude=[] min_price=None max_price=None size=None option=None menu_number=None dish_name=None similar_to=None
+
+--- EFFECTIVE MENU CONSTRAINTS ---
+category=None group_type=None protein='shrimp' spicy=True exclude=['beef'] min_price=None max_price=None size=None option=None menu_number=None dish_name=None similar_to=None
 
 --- CHROMA WHERE ---
-None
+{'spicy': True}
 
  MENU SCORES
 INFO SCORES
@@ -535,7 +523,7 @@ INFO SCORES
 --- I love shrimp. What should I order? ---
 
 FOLLOW-UP:
-False
+True
 
 ACTIVE MENU ITEM:
 None
@@ -550,104 +538,11 @@ ORIGINAL QUERY:
 I love shrimp. What should I order?
 
 REWRITTEN QUERY:
-I love shrimp. What should I order?
+Previous customer question: I don't eat beef. What do you recommend?. 
+Customer follow-up: I love shrimp. What should I order?
 
 RAW MENU RESULTS:
-score=0.5676335699999999
-Menu number: 91
-Name: Shrimp w. Mixed Vegetable
-Category: Shrimp
-Spicy: No
-Available sizes and prices:
-- (Pt): $10.45
-- (Qt): $14.75
-
-score=0.56437874
-Menu number: 92
-Name: Shrimp w. Garlic Sauce
-Category: Shrimp
-Spicy: Yes
-Available sizes and prices:
-- Price: $14.75
-
-score=0.5608849499999999
-Menu number: 89
-Name: Shrimp w. Snow Peas
-Category: Shrimp
-Spicy: No
-Available sizes and prices:
-- (Pt): $10.45
-- (Qt): $14.75
-
-score=0.5591776399999999
-Menu number: 95
-Name: Shrimp w. Cashew Nuts
-Category: Shrimp
-Spicy: No
-Available sizes and prices:
-- Price: $14.75
-
-score=0.55381417
-Menu number: 88
-Name: Shrimp w. Chinese Veg
-Category: Shrimp
-Spicy: No
-Available sizes and prices:
-- (Pt): $10.45
-- (Qt): $14.75
-
-score=0.5525945400000001
-Menu number: 98
-Name: Shrimp w. Coconut
-Category: Shrimp
-Spicy: No
-Available sizes and prices:
-- Price: $14.75
-
-score=0.55112317
-Menu number: 97
-Name: Shrimp w. Broccoli
-Category: Shrimp
-Spicy: No
-Available sizes and prices:
-- (Pt): $10.45
-- (Qt): $14.75
-
-score=0.55050278
-Menu number: 87
-Name: Shrimp w. Lobster Sauce
-Category: Shrimp
-Spicy: No
-Available sizes and prices:
-- (Pt): $10.45
-- (Qt): $14.75
-
-score=0.54852062
-Menu number: 86
-Name: Shrimp w. Bean Curd
-Category: Shrimp
-Spicy: No
-Available sizes and prices:
-- (Pt): $10.45
-- (Qt): $14.75
-
-score=0.54368174
-Menu number: 101
-Name: Hot & Spicy Shrimp
-Category: Shrimp
-Spicy: Yes
-Available sizes and prices:
-- Price: $14.75
-
-score=0.54090667
-Menu number: C4
-Name: Shrimp w. Lobster Sauce
-Category: Special Combination Plates
-Spicy: No
-Available sizes and prices:
-- Price: $11.95
-
-score=0.5380419000000001
+score=0.43782794
 Menu number: 90
 Name: Shrimp w. Curry Sauce
 Category: Shrimp
@@ -656,125 +551,74 @@ Available sizes and prices:
 - (Pt): $10.45
 - (Qt): $14.75
 
-score=0.5377864800000001
+score=0.42857194
+Menu number: 96
+Name: Kung Pao Shrimp
+Category: Shrimp
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.75
+
+score=0.42771375
+Menu number: 92
+Name: Shrimp w. Garlic Sauce
+Category: Shrimp
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.75
+
+score=0.42757285
+Menu number: 101
+Name: Hot & Spicy Shrimp
+Category: Shrimp
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.75
+
+score=0.42481670000000005
+Menu number: L30
+Name: Shrimp w. Garlic Sauce
+Category: Lunch Special
+Spicy: Yes
+Available sizes and prices:
+- Price: $10.25
+
+score=0.42161846000000003
+Menu number: 93
+Name: Szechuan Shrimp
+Category: Shrimp
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.75
+
+score=0.41338812999999996
+Menu number: 94
+Name: Hunan Shrimp
+Category: Shrimp
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.75
+
+score=0.41177297
+Menu number: L31
+Name: Kung Pao Chicken or Shrimp
+Category: Lunch Special
+Spicy: Yes
+Available sizes and prices:
+- (Chicken): $10.25
+- (Shrimp): $10.25
+
+score=0.40882622999999996
 Menu number: 100
 Name: Shrimp w. Chili Sauce
 Category: Shrimp
 Spicy: Yes
 Available sizes and prices:
 - Price: $14.75
-
-score=0.53572467
-Menu number: A4
-Name: Fried Jumbo Shrimp (5)
-Category: American Dishes
-Spicy: No
-Available sizes and prices:
-- [w. French Fries]: $11.05
-- [w. Plain Fried Rice]: $11.05
-- [w. Pork Fried Rice]: $11.85
-- [w. Chicken Fried Rice]: $11.85
-- [w. Vegetable Fried Rice]: $11.85
-- [w. Beef Fried Rice]: $12.35
-- [w. Shrimp Fried Rice]: $12.35
 
 
 FILTERED MENU RESULTS:
-score=0.5676335699999999
-Menu number: 91
-Name: Shrimp w. Mixed Vegetable
-Category: Shrimp
-Spicy: No
-Available sizes and prices:
-- (Pt): $10.45
-- (Qt): $14.75
-
-score=0.56437874
-Menu number: 92
-Name: Shrimp w. Garlic Sauce
-Category: Shrimp
-Spicy: Yes
-Available sizes and prices:
-- Price: $14.75
-
-score=0.5608849499999999
-Menu number: 89
-Name: Shrimp w. Snow Peas
-Category: Shrimp
-Spicy: No
-Available sizes and prices:
-- (Pt): $10.45
-- (Qt): $14.75
-
-score=0.5591776399999999
-Menu number: 95
-Name: Shrimp w. Cashew Nuts
-Category: Shrimp
-Spicy: No
-Available sizes and prices:
-- Price: $14.75
-
-score=0.55381417
-Menu number: 88
-Name: Shrimp w. Chinese Veg
-Category: Shrimp
-Spicy: No
-Available sizes and prices:
-- (Pt): $10.45
-- (Qt): $14.75
-
-score=0.5525945400000001
-Menu number: 98
-Name: Shrimp w. Coconut
-Category: Shrimp
-Spicy: No
-Available sizes and prices:
-- Price: $14.75
-
-score=0.55112317
-Menu number: 97
-Name: Shrimp w. Broccoli
-Category: Shrimp
-Spicy: No
-Available sizes and prices:
-- (Pt): $10.45
-- (Qt): $14.75
-
-score=0.55050278
-Menu number: 87
-Name: Shrimp w. Lobster Sauce
-Category: Shrimp
-Spicy: No
-Available sizes and prices:
-- (Pt): $10.45
-- (Qt): $14.75
-
-score=0.54852062
-Menu number: 86
-Name: Shrimp w. Bean Curd
-Category: Shrimp
-Spicy: No
-Available sizes and prices:
-- (Pt): $10.45
-- (Qt): $14.75
-
-score=0.54368174
-Menu number: 101
-Name: Hot & Spicy Shrimp
-Category: Shrimp
-Spicy: Yes
-Available sizes and prices:
-- Price: $14.75
-
-score=0.54090667
-Menu number: C4
-Name: Shrimp w. Lobster Sauce
-Category: Special Combination Plates
-Spicy: No
-Available sizes and prices:
-- Price: $11.95
-
-score=0.5380419000000001
+score=0.43782794
 Menu number: 90
 Name: Shrimp w. Curry Sauce
 Category: Shrimp
@@ -783,86 +627,114 @@ Available sizes and prices:
 - (Pt): $10.45
 - (Qt): $14.75
 
-score=0.5377864800000001
+score=0.42857194
+Menu number: 96
+Name: Kung Pao Shrimp
+Category: Shrimp
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.75
+
+score=0.42771375
+Menu number: 92
+Name: Shrimp w. Garlic Sauce
+Category: Shrimp
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.75
+
+score=0.42757285
+Menu number: 101
+Name: Hot & Spicy Shrimp
+Category: Shrimp
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.75
+
+score=0.42481670000000005
+Menu number: L30
+Name: Shrimp w. Garlic Sauce
+Category: Lunch Special
+Spicy: Yes
+Available sizes and prices:
+- Price: $10.25
+
+score=0.42161846000000003
+Menu number: 93
+Name: Szechuan Shrimp
+Category: Shrimp
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.75
+
+score=0.41338812999999996
+Menu number: 94
+Name: Hunan Shrimp
+Category: Shrimp
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.75
+
+score=0.41177297
+Menu number: L31
+Name: Kung Pao Chicken or Shrimp
+Category: Lunch Special
+Spicy: Yes
+Available sizes and prices:
+- (Chicken): $10.25
+- (Shrimp): $10.25
+
+score=0.40882622999999996
 Menu number: 100
 Name: Shrimp w. Chili Sauce
 Category: Shrimp
 Spicy: Yes
 Available sizes and prices:
 - Price: $14.75
-
-score=0.53572467
-Menu number: A4
-Name: Fried Jumbo Shrimp (5)
-Category: American Dishes
-Spicy: No
-Available sizes and prices:
-- [w. French Fries]: $11.05
-- [w. Plain Fried Rice]: $11.05
-- [w. Pork Fried Rice]: $11.85
-- [w. Chicken Fried Rice]: $11.85
-- [w. Vegetable Fried Rice]: $11.85
-- [w. Beef Fried Rice]: $12.35
-- [w. Shrimp Fried Rice]: $12.35
 
 
 RAW INFO RESULTS:
 
 FILTERED INFO RESULTS:
-Assistant: If you love shrimp, here are some great options from Ming House's menu:
+Assistant: If you love shrimp and want something spicy at Ming House, here are some excellent choices:
 
-- 91. Shrimp w. Mixed Vegetable
-  - (Pt): $10.45
-  - (Qt): $14.75
-- 92. Shrimp w. Garlic Sauce (Spicy)
-  - Price: $14.75
-- 89. Shrimp w. Snow Peas
-  - (Pt): $10.45
-  - (Qt): $14.75
-- 95. Shrimp w. Cashew Nuts
-  - Price: $14.75
-- 88. Shrimp w. Chinese Veg
-  - (Pt): $10.45
-  - (Qt): $14.75
-- 98. Shrimp w. Coconut
-  - Price: $14.75
-- 97. Shrimp w. Broccoli
-  - (Pt): $10.45
-  - (Qt): $14.75
-- 87. Shrimp w. Lobster Sauce
-  - (Pt): $10.45
-  - (Qt): $14.75
-- 86. Shrimp w. Bean Curd
-  - (Pt): $10.45
-  - (Qt): $14.75
-- 101. Hot & Spicy Shrimp (Spicy)
-  - Price: $14.75
-- 90. Shrimp w. Curry Sauce (Spicy)
-  - (Pt): $10.45
-  - (Qt): $14.75
-- 100. Shrimp w. Chili Sauce (Spicy)
-  - Price: $14.75
-- A4. Fried Jumbo Shrimp (5) from American Dishes
-  - With French Fries: $11.05
-  - With Plain Fried Rice: $11.05
-  - With Pork Fried Rice: $11.85
-  - With Chicken Fried Rice: $11.85
-  - With Vegetable Fried Rice: $11.85
-  - With Beef Fried Rice: $12.35
-  - With Shrimp Fried Rice: $12.35
+- 90. Shrimp w. Curry Sauce  
+  - Pint: $10.45  
+  - Quart: $14.75  
 
-If you like spicy shrimp, you might try 92. Shrimp w. Garlic Sauce, 101. Hot & Spicy Shrimp, 90. Shrimp w. Curry Sauce, or 100. Shrimp w. Chili Sauce. For non-spicy, classics like 87. Shrimp w. Lobster Sauce or 95. Shrimp w. Cashew Nuts are excellent choices.
+- 96. Kung Pao Shrimp ($14.75)  
 
-Would you like recommendations based on a specific flavor or side preference?
+- 92. Shrimp w. Garlic Sauce ($14.75)  
+
+- 101. Hot & Spicy Shrimp ($14.75)  
+
+- 93. Szechuan Shrimp ($14.75)  
+
+- 94. Hunan Shrimp ($14.75)  
+
+- 100. Shrimp w. Chili Sauce ($14.75)  
+
+For lunch specials with shrimp:  
+
+- L30. Shrimp w. Garlic Sauce ($10.25)  
+  Served with pork fried rice and a choice of one egg roll or one can of soda.  
+
+- L31. Kung Pao Chicken or Shrimp (Shrimp option $10.25)  
+  Served with pork fried rice and a choice of one egg roll or one can of soda.  
+
+Let me know if you want details about any of these!
 
 
 Customer: What's a good dinner under $15?
 
---- MENU CONSTRAINTS ---
-category=None group_type=None protein=None spicy=None exclude_categories=[] min_price=None max_price=15.0 size=None option=None menu_number=None dish_name=None
+--- CURRENT MENU CONSTRAINTS ---
+category=None group_type=None protein=None spicy=None exclude=[] min_price=None max_price=15.0 size=None option=None menu_number=None dish_name=None similar_to=None
+
+--- EFFECTIVE MENU CONSTRAINTS ---
+category=None group_type=None protein='shrimp' spicy=True exclude=['beef'] min_price=None max_price=15.0 size=None option=None menu_number=None dish_name=None similar_to=None
 
 --- CHROMA WHERE ---
-None
+{'spicy': True}
 
  MENU SCORES
 INFO SCORES
@@ -870,7 +742,7 @@ INFO SCORES
 --- What's a good dinner under $15? ---
 
 FOLLOW-UP:
-False
+True
 
 ACTIVE MENU ITEM:
 None
@@ -885,268 +757,170 @@ ORIGINAL QUERY:
 What's a good dinner under $15?
 
 REWRITTEN QUERY:
-What's a good dinner under $15?
+Previous customer question: I love shrimp. What should I order?. 
+Customer follow-up: What's a good dinner under $15?
 
 RAW MENU RESULTS:
-score=0.43416299999999997
-Menu number: 113
-Name: Eggplant w. Garlic Sauce
-Category: Vegetable
-Spicy: Yes
-Available sizes and prices:
-- Price: $10.35
-
-score=0.42920256
-Menu number: 71
-Name: Chicken w. String Beans
-Category: Poultry
-Spicy: No
-Available sizes and prices:
-- Price: $14.45
-
-score=0.42842453999999996
-Menu number: D17
-Name: Crab Rangoon: Fried Scallop: Chicken Fingers
-Category: All Day Special
-Spicy: No
-Available sizes and prices:
-- Price: $12.65
-
-score=0.42724097000000005
-Menu number: D15
-Name: Chicken w. Garlic Sauce: Chicken Wings: Boneless Ribs
-Category: All Day Special
-Spicy: Yes
-Available sizes and prices:
-- Price: $12.65
-
-score=0.4202566
-Menu number: A3
-Name: Fried Scallops (10)
-Category: American Dishes
-Spicy: No
-Available sizes and prices:
-- [w. French Fries]: $10.15
-- [w. Plain Fried Rice]: $10.15
-- [w. Pork Fried Rice]: $10.55
-- [w. Chicken Fried Rice]: $10.55
-- [w. Vegetable Fried Rice]: $10.55
-- [w. Beef Fried Rice]: $10.75
-- [w. Shrimp Fried Rice]: $10.75
-
-score=0.4199764
-Menu number: L14
-Name: Chicken Wing: Crab Rangoon: Fried Scallop
-Category: Lunch Special
-Spicy: No
-Available sizes and prices:
-- Price: $10.25
-
-score=0.41843825999999995
-Menu number: L23
-Name: Sauteed String Beans
-Category: Lunch Special
-Spicy: No
-Available sizes and prices:
-- Price: $10.25
-
-score=0.4183489
-Menu number: C14
-Name: Chicken w. Garlic Sauce
-Category: Special Combination Plates
-Spicy: Yes
-Available sizes and prices:
-- Price: $11.95
-
-score=0.41645560000000004
-Menu number: L21
-Name: Chicken w. Garlic Sauce
+score=0.5388691400000001
+Menu number: L30
+Name: Shrimp w. Garlic Sauce
 Category: Lunch Special
 Spicy: Yes
 Available sizes and prices:
 - Price: $10.25
 
-score=0.41358364000000003
-Menu number: C15
-Name: Hot & Spicy Chicken
-Category: Special Combination Plates
+score=0.52979642
+Menu number: 101
+Name: Hot & Spicy Shrimp
+Category: Shrimp
 Spicy: Yes
 Available sizes and prices:
-- Price: $11.95
+- Price: $14.75
 
-score=0.41316056
-Menu number: L19
-Name: Beef w. Mixed Vegetable
+score=0.52850452
+Menu number: 92
+Name: Shrimp w. Garlic Sauce
+Category: Shrimp
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.75
+
+score=0.5213728
+Menu number: 90
+Name: Shrimp w. Curry Sauce
+Category: Shrimp
+Spicy: Yes
+Available sizes and prices:
+- (Pt): $10.45
+- (Qt): $14.75
+
+score=0.5145416
+Menu number: 93
+Name: Szechuan Shrimp
+Category: Shrimp
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.75
+
+score=0.51354712
+Menu number: 100
+Name: Shrimp w. Chili Sauce
+Category: Shrimp
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.75
+
+score=0.51211566
+Menu number: 96
+Name: Kung Pao Shrimp
+Category: Shrimp
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.75
+
+score=0.50708088
+Menu number: 94
+Name: Hunan Shrimp
+Category: Shrimp
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.75
+
+score=0.4923934
+Menu number: L31
+Name: Kung Pao Chicken or Shrimp
 Category: Lunch Special
-Spicy: No
-Available sizes and prices:
-- Price: $10.25
-
-score=0.41311514000000005
-Menu number: 65
-Name: Chicken w. Garlic Sauce
-Category: Poultry
 Spicy: Yes
 Available sizes and prices:
-- Price: $14.45
-
-score=0.41291500000000003
-Menu number: 67
-Name: Chicken w. Mixed Vegetable
-Category: Poultry
-Spicy: No
-Available sizes and prices:
-- (Pt): $9.95
-- (Qt): $14.45
-
-score=0.4124787
-Menu number: 72
-Name: Chicken w. Eggplant w. Garlic Sc
-Category: Poultry
-Spicy: Yes
-Available sizes and prices:
-- Price: $14.45
-
-score=0.41215979999999997
-Menu number: H7
-Name: Steamed Chicken w. Mixed Vegetable
-Category: Special Healthy Diet
-Spicy: No
-Available sizes and prices:
-- Price: $13.05
+- (Chicken): $10.25
+- (Shrimp): $10.25
 
 
 FILTERED MENU RESULTS:
-score=0.43416299999999997
-Menu number: 113
-Name: Eggplant w. Garlic Sauce
-Category: Vegetable
-Spicy: Yes
-Available sizes and prices:
-- Price: $10.35
-
-score=0.42920256
-Menu number: 71
-Name: Chicken w. String Beans
-Category: Poultry
-Spicy: No
-Available sizes and prices:
-- Price: $14.45
-
-score=0.42842453999999996
-Menu number: D17
-Name: Crab Rangoon: Fried Scallop: Chicken Fingers
-Category: All Day Special
-Spicy: No
-Available sizes and prices:
-- Price: $12.65
-
-score=0.42724097000000005
-Menu number: D15
-Name: Chicken w. Garlic Sauce: Chicken Wings: Boneless Ribs
-Category: All Day Special
-Spicy: Yes
-Available sizes and prices:
-- Price: $12.65
-
-score=0.4202566
-Menu number: A3
-Name: Fried Scallops (10)
-Category: American Dishes
-Spicy: No
-Available sizes and prices:
-- [w. French Fries]: $10.15
-- [w. Plain Fried Rice]: $10.15
-- [w. Pork Fried Rice]: $10.55
-- [w. Chicken Fried Rice]: $10.55
-- [w. Vegetable Fried Rice]: $10.55
-- [w. Beef Fried Rice]: $10.75
-- [w. Shrimp Fried Rice]: $10.75
-
-score=0.4199764
-Menu number: L14
-Name: Chicken Wing: Crab Rangoon: Fried Scallop
-Category: Lunch Special
-Spicy: No
-Available sizes and prices:
-- Price: $10.25
-
-score=0.41843825999999995
-Menu number: L23
-Name: Sauteed String Beans
-Category: Lunch Special
-Spicy: No
-Available sizes and prices:
-- Price: $10.25
-
-score=0.4183489
-Menu number: C14
-Name: Chicken w. Garlic Sauce
-Category: Special Combination Plates
-Spicy: Yes
-Available sizes and prices:
-- Price: $11.95
-
-score=0.41645560000000004
-Menu number: L21
-Name: Chicken w. Garlic Sauce
+score=0.5388691400000001
+Menu number: L30
+Name: Shrimp w. Garlic Sauce
 Category: Lunch Special
 Spicy: Yes
 Available sizes and prices:
 - Price: $10.25
 
-score=0.41358364000000003
-Menu number: C15
-Name: Hot & Spicy Chicken
-Category: Special Combination Plates
+score=0.52979642
+Menu number: 101
+Name: Hot & Spicy Shrimp
+Category: Shrimp
 Spicy: Yes
 Available sizes and prices:
-- Price: $11.95
+- Price: $14.75
 
-score=0.41316056
-Menu number: L19
-Name: Beef w. Mixed Vegetable
+score=0.52850452
+Menu number: 92
+Name: Shrimp w. Garlic Sauce
+Category: Shrimp
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.75
+
+score=0.5213728
+Menu number: 90
+Name: Shrimp w. Curry Sauce
+Category: Shrimp
+Spicy: Yes
+Available sizes and prices:
+- (Pt): $10.45
+- (Qt): $14.75
+
+score=0.5145416
+Menu number: 93
+Name: Szechuan Shrimp
+Category: Shrimp
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.75
+
+score=0.51354712
+Menu number: 100
+Name: Shrimp w. Chili Sauce
+Category: Shrimp
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.75
+
+score=0.51211566
+Menu number: 96
+Name: Kung Pao Shrimp
+Category: Shrimp
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.75
+
+score=0.50708088
+Menu number: 94
+Name: Hunan Shrimp
+Category: Shrimp
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.75
+
+score=0.4923934
+Menu number: L31
+Name: Kung Pao Chicken or Shrimp
 Category: Lunch Special
-Spicy: No
-Available sizes and prices:
-- Price: $10.25
-
-score=0.41311514000000005
-Menu number: 65
-Name: Chicken w. Garlic Sauce
-Category: Poultry
 Spicy: Yes
 Available sizes and prices:
-- Price: $14.45
-
-score=0.41291500000000003
-Menu number: 67
-Name: Chicken w. Mixed Vegetable
-Category: Poultry
-Spicy: No
-Available sizes and prices:
-- (Pt): $9.95
-- (Qt): $14.45
-
-score=0.4124787
-Menu number: 72
-Name: Chicken w. Eggplant w. Garlic Sc
-Category: Poultry
-Spicy: Yes
-Available sizes and prices:
-- Price: $14.45
-
-score=0.41215979999999997
-Menu number: H7
-Name: Steamed Chicken w. Mixed Vegetable
-Category: Special Healthy Diet
-Spicy: No
-Available sizes and prices:
-- Price: $13.05
+- (Chicken): $10.25
+- (Shrimp): $10.25
 
 
 RAW INFO RESULTS:
-score=0.32455920000000005
+score=0.43571484000000005
+Source: menu_information
+Topic: seafood
+Title: Seafood
+Text: Ming House Seafood menu information.
+The seafood or shrimp entrees are served with a side of white rice
+
+score=0.41807514
 Source: faq
 Topic: minimum_order
 Title: Is there a minimum order?
@@ -1154,21 +928,14 @@ Text: Ming House minimum order information.
 Question: Is there a minimum order?
 Answer: There is no minimum for pickup or dine-in orders. The delivery minimum is $15.00. The minimum for credit card, debit card, or tap-to-pay purchases is $10.00.
 
-score=0.30214787
-Source: menu_information
-Topic: combination_plates
-Title: Combination Plates
-Text: Ming House Combination Plates menu information.
-Combination plates are served with pork fried rice and one egg roll
+score=0.3713436
+Source: restaurant_info
+Topic: online_ordering
+Title: Online Ordering
+Text: Ming House Online Ordering:
+provider: DoorDash, url: https://www.doordash.com/store/ming-house-31558607/
 
-score=0.29616094000000004
-Source: menu_information
-Topic: lunch_specials
-Title: Lunch Specials
-Text: Ming House Lunch Specials menu information.
-Lunch Specials are served with pork fried rice and a choice between one egg roll or one can of soda. Lunch Specials are served only during lunch time from the time of opening to 3:00 PM.
-
-score=0.27529309999999996
+score=0.3699612
 Source: menu_information
 Topic: american_dishes
 Title: American Dishes
@@ -1177,7 +944,14 @@ American dishes are served with a choice of french fries, plain fried rice, pork
 
 
 FILTERED INFO RESULTS:
-score=0.32455920000000005
+score=0.43571484000000005
+Source: menu_information
+Topic: seafood
+Title: Seafood
+Text: Ming House Seafood menu information.
+The seafood or shrimp entrees are served with a side of white rice
+
+score=0.41807514
 Source: faq
 Topic: minimum_order
 Title: Is there a minimum order?
@@ -1185,21 +959,14 @@ Text: Ming House minimum order information.
 Question: Is there a minimum order?
 Answer: There is no minimum for pickup or dine-in orders. The delivery minimum is $15.00. The minimum for credit card, debit card, or tap-to-pay purchases is $10.00.
 
-score=0.30214787
-Source: menu_information
-Topic: combination_plates
-Title: Combination Plates
-Text: Ming House Combination Plates menu information.
-Combination plates are served with pork fried rice and one egg roll
+score=0.3713436
+Source: restaurant_info
+Topic: online_ordering
+Title: Online Ordering
+Text: Ming House Online Ordering:
+provider: DoorDash, url: https://www.doordash.com/store/ming-house-31558607/
 
-score=0.29616094000000004
-Source: menu_information
-Topic: lunch_specials
-Title: Lunch Specials
-Text: Ming House Lunch Specials menu information.
-Lunch Specials are served with pork fried rice and a choice between one egg roll or one can of soda. Lunch Specials are served only during lunch time from the time of opening to 3:00 PM.
-
-score=0.27529309999999996
+score=0.3699612
 Source: menu_information
 Topic: american_dishes
 Title: American Dishes
@@ -1208,19 +975,27 @@ American dishes are served with a choice of french fries, plain fried rice, pork
 
 Assistant: Here are some good dinner options under $15 at Ming House:
 
-- 113. Eggplant w. Garlic Sauce (Vegetable, spicy) - $10.35
-- 71. Chicken w. String Beans (Poultry, not spicy) - $14.45 (served with a side of white rice)
-- D17. Crab Rangoon: Fried Scallop: Chicken Fingers (All Day Special, not spicy) - $12.65
-- D15. Chicken w. Garlic Sauce: Chicken Wings: Boneless Ribs (All Day Special, spicy) - $12.65
-- A3. Fried Scallops (10) (American Dishes, not spicy) with various rice or fries options starting at $10.15
+- L30. Shrimp w. Garlic Sauce (Lunch Special) - $10.25  
+  Served with pork fried rice and a choice of one egg roll or one can of soda.
 
-Would you like recommendations based on specific preferences like spicy or non-spicy, poultry, or vegetarian?
+- L31. Kung Pao Chicken or Shrimp (Shrimp option) (Lunch Special) - $10.25  
+  Served with pork fried rice and a choice of one egg roll or one can of soda.
+
+- 90. Shrimp w. Curry Sauce (Pint size) - $10.45  
+  Served with a side of white rice.
+
+All other shrimp entrees are priced at $14.75 or above, served with white rice as a side.  
+
+Let me know if you want recommendations from other categories or more details!
 
 
 Customer: What's good for someone who doesn't like spicy food?
 
---- MENU CONSTRAINTS ---
-category=None group_type=None protein=None spicy=False exclude_categories=[] min_price=None max_price=15.0 size=None option=None menu_number=None dish_name=None
+--- CURRENT MENU CONSTRAINTS ---
+category=None group_type=None protein=None spicy=False exclude=[] min_price=None max_price=None size=None option=None menu_number=None dish_name=None similar_to=None
+
+--- EFFECTIVE MENU CONSTRAINTS ---
+category=None group_type=None protein='shrimp' spicy=False exclude=['beef'] min_price=None max_price=15.0 size=None option=None menu_number=None dish_name=None similar_to=None
 
 --- CHROMA WHERE ---
 {'spicy': False}
@@ -1250,311 +1025,25 @@ Previous customer question: What's a good dinner under $15?.
 Customer follow-up: What's good for someone who doesn't like spicy food?
 
 RAW MENU RESULTS:
-score=0.4772607
-Menu number: L29
-Name: Mixed Vegetable
-Category: Lunch Special
-Spicy: No
-Available sizes and prices:
-- Price: $10.25
-
-score=0.4764281
-Menu number: H1
-Name: Steamed Mixed Vegetable
-Category: Special Healthy Diet
-Spicy: No
-Available sizes and prices:
-- Price: $10.75
-
-score=0.47605526
-Menu number: L19
-Name: Beef w. Mixed Vegetable
-Category: Lunch Special
-Spicy: No
-Available sizes and prices:
-- Price: $10.25
-
-score=0.47462094
-Menu number: S1
-Name: Happy Family
-Category: Chefs Specialties
-Spicy: No
-Available sizes and prices:
-- Price: $14.85
-
-score=0.46930194000000003
-Menu number: 71
-Name: Chicken w. String Beans
-Category: Poultry
-Spicy: No
-Available sizes and prices:
-- Price: $14.45
-
-score=0.46788852999999997
-Menu number: H7
-Name: Steamed Chicken w. Mixed Vegetable
-Category: Special Healthy Diet
-Spicy: No
-Available sizes and prices:
-- Price: $13.05
-
-score=0.4676542
-Menu number: 67
-Name: Chicken w. Mixed Vegetable
-Category: Poultry
-Spicy: No
-Available sizes and prices:
-- (Pt): $9.95
-- (Qt): $14.45
-
-score=0.4661974
-Menu number: C18
-Name: Chicken Lo Mein
-Category: Special Combination Plates
-Spicy: No
-Available sizes and prices:
-- Price: $11.95
-
-score=0.46385425
-Menu number: L11
-Name: Beef or Chicken w. Mushroom
-Category: Lunch Special
-Spicy: No
-Available sizes and prices:
-- Price: $10.25
-
-score=0.4638173
-Menu number: L14
-Name: Chicken Wing: Crab Rangoon: Fried Scallop
-Category: Lunch Special
-Spicy: No
-Available sizes and prices:
-- Price: $10.25
-
-score=0.46310127
-Menu number: 111
-Name: Buddhist Delight
-Category: Vegetable
-Spicy: No
-Available sizes and prices:
-- Price: $10.35
-
-score=0.46238637000000005
-Menu number: 56
-Name: Chicken w. Bean Curd
-Category: Poultry
-Spicy: No
-Available sizes and prices:
-- (Pt): $9.95
-- (Qt): $14.45
-
-score=0.46094626000000005
-Menu number: 84
-Name: Beef w. Eggplant
-Category: Beef
-Spicy: No
-Available sizes and prices:
-- Price: $14.75
-
-score=0.46093890000000004
-Menu number: L18
-Name: Sweet & Sour Chicken
-Category: Lunch Special
-Spicy: No
-Available sizes and prices:
-- Price: $10.25
-
-score=0.460441
-Menu number: D17
-Name: Crab Rangoon: Fried Scallop: Chicken Fingers
-Category: All Day Special
-Spicy: No
-Available sizes and prices:
-- Price: $12.65
-
 
 FILTERED MENU RESULTS:
-score=0.4772607
-Menu number: L29
-Name: Mixed Vegetable
-Category: Lunch Special
-Spicy: No
-Available sizes and prices:
-- Price: $10.25
-
-score=0.4764281
-Menu number: H1
-Name: Steamed Mixed Vegetable
-Category: Special Healthy Diet
-Spicy: No
-Available sizes and prices:
-- Price: $10.75
-
-score=0.47605526
-Menu number: L19
-Name: Beef w. Mixed Vegetable
-Category: Lunch Special
-Spicy: No
-Available sizes and prices:
-- Price: $10.25
-
-score=0.47462094
-Menu number: S1
-Name: Happy Family
-Category: Chefs Specialties
-Spicy: No
-Available sizes and prices:
-- Price: $14.85
-
-score=0.46930194000000003
-Menu number: 71
-Name: Chicken w. String Beans
-Category: Poultry
-Spicy: No
-Available sizes and prices:
-- Price: $14.45
-
-score=0.46788852999999997
-Menu number: H7
-Name: Steamed Chicken w. Mixed Vegetable
-Category: Special Healthy Diet
-Spicy: No
-Available sizes and prices:
-- Price: $13.05
-
-score=0.4676542
-Menu number: 67
-Name: Chicken w. Mixed Vegetable
-Category: Poultry
-Spicy: No
-Available sizes and prices:
-- (Pt): $9.95
-- (Qt): $14.45
-
-score=0.4661974
-Menu number: C18
-Name: Chicken Lo Mein
-Category: Special Combination Plates
-Spicy: No
-Available sizes and prices:
-- Price: $11.95
-
-score=0.46385425
-Menu number: L11
-Name: Beef or Chicken w. Mushroom
-Category: Lunch Special
-Spicy: No
-Available sizes and prices:
-- Price: $10.25
-
-score=0.4638173
-Menu number: L14
-Name: Chicken Wing: Crab Rangoon: Fried Scallop
-Category: Lunch Special
-Spicy: No
-Available sizes and prices:
-- Price: $10.25
-
-score=0.46310127
-Menu number: 111
-Name: Buddhist Delight
-Category: Vegetable
-Spicy: No
-Available sizes and prices:
-- Price: $10.35
-
-score=0.46238637000000005
-Menu number: 56
-Name: Chicken w. Bean Curd
-Category: Poultry
-Spicy: No
-Available sizes and prices:
-- (Pt): $9.95
-- (Qt): $14.45
-
-score=0.46094626000000005
-Menu number: 84
-Name: Beef w. Eggplant
-Category: Beef
-Spicy: No
-Available sizes and prices:
-- Price: $14.75
-
-score=0.46093890000000004
-Menu number: L18
-Name: Sweet & Sour Chicken
-Category: Lunch Special
-Spicy: No
-Available sizes and prices:
-- Price: $10.25
-
-score=0.460441
-Menu number: D17
-Name: Crab Rangoon: Fried Scallop: Chicken Fingers
-Category: All Day Special
-Spicy: No
-Available sizes and prices:
-- Price: $12.65
-
 
 RAW INFO RESULTS:
 
 FILTERED INFO RESULTS:
-Assistant: For someone who doesn't like spicy food, here are some good options from Ming House:
-
-- L29. Mixed Vegetable (Lunch Special) – $10.25
-  Served with pork fried rice and a choice of one egg roll or one can of soda.
-
-- H1. Steamed Mixed Vegetable (Special Healthy Diet) – $10.75
-
-- L19. Beef w. Mixed Vegetable (Lunch Special) – $10.25
-  Served with pork fried rice and a choice of one egg roll or one can of soda.
-
-- S1. Happy Family (Chefs Specialties) – $14.85
-
-- 71. Chicken w. String Beans (Poultry) – $14.45
-  Served with a side of white rice.
-
-- H7. Steamed Chicken w. Mixed Vegetable (Special Healthy Diet) – $13.05
-
-- 67. Chicken w. Mixed Vegetable (Poultry)
-  - (Pt): $9.95 
-  - (Qt): $14.45
-  Served with a side of white rice.
-
-- C18. Chicken Lo Mein (Special Combination Plates) – $11.95
-  Served with pork fried rice and one egg roll.
-
-- L11. Beef or Chicken w. Mushroom (Lunch Special) – $10.25
-  Served with pork fried rice and a choice of one egg roll or one can of soda.
-
-- L14. Chicken Wing: Crab Rangoon: Fried Scallop (Lunch Special) – $10.25
-  Served with pork fried rice and a choice of one egg roll or one can of soda.
-
-- 111. Buddhist Delight (Vegetable) – $10.35
-
-- 56. Chicken w. Bean Curd (Poultry)
-  - (Pt): $9.95
-  - (Qt): $14.45
-  Served with a side of white rice.
-
-- 84. Beef w. Eggplant (Beef) – $14.75
-
-- L18. Sweet & Sour Chicken (Lunch Special) – $10.25
-  Served with pork fried rice and a choice of one egg roll or one can of soda.
-
-- D17. Crab Rangoon: Fried Scallop: Chicken Fingers (All Day Special) – $12.65
-
-Would you like suggestions based on a particular type of meat or dietary preference?
+Assistant: The retrieved menu context did not provide specific details about non-spicy dishes. Could you please let me know if you are looking for non-spicy options in a particular category such as poultry, seafood, or beef? That way, I can assist you better.
 
 
 Customer: What's similar to General Tso's Chicken?
 
---- MENU CONSTRAINTS ---
-category=None group_type='combo' protein='chicken' spicy=False exclude_categories=[] min_price=None max_price=None size=None option=None menu_number=None dish_name="General Tso's Chicken"
+--- CURRENT MENU CONSTRAINTS ---
+category=None group_type=None protein=None spicy=None exclude=[] min_price=None max_price=None size=None option=None menu_number=None dish_name=None similar_to="General Tso's Chicken"
+
+--- EFFECTIVE MENU CONSTRAINTS ---
+category=None group_type=None protein='shrimp' spicy=False exclude=['beef'] min_price=None max_price=15.0 size=None option=None menu_number=None dish_name=None similar_to="General Tso's Chicken"
 
 --- CHROMA WHERE ---
-{'$and': [{'category': {'$in': ['American Dishes', 'All Day Special', 'Lunch Special', 'Special Combination Plates']}}, {'spicy': False}]}
+{'spicy': False}
 
  MENU SCORES
 INFO SCORES
@@ -1587,16 +1076,19 @@ FILTERED MENU RESULTS:
 RAW INFO RESULTS:
 
 FILTERED INFO RESULTS:
-Assistant: The retrieved context does not contain specific information about General Tso's Chicken or similar dishes at Ming House. Could you please confirm if you meant a particular dish number or provide more details?
+Assistant: The retrieved menu context does not include General Tso's Chicken or similar dishes. Could you please specify if you are referring to a specific type of dish, such as a sweet and spicy chicken, or if you'd like recommendations for popular chicken dishes at Ming House?
 
 
 Customer: What's a good first-time order?
 
---- MENU CONSTRAINTS ---
-category=None group_type=None protein=None spicy=None exclude_categories=[] min_price=None max_price=None size=None option=None menu_number=None dish_name=None
+--- CURRENT MENU CONSTRAINTS ---
+category=None group_type=None protein=None spicy=None exclude=[] min_price=None max_price=None size=None option=None menu_number=None dish_name=None similar_to=None
+
+--- EFFECTIVE MENU CONSTRAINTS ---
+category=None group_type=None protein='shrimp' spicy=False exclude=['beef'] min_price=None max_price=15.0 size=None option=None menu_number=None dish_name=None similar_to="General Tso's Chicken"
 
 --- CHROMA WHERE ---
-None
+{'spicy': False}
 
  MENU SCORES
 INFO SCORES
@@ -1604,7 +1096,7 @@ INFO SCORES
 --- What's a good first-time order? ---
 
 FOLLOW-UP:
-False
+True
 
 ACTIVE MENU ITEM:
 None
@@ -1619,349 +1111,29 @@ ORIGINAL QUERY:
 What's a good first-time order?
 
 REWRITTEN QUERY:
-What's a good first-time order?
+Previous customer question: What's similar to General Tso's Chicken?. 
+Customer follow-up: What's a good first-time order?
 
 RAW MENU RESULTS:
-score=0.3682953
-Menu number: 17
-Name: Pu Pu Platter
-Category: Appetizer
-Spicy: No
-Available sizes and prices:
-- (For 1): $11.55
-- (For 2): $20.95
-
-score=0.34862344999999995
-Menu number: 9
-Name: Crab Rangoon
-Category: Appetizer
-Spicy: No
-Available sizes and prices:
-- (Sm 6): $6.85
-- (Lg 10): $9.35
-
-score=0.3378188
-Menu number: 17B
-Name: Scallion Pancakes
-Category: Appetizer
-Spicy: No
-Available sizes and prices:
-- Price: $6.45
-
-score=0.33238375
-Menu number: D17
-Name: Crab Rangoon: Fried Scallop: Chicken Fingers
-Category: All Day Special
-Spicy: No
-Available sizes and prices:
-- Price: $12.65
-
-score=0.3308506
-Menu number: O1
-Name: Fortune Cookies
-Category: Other
-Spicy: No
-Available sizes and prices:
-- (6 Per Bag): $1.50
-
-score=0.32427530000000004
-Menu number: S4
-Name: Triple Delight
-Category: Chefs Specialties
-Spicy: No
-Available sizes and prices:
-- Price: $14.85
-
-score=0.32152820000000004
-Menu number: L3
-Name: Chicken Finger: Crab Rangoon: Fried Scallop
-Category: Lunch Special
-Spicy: No
-Available sizes and prices:
-- Price: $10.25
-
-score=0.32117414
-Menu number: S9
-Name: Triple Delight w. Garlic Sauce
-Category: Chefs Specialties
-Spicy: Yes
-Available sizes and prices:
-- Price: $14.35
-
-score=0.31988185999999996
-Menu number: D9
-Name: Vegetable Lo Mein: Crab Rangoon: Chicken Fingers
-Category: All Day Special
-Spicy: No
-Available sizes and prices:
-- Price: $12.65
-
-score=0.31983125
-Menu number: 16
-Name: Fried Banana
-Category: Appetizer
-Spicy: No
-Available sizes and prices:
-- (Sm): $5.95
-- (Lg): $8.15
-
-score=0.31982327
-Menu number: 111
-Name: Buddhist Delight
-Category: Vegetable
-Spicy: No
-Available sizes and prices:
-- Price: $10.35
-
-score=0.31926524999999994
-Menu number: 1
-Name: Pork Egg Roll
-Category: Appetizer
-Spicy: No
-Available sizes and prices:
-- (1): $2.15
-
-score=0.3180997
-Menu number: 104
-Name: Shrimp or Beef Egg Foo Young
-Category: Egg Foo Young
-Spicy: No
-Available sizes and prices:
-- (Shrimp): $11.55
-- (Beef): $11.55
-
-score=0.3169689
-Menu number: 88
-Name: Shrimp w. Chinese Veg
-Category: Shrimp
-Spicy: No
-Available sizes and prices:
-- (Pt): $10.45
-- (Qt): $14.75
-
-score=0.3157198
-Menu number: 3
-Name: Shrimp Egg Roll
-Category: Appetizer
-Spicy: No
-Available sizes and prices:
-- (1): $2.35
-
 
 FILTERED MENU RESULTS:
-score=0.3682953
-Menu number: 17
-Name: Pu Pu Platter
-Category: Appetizer
-Spicy: No
-Available sizes and prices:
-- (For 1): $11.55
-- (For 2): $20.95
-
-score=0.34862344999999995
-Menu number: 9
-Name: Crab Rangoon
-Category: Appetizer
-Spicy: No
-Available sizes and prices:
-- (Sm 6): $6.85
-- (Lg 10): $9.35
-
-score=0.3378188
-Menu number: 17B
-Name: Scallion Pancakes
-Category: Appetizer
-Spicy: No
-Available sizes and prices:
-- Price: $6.45
-
-score=0.33238375
-Menu number: D17
-Name: Crab Rangoon: Fried Scallop: Chicken Fingers
-Category: All Day Special
-Spicy: No
-Available sizes and prices:
-- Price: $12.65
-
-score=0.3308506
-Menu number: O1
-Name: Fortune Cookies
-Category: Other
-Spicy: No
-Available sizes and prices:
-- (6 Per Bag): $1.50
-
-score=0.32427530000000004
-Menu number: S4
-Name: Triple Delight
-Category: Chefs Specialties
-Spicy: No
-Available sizes and prices:
-- Price: $14.85
-
-score=0.32152820000000004
-Menu number: L3
-Name: Chicken Finger: Crab Rangoon: Fried Scallop
-Category: Lunch Special
-Spicy: No
-Available sizes and prices:
-- Price: $10.25
-
-score=0.32117414
-Menu number: S9
-Name: Triple Delight w. Garlic Sauce
-Category: Chefs Specialties
-Spicy: Yes
-Available sizes and prices:
-- Price: $14.35
-
-score=0.31988185999999996
-Menu number: D9
-Name: Vegetable Lo Mein: Crab Rangoon: Chicken Fingers
-Category: All Day Special
-Spicy: No
-Available sizes and prices:
-- Price: $12.65
-
-score=0.31983125
-Menu number: 16
-Name: Fried Banana
-Category: Appetizer
-Spicy: No
-Available sizes and prices:
-- (Sm): $5.95
-- (Lg): $8.15
-
-score=0.31982327
-Menu number: 111
-Name: Buddhist Delight
-Category: Vegetable
-Spicy: No
-Available sizes and prices:
-- Price: $10.35
-
-score=0.31926524999999994
-Menu number: 1
-Name: Pork Egg Roll
-Category: Appetizer
-Spicy: No
-Available sizes and prices:
-- (1): $2.15
-
-score=0.3180997
-Menu number: 104
-Name: Shrimp or Beef Egg Foo Young
-Category: Egg Foo Young
-Spicy: No
-Available sizes and prices:
-- (Shrimp): $11.55
-- (Beef): $11.55
-
-score=0.3169689
-Menu number: 88
-Name: Shrimp w. Chinese Veg
-Category: Shrimp
-Spicy: No
-Available sizes and prices:
-- (Pt): $10.45
-- (Qt): $14.75
-
-score=0.3157198
-Menu number: 3
-Name: Shrimp Egg Roll
-Category: Appetizer
-Spicy: No
-Available sizes and prices:
-- (1): $2.35
-
 
 RAW INFO RESULTS:
-score=0.42188907
-Source: faq
-Topic: minimum_order
-Title: Is there a minimum order?
-Text: Ming House minimum order information.
-Question: Is there a minimum order?
-Answer: There is no minimum for pickup or dine-in orders. The delivery minimum is $15.00. The minimum for credit card, debit card, or tap-to-pay purchases is $10.00.
-
-score=0.36027575
-Source: restaurant_info
-Topic: online_ordering
-Title: Online Ordering
-Text: Ming House Online Ordering:
-provider: DoorDash, url: https://www.doordash.com/store/ming-house-31558607/
-
-score=0.32932025
-Source: faq
-Topic: online_ordering
-Title: Can I order online?
-Text: Ming House online ordering information.
-Question: Can I order online?
-Answer: Yes. Online ordering is currently available through DoorDash.
-
-score=0.31734955
-Source: faq
-Topic: service_options
-Title: Is your restaurant dine-in or takeout only?
-Text: Ming House service options information.
-Question: Is your restaurant dine-in or takeout only?
-Answer: We offer dine-in, pickup, delivery, party orders, catering, and ordering through DoorDash.
-
 
 FILTERED INFO RESULTS:
-score=0.42188907
-Source: faq
-Topic: minimum_order
-Title: Is there a minimum order?
-Text: Ming House minimum order information.
-Question: Is there a minimum order?
-Answer: There is no minimum for pickup or dine-in orders. The delivery minimum is $15.00. The minimum for credit card, debit card, or tap-to-pay purchases is $10.00.
-
-score=0.36027575
-Source: restaurant_info
-Topic: online_ordering
-Title: Online Ordering
-Text: Ming House Online Ordering:
-provider: DoorDash, url: https://www.doordash.com/store/ming-house-31558607/
-
-score=0.32932025
-Source: faq
-Topic: online_ordering
-Title: Can I order online?
-Text: Ming House online ordering information.
-Question: Can I order online?
-Answer: Yes. Online ordering is currently available through DoorDash.
-
-score=0.31734955
-Source: faq
-Topic: service_options
-Title: Is your restaurant dine-in or takeout only?
-Text: Ming House service options information.
-Question: Is your restaurant dine-in or takeout only?
-Answer: We offer dine-in, pickup, delivery, party orders, catering, and ordering through DoorDash.
-
-Assistant: For a good first-time order at Ming House, I recommend the following options that showcase a range of flavors and are popular starters:
-
-- 17. Pu Pu Platter
-  - For 1: $11.55
-  - For 2: $20.95
-- 9. Crab Rangoon
-  - Small (6): $6.85
-  - Large (10): $9.35
-- 17B. Scallion Pancakes - $6.45
-- D17. Crab Rangoon: Fried Scallop: Chicken Fingers (All Day Special) - $12.65
-- S4. Triple Delight (Chef’s Specialties) - $14.85
-
-These selections offer appetizers and a chef's specialty that are well-rounded and not spicy, great for trying different tastes on your first order. If you'd like, I can also recommend some main dishes to complement these.
+Assistant: The retrieved context does not include specific menu items or recommendations for a good first-time order. If you have any preferences (such as poultry, beef, seafood, or vegetarian), I can help suggest some popular options accordingly. Otherwise, you might want to try a combination of classic dishes like fried rice, egg rolls, and a familiar main dish like chicken or beef. Please let me know your preferences!
 
 
 Customer: I want something with vegetables.
 
---- MENU CONSTRAINTS ---
-category=None group_type=None protein=None spicy=None exclude_categories=[] min_price=None max_price=None size=None option=None menu_number=None dish_name=None
+--- CURRENT MENU CONSTRAINTS ---
+category=None group_type=None protein=None spicy=None exclude=[] min_price=None max_price=None size=None option=None menu_number=None dish_name=None similar_to=None
+
+--- EFFECTIVE MENU CONSTRAINTS ---
+category=None group_type=None protein='shrimp' spicy=False exclude=['beef'] min_price=None max_price=15.0 size=None option=None menu_number=None dish_name=None similar_to="General Tso's Chicken"
 
 --- CHROMA WHERE ---
-None
+{'spicy': False}
 
  MENU SCORES
 INFO SCORES
@@ -1988,362 +1160,22 @@ Previous customer question: What's a good first-time order?.
 Customer follow-up: I want something with vegetables.
 
 RAW MENU RESULTS:
-score=0.4597848
-Menu number: H1
-Name: Steamed Mixed Vegetable
-Category: Special Healthy Diet
-Spicy: No
-Available sizes and prices:
-- Price: $10.75
-
-score=0.42856574000000003
-Menu number: 29
-Name: Vegetable Chow Mein
-Category: Chow Mein
-Spicy: No
-Available sizes and prices:
-- (Pt): $7.25
-- (Qt): $10.35
-
-score=0.42774104999999996
-Menu number: 38
-Name: Vegetable Lo Mein
-Category: Lo Mein
-Spicy: No
-Available sizes and prices:
-- (Pt): $7.85
-- (Qt): $10.85
-
-score=0.4228777
-Menu number: 111
-Name: Buddhist Delight
-Category: Vegetable
-Spicy: No
-Available sizes and prices:
-- Price: $10.35
-
-score=0.4218919
-Menu number: L29
-Name: Mixed Vegetable
-Category: Lunch Special
-Spicy: No
-Available sizes and prices:
-- Price: $10.25
-
-score=0.42028200000000004
-Menu number: 67
-Name: Chicken w. Mixed Vegetable
-Category: Poultry
-Spicy: No
-Available sizes and prices:
-- (Pt): $9.95
-- (Qt): $14.45
-
-score=0.41209452999999996
-Menu number: 33
-Name: Vegetable Fried Rice
-Category: Fried Rice
-Spicy: No
-Available sizes and prices:
-- (Pt): $6.55
-- (Qt): $9.75
-
-score=0.40206575
-Menu number: 55
-Name: Pork w. Mixed Vegetable
-Category: Pork
-Spicy: No
-Available sizes and prices:
-- (Pt): $9.35
-- (Qt): $12.95
-
-score=0.40042096000000005
-Menu number: 81
-Name: Beef w. Mixed Vegetable
-Category: Beef
-Spicy: No
-Available sizes and prices:
-- (Pt): $10.45
-- (Qt): $14.75
-
-score=0.39999986
-Menu number: H7
-Name: Steamed Chicken w. Mixed Vegetable
-Category: Special Healthy Diet
-Spicy: No
-Available sizes and prices:
-- Price: $13.05
-
-score=0.39993036000000004
-Menu number: D9
-Name: Vegetable Lo Mein: Crab Rangoon: Chicken Fingers
-Category: All Day Special
-Spicy: No
-Available sizes and prices:
-- Price: $12.65
-
-score=0.39886235999999997
-Menu number: 23
-Name: Vegetable & Bean Curd Soup
-Category: Soup
-Spicy: No
-Available sizes and prices:
-- (Pt): $3.45
-- (Qt): $5.75
-
-score=0.39686763
-Menu number: H6
-Name: Steamed Shrimp w. Mixed Vegetable
-Category: Special Healthy Diet
-Spicy: No
-Available sizes and prices:
-- Price: $13.55
-
-score=0.3939433
-Menu number: 105
-Name: Vegetable Egg Foo Young
-Category: Egg Foo Young
-Spicy: No
-Available sizes and prices:
-- Price: $10.55
-
-score=0.3930985
-Menu number: 109
-Name: Bean Curd Home Style
-Category: Vegetable
-Spicy: No
-Available sizes and prices:
-- Price: $10.35
-
 
 FILTERED MENU RESULTS:
-score=0.4597848
-Menu number: H1
-Name: Steamed Mixed Vegetable
-Category: Special Healthy Diet
-Spicy: No
-Available sizes and prices:
-- Price: $10.75
-
-score=0.42856574000000003
-Menu number: 29
-Name: Vegetable Chow Mein
-Category: Chow Mein
-Spicy: No
-Available sizes and prices:
-- (Pt): $7.25
-- (Qt): $10.35
-
-score=0.42774104999999996
-Menu number: 38
-Name: Vegetable Lo Mein
-Category: Lo Mein
-Spicy: No
-Available sizes and prices:
-- (Pt): $7.85
-- (Qt): $10.85
-
-score=0.4228777
-Menu number: 111
-Name: Buddhist Delight
-Category: Vegetable
-Spicy: No
-Available sizes and prices:
-- Price: $10.35
-
-score=0.4218919
-Menu number: L29
-Name: Mixed Vegetable
-Category: Lunch Special
-Spicy: No
-Available sizes and prices:
-- Price: $10.25
-
-score=0.42028200000000004
-Menu number: 67
-Name: Chicken w. Mixed Vegetable
-Category: Poultry
-Spicy: No
-Available sizes and prices:
-- (Pt): $9.95
-- (Qt): $14.45
-
-score=0.41209452999999996
-Menu number: 33
-Name: Vegetable Fried Rice
-Category: Fried Rice
-Spicy: No
-Available sizes and prices:
-- (Pt): $6.55
-- (Qt): $9.75
-
-score=0.40206575
-Menu number: 55
-Name: Pork w. Mixed Vegetable
-Category: Pork
-Spicy: No
-Available sizes and prices:
-- (Pt): $9.35
-- (Qt): $12.95
-
-score=0.40042096000000005
-Menu number: 81
-Name: Beef w. Mixed Vegetable
-Category: Beef
-Spicy: No
-Available sizes and prices:
-- (Pt): $10.45
-- (Qt): $14.75
-
-score=0.39999986
-Menu number: H7
-Name: Steamed Chicken w. Mixed Vegetable
-Category: Special Healthy Diet
-Spicy: No
-Available sizes and prices:
-- Price: $13.05
-
-score=0.39993036000000004
-Menu number: D9
-Name: Vegetable Lo Mein: Crab Rangoon: Chicken Fingers
-Category: All Day Special
-Spicy: No
-Available sizes and prices:
-- Price: $12.65
-
-score=0.39886235999999997
-Menu number: 23
-Name: Vegetable & Bean Curd Soup
-Category: Soup
-Spicy: No
-Available sizes and prices:
-- (Pt): $3.45
-- (Qt): $5.75
-
-score=0.39686763
-Menu number: H6
-Name: Steamed Shrimp w. Mixed Vegetable
-Category: Special Healthy Diet
-Spicy: No
-Available sizes and prices:
-- Price: $13.55
-
-score=0.3939433
-Menu number: 105
-Name: Vegetable Egg Foo Young
-Category: Egg Foo Young
-Spicy: No
-Available sizes and prices:
-- Price: $10.55
-
-score=0.3930985
-Menu number: 109
-Name: Bean Curd Home Style
-Category: Vegetable
-Spicy: No
-Available sizes and prices:
-- Price: $10.35
-
 
 RAW INFO RESULTS:
-score=0.47174686
-Source: menu_information
-Topic: vegetable
-Title: Vegetable
-Text: Ming House Vegetable menu information.
-The vegetable orders are served with a side of white rice
-
-score=0.39254449999999996
-Source: restaurant_info
-Topic: online_ordering
-Title: Online Ordering
-Text: Ming House Online Ordering:
-provider: DoorDash, url: https://www.doordash.com/store/ming-house-31558607/
-
-score=0.39223909999999995
-Source: faq
-Topic: minimum_order
-Title: Is there a minimum order?
-Text: Ming House minimum order information.
-Question: Is there a minimum order?
-Answer: There is no minimum for pickup or dine-in orders. The delivery minimum is $15.00. The minimum for credit card, debit card, or tap-to-pay purchases is $10.00.
-
-score=0.35812069999999996
-Source: faq
-Topic: service_options
-Title: Is your restaurant dine-in or takeout only?
-Text: Ming House service options information.
-Question: Is your restaurant dine-in or takeout only?
-Answer: We offer dine-in, pickup, delivery, party orders, catering, and ordering through DoorDash.
-
 
 FILTERED INFO RESULTS:
-score=0.47174686
-Source: menu_information
-Topic: vegetable
-Title: Vegetable
-Text: Ming House Vegetable menu information.
-The vegetable orders are served with a side of white rice
-
-score=0.39254449999999996
-Source: restaurant_info
-Topic: online_ordering
-Title: Online Ordering
-Text: Ming House Online Ordering:
-provider: DoorDash, url: https://www.doordash.com/store/ming-house-31558607/
-
-score=0.39223909999999995
-Source: faq
-Topic: minimum_order
-Title: Is there a minimum order?
-Text: Ming House minimum order information.
-Question: Is there a minimum order?
-Answer: There is no minimum for pickup or dine-in orders. The delivery minimum is $15.00. The minimum for credit card, debit card, or tap-to-pay purchases is $10.00.
-
-score=0.35812069999999996
-Source: faq
-Topic: service_options
-Title: Is your restaurant dine-in or takeout only?
-Text: Ming House service options information.
-Question: Is your restaurant dine-in or takeout only?
-Answer: We offer dine-in, pickup, delivery, party orders, catering, and ordering through DoorDash.
-
-Assistant: For dishes with vegetables at Ming House, you have several great options including:
-
-- H1. Steamed Mixed Vegetable - $10.75 (Special Healthy Diet)
-- 29. Vegetable Chow Mein
-  - Pt: $7.25
-  - Qt: $10.35
-- 38. Vegetable Lo Mein
-  - Pt: $7.85
-  - Qt: $10.85
-- 111. Buddhist Delight - $10.35 (Vegetable category, served with white rice)
-- L29. Mixed Vegetable - $10.25 (Lunch Special, served with pork fried rice and choice of egg roll or soda)
-- 23. Vegetable & Bean Curd Soup
-  - Pt: $3.45
-  - Qt: $5.75
-- 105. Vegetable Egg Foo Young - $10.55
-- 109. Bean Curd Home Style - $10.35 (Vegetable category, served with white rice)
-
-If you want something with chicken or shrimp and vegetables, you can consider:
-
-- 67. Chicken w. Mixed Vegetable
-  - Pt: $9.95
-  - Qt: $14.45 (served with white rice)
-- H7. Steamed Chicken w. Mixed Vegetable - $13.05 (Special Healthy Diet)
-- H6. Steamed Shrimp w. Mixed Vegetable - $13.55 (Special Healthy Diet)
-
-If you want a combination of vegetable lo mein, crab rangoon, and chicken fingers, there is an All Day Special:
-
-- D9. Vegetable Lo Mein: Crab Rangoon: Chicken Fingers - $12.65
-
-Let me know if you want recommendations based on specific preferences!
+Assistant: The retrieved menu context does not include detailed information about dishes with vegetables at Ming House. If you are looking for vegetable-containing options, I recommend asking the restaurant directly for their vegetable dishes or vegetable sides. If you have specific vegetables in mind or a type of dish (such as stir-fried vegetables or vegetable fried rice), I can try to assist further if more menu details become available.
 
 
 Customer: What's your largest portion?
 
---- MENU CONSTRAINTS ---
-category=None group_type=None protein=None spicy=None exclude_categories=[] min_price=None max_price=None size='largest' option=None menu_number=None dish_name=None
+--- CURRENT MENU CONSTRAINTS ---
+category=None group_type=None protein=None spicy=None exclude=[] min_price=None max_price=None size='largest' option=None menu_number=None dish_name=None similar_to=None
+
+--- EFFECTIVE MENU CONSTRAINTS ---
+category=None group_type=None protein=None spicy=None exclude=[] min_price=None max_price=None size='largest' option=None menu_number=None dish_name=None similar_to=None
 
 --- CHROMA WHERE ---
 None
@@ -2642,28 +1474,28 @@ Available sizes and prices:
 
 
 RAW INFO RESULTS:
-score=0.30955390000000005
+score=0.30953693000000004
 Source: menu_information
 Topic: soup
 Title: Soup
 Text: Ming House Soup menu information.
 Soups are served with Fried Noodles. Soups comes in either a Pint (pt) size or a Quart (qt) size. 
 
-score=0.29869650000000003
+score=0.29865116
 Source: menu_information
 Topic: chef_specialties
 Title: Chef's Specialties
 Text: Ming House Chef's Specialties menu information.
 Chef's Specialties are served with a side of white rice. One size
 
-score=0.2958007
+score=0.2957765
 Source: menu_information
 Topic: special_healthy_diet
 Title: Special Healthy Diet
 Text: Ming House Special Healthy Diet menu information.
 Special Healthy Diet are all steamed and served with a side of white and brown sauce
 
-score=0.29170759999999996
+score=0.29167646
 Source: menu_information
 Topic: combination_plates
 Title: Combination Plates
@@ -2672,58 +1504,54 @@ Combination plates are served with pork fried rice and one egg roll
 
 
 FILTERED INFO RESULTS:
-score=0.30955390000000005
+score=0.30953693000000004
 Source: menu_information
 Topic: soup
 Title: Soup
 Text: Ming House Soup menu information.
 Soups are served with Fried Noodles. Soups comes in either a Pint (pt) size or a Quart (qt) size. 
 
-score=0.29869650000000003
+score=0.29865116
 Source: menu_information
 Topic: chef_specialties
 Title: Chef's Specialties
 Text: Ming House Chef's Specialties menu information.
 Chef's Specialties are served with a side of white rice. One size
 
-score=0.2958007
+score=0.2957765
 Source: menu_information
 Topic: special_healthy_diet
 Title: Special Healthy Diet
 Text: Ming House Special Healthy Diet menu information.
 Special Healthy Diet are all steamed and served with a side of white and brown sauce
 
-score=0.29170759999999996
+score=0.29167646
 Source: menu_information
 Topic: combination_plates
 Title: Combination Plates
 Text: Ming House Combination Plates menu information.
 Combination plates are served with pork fried rice and one egg roll
 
-Assistant: The largest portion sizes available at Ming House for various dishes are the Quart (Qt) size. Here are some examples with their prices:
+Assistant: The largest portion available at Ming House is generally the Quart (Qt) size for many dishes. Here are some examples of dishes with their largest portion prices:
 
-- 81. Beef w. Mixed Vegetable (Qt): $14.75
-- 74. Beef w. Chinese Vegetable (Qt): $14.75
-- 83. Beef w. Broccoli (Qt): $14.75
-- 76. Beef w. Snow Peas (Qt): $14.75
-- 77. Beef w. Mushrooms (Qt): $14.75
-- 87. Shrimp w. Lobster Sauce (Qt): $14.75
-- 56. Chicken w. Bean Curd (Qt): $14.45 (served with a side of white rice)
-- 67. Chicken w. Mixed Vegetable (Qt): $14.45 (served with a side of white rice)
-- 70. Chicken w. Broccoli (Qt): $14.45 (served with a side of white rice)
+- Pork w. Mixed Vegetable (Qt): $12.95
+- Beef w. Mixed Vegetable (Qt): $14.75
+- Chicken w. Bean Curd (Qt): $14.45 (served with a side of white rice)
+- Shrimp w. Lobster Sauce (Qt): $14.75
 
-Most Quart size dishes are the largest portions available, except some items like Pork w. Garlic Sauce (Menu 53) and Beef w. Garlic Sauce (Menu 80) which come in one size priced around $12.95 to $14.75. 
-
-If you want the absolute largest portion with a side, consider the Quart size poultry dishes as they include white rice.
+Most Quart sizes are the largest portions offered for these entrees. If you want a specific dish, I can confirm the largest portion price for that item.
 
 
 Customer: What's a good combination plate?
 
---- MENU CONSTRAINTS ---
-category=None group_type='combo' protein=None spicy=None exclude_categories=[] min_price=None max_price=None size=None option=None menu_number=None dish_name=None
+--- CURRENT MENU CONSTRAINTS ---
+category=None group_type='combo' protein=None spicy=None exclude=[] min_price=None max_price=None size=None option=None menu_number=None dish_name=None similar_to=None
+
+--- EFFECTIVE MENU CONSTRAINTS ---
+category=None group_type='combo' protein=None spicy=None exclude=[] min_price=None max_price=None size='largest' option=None menu_number=None dish_name=None similar_to=None
 
 --- CHROMA WHERE ---
-{'category': {'$in': ['American Dishes', 'All Day Special', 'Lunch Special', 'Special Combination Plates']}}
+{'category': {'$in': ['Special Combination Plates', 'Lunch Special', 'All Day Special', 'American Dishes']}}
 
  MENU SCORES
 INFO SCORES
@@ -3041,24 +1869,14 @@ Text: Ming House service options information.
 Question: Is your restaurant dine-in or takeout only?
 Answer: We offer dine-in, pickup, delivery, party orders, catering, and ordering through DoorDash.
 
-Assistant: Here are some good Special Combination Plates at Ming House, each served with pork fried rice and one egg roll:
+Assistant: Here are some good Special Combination Plate options at Ming House, all served with pork fried rice and one egg roll:
 
 - C9. Beef w. Chinese Vegetable - $11.95
 - C5. Chicken w. Broccoli - $11.95
-- C11. Beef w. Broccoli - $11.95
 - C12. Shrimp w. Broccoli - $11.95
-- C15. Hot & Spicy Chicken (spicy) - $11.95
+- C15. Hot & Spicy Chicken - $11.95 (spicy)
 - C8. Bar-B-Q Spare Ribs - $12.55
-- C2. Pepper Steak w. Onion - $11.95
-- C6. Sweet & Sour Pork - $11.95
-- C14. Chicken w. Garlic Sauce (spicy) - $11.95
-- C3. Roast Pork Egg Foo Young - $11.95
-- C16. Sesame Chicken - $11.95
-- C7. Moo Goo Gai Pan - $11.95
-- C4. Shrimp w. Lobster Sauce - $11.95
-- C1. Chicken Chow Mein - $11.95
-- C20. Fried Half Chicken - $11.95
 
-If you want a mild or spicy option or prefer beef, chicken, pork, or shrimp, there are plenty of combinations to choose from. Let me know if you want a recommendation based on flavor or protein preference!
+Let me know if you'd like recommendations for a specific type of combination plate or flavor!
 
 

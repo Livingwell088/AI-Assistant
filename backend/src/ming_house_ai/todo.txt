@@ -5,7 +5,7 @@
 5. Combine semantic search with Chroma metadata filters — DONE / EXPANDING
 6. Add post-retrieval constraint filtering — DONE.
 7. Handle the remaining constraints - DONE
-8. Add exact/hybrid lookup
+8. Add exact/hybrid lookup - DONE
     Query analysis
         ↓
     Exact number/name lookup when applicable

@@ -406,6 +406,7 @@ class MingHouseAssistant:
                 or constraints.menu_number is not None
                 or constraints.dish_name is not None
                 or constraints.exclude
+                or constraints.similar_to is not None
             )
         )
 
@@ -699,6 +700,7 @@ class MingHouseAssistant:
     - option
     - menu_number
     - dish_name
+    - similar_to
 
     Rules:
     - Use null when a scalar constraint is not present.
@@ -736,6 +738,24 @@ class MingHouseAssistant:
     - "No lunch specials" -> exclude = ["lunch special"]
     - "Anything except shrimp fried rice" -> exclude = ["shrimp fried rice"]
     - "No spicy dishes" should use spicy = false, not exclude = ["spicy"].
+    
+    Similar to Rules:
+    - dish_name is the dish the customer is directly asking about.
+    - similar_to is the dish the customer wants alternatives or similar dishes to.
+
+    Examples:
+        "How much is General Tso's Chicken?"
+        dish_name = "General Tso's Chicken"
+        similar_to = null
+
+        "What's similar to General Tso's Chicken?"
+        dish_name = null
+        similar_to = "General Tso's Chicken"
+
+        "I like Sesame Chicken. What else should I try?"
+        dish_name = null
+        similar_to = "Sesame Chicken"
+
     """,
             input=query,
             text_format=MenuConstraints,
@@ -1175,6 +1195,7 @@ class MingHouseAssistant:
             "option",
             "menu_number",
             "dish_name",
+            "similar_to"
         )
 
         for field in fields:
@@ -1240,6 +1261,77 @@ class MingHouseAssistant:
 
         return topics
 
+    def retrieve_similar_dishes(
+        self,
+        dish_name: str,
+        top_k: int = 10,
+    ) -> list[dict]:
+
+        # 1. Find candidate records for the target dish
+        target_results = menu_parser.retrieve(
+            question=dish_name,
+            top_k=5,
+        )
+
+        if not target_results:
+            return []
+
+        normalized_requested = self.normalize_menu_name(
+            dish_name
+        )
+
+        # 2. Prefer an exact-name match as the canonical target
+        target = next(
+            (
+                result
+                for result in target_results
+                if self.normalize_menu_name(
+                    str(
+                        result.get(
+                            "metadata", {}
+                        ).get("name", "")
+                    )
+                ) == normalized_requested
+            ),
+            target_results[0],
+        )
+
+        target_name = str(
+            target.get(
+                "metadata", {}
+            ).get("name", dish_name)
+        )
+
+        # 3. Use the actual canonical menu record as the similarity query
+        similarity_query = target.get(
+            "text",
+            target_name,
+        )
+
+        # 4. Retrieve semantic neighbors
+        results = menu_parser.retrieve(
+            question=similarity_query,
+            top_k=top_k,
+        )
+
+        normalized_target = self.normalize_menu_name(
+            target_name
+        )
+
+        # 5. Remove the target dish itself AND its bundle variants
+        results = [
+            result
+            for result in results
+            if normalized_target not in self.normalize_menu_name(
+                str(
+                    result.get(
+                        "metadata", {}
+                    ).get("name", "")
+                )
+            )
+        ]
+
+        return results
 
         
     def ask(self, question: str) -> str:
@@ -1260,6 +1352,7 @@ class MingHouseAssistant:
             current_constraints = self.extract_menu_constraints(cleaned_question)
 
         has_explicit_menu_subject = bool(current_constraints and (current_constraints.menu_number or current_constraints.dish_name))
+
 
         if has_explicit_menu_subject:
             self.active_menu_subject = None
@@ -1312,14 +1405,31 @@ class MingHouseAssistant:
         print(menu_where)
 
         # 6. Retrieve candidates
-        menu_results, info_results = self.retrieve_context(retrieval_query, route, menu_where, menu_top_k=15 if constraints else 5)
+        # menu_results, info_results = self.retrieve_context(retrieval_query, route, menu_where, menu_top_k=15 if constraints else 5)
+        if constraints and constraints.similar_to:
 
+            menu_results = self.retrieve_similar_dishes(
+                constraints.similar_to,
+                top_k=15,
+            )
+
+            info_results = []
+
+        else:
+            menu_results, info_results = self.retrieve_context(
+                retrieval_query,
+                route,
+                menu_where,
+                menu_top_k=15 if constraints else 5,
+            )
+
+            
         # 7. Apply non-Chroma constraints
         if constraints is not None:
             menu_results = self.apply_menu_constraints(menu_results, constraints)
 
         explicit_info_topics = self.get_explicit_info_topics(cleaned_question)
-        
+
         # 8. Apply context filtering
         filtered_menu_results, filtered_info_results = self.filter_context(menu_results, info_results, constraints, explicit_info_topics)
 

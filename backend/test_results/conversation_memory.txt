@@ -5,8 +5,11 @@ Type 'Exit' to quit and close the assistant.
 Type 'reset' to start a new conversation.
 Customer: How much is Shrimp w. Lobster Sauce?
 
---- MENU CONSTRAINTS ---
-category=None group_type=None protein='Shrimp' spicy=None exclude_categories=[] min_price=None max_price=None size=None option=None menu_number=None dish_name='Shrimp w. Lobster Sauce'
+--- CURRENT MENU CONSTRAINTS ---
+category=None group_type=None protein=None spicy=None exclude=[] min_price=None max_price=None size=None option=None menu_number=None dish_name='Shrimp w. Lobster Sauce' similar_to=None
+
+--- EFFECTIVE MENU CONSTRAINTS ---
+category=None group_type=None protein=None spicy=None exclude=[] min_price=None max_price=None size=None option=None menu_number=None dish_name='Shrimp w. Lobster Sauce' similar_to=None
 
 --- CHROMA WHERE ---
 None
@@ -17,7 +20,7 @@ INFO SCORES
 --- How much is Shrimp w. Lobster Sauce? ---
 
 FOLLOW-UP:
-False
+True
 
 ACTIVE MENU ITEM:
 None
@@ -91,21 +94,26 @@ Available sizes and prices:
 RAW INFO RESULTS:
 
 FILTERED INFO RESULTS:
-Assistant: Shrimp w. Lobster Sauce is available in three options:
+Assistant: The price for Shrimp w. Lobster Sauce varies by category:
 
-- From the Shrimp category:
+- Shrimp category:
   - Pint (Pt): $10.45
   - Quart (Qt): $14.75
 
-- Lunch Special (L8): $10.25, served with pork fried rice and a choice of one egg roll or one can of soda.
+- Lunch Special (menu number L8):
+  - $10.25 (served with pork fried rice and choice of one egg roll or one can of soda)
 
-- Special Combination Plates (C4): $11.95, served with pork fried rice and one egg roll.
+- Special Combination Plates (menu number C4):
+  - $11.95 (served with pork fried rice and one egg roll)
 
 
 Customer: What about the pint?
 
---- MENU CONSTRAINTS ---
-category=None group_type=None protein='Shrimp' spicy=None exclude_categories=[] min_price=None max_price=None size='pint' option=None menu_number=None dish_name='Shrimp with Lobster Sauce'
+--- CURRENT MENU CONSTRAINTS ---
+category=None group_type=None protein=None spicy=None exclude=[] min_price=None max_price=None size='pint' option=None menu_number=None dish_name=None similar_to=None
+
+--- EFFECTIVE MENU CONSTRAINTS ---
+category=None group_type=None protein=None spicy=None exclude=[] min_price=None max_price=None size='pint' option=None menu_number=None dish_name='Shrimp w. Lobster Sauce' similar_to=None
 
 --- CHROMA WHERE ---
 None
@@ -134,7 +142,7 @@ REWRITTEN QUERY:
 Shrimp w. Lobster Sauce pint price
 
 RAW MENU RESULTS:
-score=0.7569412
+score=0.75694364
 Menu number: 87
 Name: Shrimp w. Lobster Sauce
 Category: Shrimp
@@ -145,7 +153,7 @@ Available sizes and prices:
 
 
 FILTERED MENU RESULTS:
-score=0.7569412
+score=0.75694364
 Menu number: 87
 Name: Shrimp w. Lobster Sauce
 Category: Shrimp
@@ -158,16 +166,19 @@ Available sizes and prices:
 RAW INFO RESULTS:
 
 FILTERED INFO RESULTS:
-Assistant: The pint (Pt) size of Shrimp w. Lobster Sauce costs $10.45.
+Assistant: The pint (Pt) size of Shrimp w. Lobster Sauce is priced at $10.45.
 
 
 Customer: And the quart?
 
---- MENU CONSTRAINTS ---
-category=None group_type=None protein='Shrimp' spicy=None exclude_categories=[] min_price=None max_price=None size='quart' option=None menu_number='87' dish_name='Shrimp w. Lobster Sauce'
+--- CURRENT MENU CONSTRAINTS ---
+category=None group_type=None protein=None spicy=None exclude=[] min_price=None max_price=None size='quart' option=None menu_number=None dish_name=None similar_to=None
+
+--- EFFECTIVE MENU CONSTRAINTS ---
+category=None group_type=None protein=None spicy=None exclude=[] min_price=None max_price=None size='quart' option=None menu_number=None dish_name='Shrimp w. Lobster Sauce' similar_to=None
 
 --- CHROMA WHERE ---
-{'number': '87'}
+None
 
  MENU SCORES
 INFO SCORES
@@ -193,7 +204,7 @@ REWRITTEN QUERY:
 87 Shrimp w. Lobster Sauce Shrimp quart price
 
 RAW MENU RESULTS:
-score=0.80651549
+score=0.8065319
 Menu number: 87
 Name: Shrimp w. Lobster Sauce
 Category: Shrimp
@@ -204,7 +215,7 @@ Available sizes and prices:
 
 
 FILTERED MENU RESULTS:
-score=0.80651549
+score=0.8065319
 Menu number: 87
 Name: Shrimp w. Lobster Sauce
 Category: Shrimp
@@ -222,11 +233,14 @@ Assistant: The quart (Qt) size of Shrimp w. Lobster Sauce is priced at $14.75.
 
 Customer: Is it spicy?
 
---- MENU CONSTRAINTS ---
-category=None group_type=None protein='Shrimp' spicy=None exclude_categories=[] min_price=None max_price=None size=None option=None menu_number='87' dish_name='Shrimp w. Lobster Sauce'
+--- CURRENT MENU CONSTRAINTS ---
+category=None group_type=None protein=None spicy=None exclude=[] min_price=None max_price=None size=None option=None menu_number=None dish_name=None similar_to=None
+
+--- EFFECTIVE MENU CONSTRAINTS ---
+category=None group_type=None protein=None spicy=None exclude=[] min_price=None max_price=None size='quart' option=None menu_number=None dish_name='Shrimp w. Lobster Sauce' similar_to=None
 
 --- CHROMA WHERE ---
-{'number': '87'}
+None
 
  MENU SCORES
 INFO SCORES
@@ -252,7 +266,7 @@ REWRITTEN QUERY:
 87 Shrimp w. Lobster Sauce Shrimp spicy status
 
 RAW MENU RESULTS:
-score=0.7435447
+score=0.7435579299999999
 Menu number: 87
 Name: Shrimp w. Lobster Sauce
 Category: Shrimp
@@ -263,7 +277,7 @@ Available sizes and prices:
 
 
 FILTERED MENU RESULTS:
-score=0.7435447
+score=0.7435579299999999
 Menu number: 87
 Name: Shrimp w. Lobster Sauce
 Category: Shrimp
@@ -281,11 +295,14 @@ Assistant: No, 87. Shrimp w. Lobster Sauce is not spicy.
 
 Customer: What comes with it?
 
---- MENU CONSTRAINTS ---
-category=None group_type=None protein='Shrimp' spicy=None exclude_categories=[] min_price=None max_price=None size=None option=None menu_number='87' dish_name='Shrimp w. Lobster Sauce'
+--- CURRENT MENU CONSTRAINTS ---
+category=None group_type=None protein=None spicy=None exclude=[] min_price=None max_price=None size=None option=None menu_number=None dish_name=None similar_to=None
+
+--- EFFECTIVE MENU CONSTRAINTS ---
+category=None group_type=None protein=None spicy=None exclude=[] min_price=None max_price=None size='quart' option=None menu_number=None dish_name='Shrimp w. Lobster Sauce' similar_to=None
 
 --- CHROMA WHERE ---
-{'number': '87'}
+None
 
  MENU SCORES
 INFO SCORES
@@ -370,6 +387,6 @@ Title: Seafood
 Text: Ming House Seafood menu information.
 The seafood or shrimp entrees are served with a side of white rice
 
-Assistant: The shrimp entree 87. Shrimp w. Lobster Sauce comes with a side of white rice.
+Assistant: The 87. Shrimp w. Lobster Sauce comes with a side of white rice.
 
 

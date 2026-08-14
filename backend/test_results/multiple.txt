@@ -5,8 +5,11 @@ Type 'Exit' to quit and close the assistant.
 Type 'reset' to start a new conversation.
 Customer: Do you have Sesame Chicken and how much is it?
 
---- MENU CONSTRAINTS ---
-category=None group_type=None protein=None spicy=None exclude_categories=[] min_price=None max_price=None size=None option=None menu_number=None dish_name='Sesame Chicken'
+--- CURRENT MENU CONSTRAINTS ---
+category=None group_type=None protein=None spicy=None exclude=[] min_price=None max_price=None size=None option=None menu_number=None dish_name='Sesame Chicken' similar_to=None
+
+--- EFFECTIVE MENU CONSTRAINTS ---
+category=None group_type=None protein=None spicy=None exclude=[] min_price=None max_price=None size=None option=None menu_number=None dish_name='Sesame Chicken' similar_to=None
 
 --- CHROMA WHERE ---
 None
@@ -139,17 +142,22 @@ RAW INFO RESULTS:
 FILTERED INFO RESULTS:
 Assistant: Yes, Ming House offers Sesame Chicken in several options:
 
-- S7. Sesame Chicken (Chef's Specialties) for $13.85
-- L22. Sesame Chicken (Lunch Special) for $10.25, served with pork fried rice and a choice of one egg roll or one can of soda
-- C16. Sesame Chicken (Special Combination Plates) for $11.95, served with pork fried rice and one egg roll
+- S7. Sesame Chicken (Chefs Specialties) - $13.85
+- L22. Sesame Chicken (Lunch Special) - $10.25  
+  Served with pork fried rice and a choice of one egg roll or one can of soda.
+- C16. Sesame Chicken (Special Combination Plates) - $11.95  
+  Served with pork fried rice and one egg roll.
 
-If you want to know about the Sesame Chicken options in All Day Specials, there are some combinations including Sesame Chicken, such as wings or with crab rangoon, with prices ranging from $10.85 to $12.65. Let me know if you want details on those.
+Additionally, Sesame Chicken is part of some All Day Specials combined with other items at different prices. Let me know if you want details on those!
 
 
 Customer: Can I order General Tso's Chicken online and what does it cost?
 
---- MENU CONSTRAINTS ---
-category=None group_type=None protein='Chicken' spicy=None exclude_categories=[] min_price=None max_price=None size=None option=None menu_number=None dish_name="General Tso's Chicken"
+--- CURRENT MENU CONSTRAINTS ---
+category=None group_type=None protein=None spicy=None exclude=[] min_price=None max_price=None size=None option=None menu_number=None dish_name="General Tso's Chicken" similar_to=None
+
+--- EFFECTIVE MENU CONSTRAINTS ---
+category=None group_type=None protein=None spicy=None exclude=[] min_price=None max_price=None size=None option=None menu_number=None dish_name="General Tso's Chicken" similar_to=None
 
 --- CHROMA WHERE ---
 None
@@ -166,7 +174,7 @@ ACTIVE MENU ITEM:
 None
 
 ACTIVE INFORMATION TOPIC:
-None
+ordering
 
 ROUTE:
 both
@@ -341,38 +349,28 @@ Text: Ming House online ordering information.
 Question: Can I order online?
 Answer: Yes. Online ordering is currently available through DoorDash.
 
-score=0.36355746
-Source: faq
-Topic: minimum_order
-Title: Is there a minimum order?
-Text: Ming House minimum order information.
-Question: Is there a minimum order?
-Answer: There is no minimum for pickup or dine-in orders. The delivery minimum is $15.00. The minimum for credit card, debit card, or tap-to-pay purchases is $10.00.
+Assistant: Yes, you can order General Tsos Chicken online from Ming House through DoorDash.
 
-score=0.362656
-Source: restaurant_info
-Topic: delivery_radius
-Title: Delivery Radius
-Text: Ming House Delivery Radius:
-Most locations in Worcester within approximately 4 miles. The delivery fee may vary.
+Here are the available options and prices for General Tsos Chicken:
 
-Assistant: Yes, you can order General Tsos Chicken online from Ming House through DoorDash. Here are the pricing options depending on the menu category:
+- S10. General Tsos Chicken (Chef's Specialties) - $13.85
+- L20. General Tsos Chicken (Lunch Special) served with pork fried rice and a choice of one egg roll or one can of soda - $10.25
+- C17. General Tsos Chicken (Special Combination Plates) served with pork fried rice and one egg roll - $11.95
+- D1. General Tsos Chicken, Crab Rangoons, Chicken Wings (All Day Special) - $12.65
+- E2. General Tsos Chicken, Crab Rangoon (All Day Special) - $10.85
+- E1. General Tsos Chicken, Chicken Fingers (All Day Special) - $10.85
+- D5. General Tsos Chicken, Egg Roll, Crab Rangoon (All Day Special) - $12.65
 
-- 13.85 for General Tsos Chicken from the Chefs Specialties (menu number S10)
-- 10.25 for General Tsos Chicken from the Lunch Special, which comes with pork fried rice and a choice of one egg roll or one can of soda (menu number L20)
-- 11.95 for General Tsos Chicken from the Special Combination Plates, served with pork fried rice and one egg roll (menu number C17)
-- 12.65 for General Tsos Chicken with Crab Rangoons and Chicken Wings from the All Day Special (menu number D1)
-- 10.85 for General Tsos Chicken with Crab Rangoon from the All Day Special (menu number E2)
-- 10.85 for General Tsos Chicken with Chicken Fingers from the All Day Special (menu number E1)
-- 12.65 for General Tsos Chicken with Egg Roll and Crab Rangoon from the All Day Special (menu number D5)
-
-You can place your order on DoorDash at https://www.doordash.com/store/ming-house-31558607/.
+You can place your order on DoorDash: https://www.doordash.com/store/ming-house-31558607/
 
 
 Customer: What shrimp dishes do you have that are spicy?
 
---- MENU CONSTRAINTS ---
-category=None group_type=None protein='shrimp' spicy=True exclude_categories=[] min_price=None max_price=None size=None option=None menu_number=None dish_name=None
+--- CURRENT MENU CONSTRAINTS ---
+category=None group_type=None protein='shrimp' spicy=True exclude=[] min_price=None max_price=None size=None option=None menu_number=None dish_name=None similar_to=None
+
+--- EFFECTIVE MENU CONSTRAINTS ---
+category=None group_type=None protein='shrimp' spicy=True exclude=[] min_price=None max_price=None size=None option=None menu_number=None dish_name=None similar_to=None
 
 --- CHROMA WHERE ---
 {'spicy': True}
@@ -389,7 +387,7 @@ ACTIVE MENU ITEM:
 None
 
 ACTIVE INFORMATION TOPIC:
-None
+ordering
 
 ROUTE:
 menu
@@ -401,7 +399,7 @@ REWRITTEN QUERY:
 What shrimp dishes do you have that are spicy?
 
 RAW MENU RESULTS:
-score=0.61264253
+score=0.61264038
 Menu number: 100
 Name: Shrimp w. Chili Sauce
 Category: Shrimp
@@ -409,7 +407,7 @@ Spicy: Yes
 Available sizes and prices:
 - Price: $14.75
 
-score=0.60344836
+score=0.6034482
 Menu number: 101
 Name: Hot & Spicy Shrimp
 Category: Shrimp
@@ -417,7 +415,7 @@ Spicy: Yes
 Available sizes and prices:
 - Price: $14.75
 
-score=0.5848667599999999
+score=0.58487898
 Menu number: 92
 Name: Shrimp w. Garlic Sauce
 Category: Shrimp
@@ -425,7 +423,7 @@ Spicy: Yes
 Available sizes and prices:
 - Price: $14.75
 
-score=0.5819457800000001
+score=0.58197063
 Menu number: 90
 Name: Shrimp w. Curry Sauce
 Category: Shrimp
@@ -434,7 +432,7 @@ Available sizes and prices:
 - (Pt): $10.45
 - (Qt): $14.75
 
-score=0.56868333
+score=0.5686944
 Menu number: 93
 Name: Szechuan Shrimp
 Category: Shrimp
@@ -442,7 +440,7 @@ Spicy: Yes
 Available sizes and prices:
 - Price: $14.75
 
-score=0.56502065
+score=0.5650265999999999
 Menu number: 94
 Name: Hunan Shrimp
 Category: Shrimp
@@ -450,7 +448,7 @@ Spicy: Yes
 Available sizes and prices:
 - Price: $14.75
 
-score=0.5629086999999999
+score=0.56291154
 Menu number: 96
 Name: Kung Pao Shrimp
 Category: Shrimp
@@ -458,7 +456,7 @@ Spicy: Yes
 Available sizes and prices:
 - Price: $14.75
 
-score=0.5604047999999999
+score=0.56043714
 Menu number: L30
 Name: Shrimp w. Garlic Sauce
 Category: Lunch Special
@@ -466,7 +464,7 @@ Spicy: Yes
 Available sizes and prices:
 - Price: $10.25
 
-score=0.5522403
+score=0.5522411
 Menu number: S11
 Name: Shrimp & Beef Hunan Style
 Category: Chefs Specialties
@@ -474,7 +472,7 @@ Spicy: Yes
 Available sizes and prices:
 - Price: $14.55
 
-score=0.49505186
+score=0.4950719
 Menu number: L31
 Name: Kung Pao Chicken or Shrimp
 Category: Lunch Special
@@ -485,7 +483,7 @@ Available sizes and prices:
 
 
 FILTERED MENU RESULTS:
-score=0.61264253
+score=0.61264038
 Menu number: 100
 Name: Shrimp w. Chili Sauce
 Category: Shrimp
@@ -493,7 +491,7 @@ Spicy: Yes
 Available sizes and prices:
 - Price: $14.75
 
-score=0.60344836
+score=0.6034482
 Menu number: 101
 Name: Hot & Spicy Shrimp
 Category: Shrimp
@@ -501,7 +499,7 @@ Spicy: Yes
 Available sizes and prices:
 - Price: $14.75
 
-score=0.5848667599999999
+score=0.58487898
 Menu number: 92
 Name: Shrimp w. Garlic Sauce
 Category: Shrimp
@@ -509,7 +507,7 @@ Spicy: Yes
 Available sizes and prices:
 - Price: $14.75
 
-score=0.5819457800000001
+score=0.58197063
 Menu number: 90
 Name: Shrimp w. Curry Sauce
 Category: Shrimp
@@ -518,7 +516,7 @@ Available sizes and prices:
 - (Pt): $10.45
 - (Qt): $14.75
 
-score=0.56868333
+score=0.5686944
 Menu number: 93
 Name: Szechuan Shrimp
 Category: Shrimp
@@ -526,7 +524,7 @@ Spicy: Yes
 Available sizes and prices:
 - Price: $14.75
 
-score=0.56502065
+score=0.5650265999999999
 Menu number: 94
 Name: Hunan Shrimp
 Category: Shrimp
@@ -534,7 +532,7 @@ Spicy: Yes
 Available sizes and prices:
 - Price: $14.75
 
-score=0.5629086999999999
+score=0.56291154
 Menu number: 96
 Name: Kung Pao Shrimp
 Category: Shrimp
@@ -542,7 +540,7 @@ Spicy: Yes
 Available sizes and prices:
 - Price: $14.75
 
-score=0.5604047999999999
+score=0.56043714
 Menu number: L30
 Name: Shrimp w. Garlic Sauce
 Category: Lunch Special
@@ -550,7 +548,7 @@ Spicy: Yes
 Available sizes and prices:
 - Price: $10.25
 
-score=0.5522403
+score=0.5522411
 Menu number: S11
 Name: Shrimp & Beef Hunan Style
 Category: Chefs Specialties
@@ -558,30 +556,46 @@ Spicy: Yes
 Available sizes and prices:
 - Price: $14.55
 
+score=0.4950719
+Menu number: L31
+Name: Kung Pao Chicken or Shrimp
+Category: Lunch Special
+Spicy: Yes
+Available sizes and prices:
+- (Chicken): $10.25
+- (Shrimp): $10.25
+
 
 RAW INFO RESULTS:
 
 FILTERED INFO RESULTS:
 Assistant: Here are the spicy shrimp dishes available at Ming House:
 
-- 100. Shrimp w. Chili Sauce — $14.75
-- 101. Hot & Spicy Shrimp — $14.75
-- 92. Shrimp w. Garlic Sauce — $14.75
-- 90. Shrimp w. Curry Sauce
+- 100. Shrimp w. Chili Sauce - $14.75
+- 101. Hot & Spicy Shrimp - $14.75
+- 92. Shrimp w. Garlic Sauce - $14.75
+- 90. Shrimp w. Curry Sauce 
   - Pt: $10.45
   - Qt: $14.75
-- 93. Szechuan Shrimp — $14.75
-- 94. Hunan Shrimp — $14.75
-- 96. Kung Pao Shrimp — $14.75
-- L30. Shrimp w. Garlic Sauce (Lunch Special) — $10.25 (served with pork fried rice and choice of one egg roll or one can of soda)
-- S11. Shrimp & Beef Hunan Style (Chef's Specialties) — $14.55
+- 93. Szechuan Shrimp - $14.75
+- 94. Hunan Shrimp - $14.75
+- 96. Kung Pao Shrimp - $14.75
 
-If you want, I can help you choose based on your taste preferences!
+Additionally, there are spicy shrimp options in Lunch Specials and Chef Specialties:
+
+- L30. Shrimp w. Garlic Sauce (Lunch Special) - $10.25 (served with pork fried rice and choice of one egg roll or one can of soda)
+- L31. Kung Pao Chicken or Shrimp (Lunch Special) - Shrimp $10.25 (served with pork fried rice and choice of one egg roll or one can of soda)
+- S11. Shrimp & Beef Hunan Style (Chefs Specialties) - $14.55
+
+Please let me know if you need more details about any specific dish.
 
 
 Customer: What time do you close on Friday and do you deliver?
 
---- MENU CONSTRAINTS ---
+--- CURRENT MENU CONSTRAINTS ---
+None
+
+--- EFFECTIVE MENU CONSTRAINTS ---
 None
 
 --- CHROMA WHERE ---
@@ -599,7 +613,7 @@ ACTIVE MENU ITEM:
 None
 
 ACTIVE INFORMATION TOPIC:
-None
+ordering
 
 ROUTE:
 info
@@ -691,12 +705,15 @@ Text: Ming House delivery information.
 Question: Is there a delivery fee?
 Answer: The delivery fee is usually $2.00, but it may vary depending on distance, weather, or holidays.
 
-Assistant: Ming House closes at 11:00 PM on Fridays. Yes, Ming House does deliver to most locations in Worcester within approximately 4 miles. The usual delivery time is about 45 minutes, but it can vary based on how busy the restaurant is, the order size, and the delivery distance. There is typically a $2.00 delivery fee, which may vary depending on distance, weather, or holidays.
+Assistant: Ming House closes at 11:00 PM on Fridays. Yes, Ming House does deliver to most locations in Worcester within approximately 4 miles. Delivery usually takes about 45 minutes but may vary based on how busy the restaurant is, order size, and delivery distance. The delivery fee is typically $2.00, though it can vary depending on distance, weather, or holidays.
 
 
 Customer: What's your phone number and can I order over the phone?
 
---- MENU CONSTRAINTS ---
+--- CURRENT MENU CONSTRAINTS ---
+None
+
+--- EFFECTIVE MENU CONSTRAINTS ---
 None
 
 --- CHROMA WHERE ---
@@ -771,16 +788,42 @@ Text: Ming House phone ordering information.
 Question: Can I order over the phone?
 Answer: Yes. Customers may place orders directly over the phone.
 
-Assistant: Yes, you can order over the phone at Ming House. However, the retrieved context does not include the phone number. Please call Ming House directly or check their website to find the phone number for placing your order.
+score=0.45321809999999996
+Source: restaurant_info
+Topic: phone
+Title: Phone
+Text: Ming House Phone:
+508-756-6888
+
+score=0.4113103
+Source: faq
+Topic: online_ordering
+Title: Can I order online?
+Text: Ming House online ordering information.
+Question: Can I order online?
+Answer: Yes. Online ordering is currently available through DoorDash.
+
+score=0.39205409999999996
+Source: faq
+Topic: scheduled_orders
+Title: Can I schedule an order for later?
+Text: Ming House scheduled orders information.
+Question: Can I schedule an order for later?
+Answer: Scheduled orders may be available, particularly for larger orders. Please call the restaurant to arrange one.
+
+Assistant: Ming House phone number is 508-756-6888. Yes, you can place orders directly over the phone. If you prefer, online ordering is also available through DoorDash. Additionally, if you want to schedule an order for later, especially larger orders, please call the restaurant to arrange it.
 
 
 Customer: What comes with the combination plates and how much are they?
 
---- MENU CONSTRAINTS ---
-category=None group_type='combo' protein=None spicy=None exclude_categories=[] min_price=None max_price=None size=None option=None menu_number=None dish_name=None
+--- CURRENT MENU CONSTRAINTS ---
+category='Special Combination Plates' group_type='combo' protein=None spicy=None exclude=[] min_price=None max_price=None size=None option=None menu_number=None dish_name=None similar_to=None
+
+--- EFFECTIVE MENU CONSTRAINTS ---
+category='Special Combination Plates' group_type='combo' protein=None spicy=None exclude=[] min_price=None max_price=None size=None option=None menu_number=None dish_name=None similar_to=None
 
 --- CHROMA WHERE ---
-{'category': {'$in': ['American Dishes', 'All Day Special', 'Lunch Special', 'Special Combination Plates']}}
+{'category': 'Special Combination Plates'}
 
  MENU SCORES
 INFO SCORES
@@ -1087,31 +1130,34 @@ Title: Combination Plates
 Text: Ming House Combination Plates menu information.
 Combination plates are served with pork fried rice and one egg roll
 
-Assistant: The Special Combination Plates at Ming House are served with pork fried rice and one egg roll. Here are some options with their prices:
+Assistant: The Special Combination Plates at Ming House come served with pork fried rice and one egg roll. Here are some examples with prices:
 
-- C2. Pepper Steak w. Onion - $11.95
-- C8. Bar-B-Q Spare Ribs - $12.55
-- C14. Chicken w. Garlic Sauce (spicy) - $11.95
-- C15. Hot & Spicy Chicken (spicy) - $11.95
-- C5. Chicken w. Broccoli - $11.95
-- C7. Moo Goo Gai Pan - $11.95
-- C19. Boneless Spare Ribs - $12.45
-- C9. Beef w. Chinese Vegetable - $11.95
-- C16. Sesame Chicken - $11.95
-- C12. Shrimp w. Broccoli - $11.95
-- C13. Sweet & Sour Chicken - $11.95
-- C4. Shrimp w. Lobster Sauce - $11.95
-- C11. Beef w. Broccoli - $11.95
-- C20. Fried Half Chicken - $11.95
-- C6. Sweet & Sour Pork - $11.95
+- C2. Pepper Steak w. Onion: $11.95
+- C8. Bar-B-Q Spare Ribs: $12.55
+- C14. Chicken w. Garlic Sauce (spicy): $11.95
+- C15. Hot & Spicy Chicken (spicy): $11.95
+- C5. Chicken w. Broccoli: $11.95
+- C7. Moo Goo Gai Pan: $11.95
+- C19. Boneless Spare Ribs: $12.45
+- C9. Beef w. Chinese Vegetable: $11.95
+- C16. Sesame Chicken: $11.95
+- C12. Shrimp w. Broccoli: $11.95
+- C13. Sweet & Sour Chicken: $11.95
+- C4. Shrimp w. Lobster Sauce: $11.95
+- C11. Beef w. Broccoli: $11.95
+- C20. Fried Half Chicken: $11.95
+- C6. Sweet & Sour Pork: $11.95
 
-Each plate includes one egg roll and pork fried rice. Let me know if you want details on any specific plate!
+Let me know if you want details on any specific combination plate!
 
 
 Customer: What's your most popular spicy chicken dish under $15?
 
---- MENU CONSTRAINTS ---
-category=None group_type=None protein='chicken' spicy=True exclude_categories=[] min_price=None max_price=15.0 size=None option=None menu_number=None dish_name=None
+--- CURRENT MENU CONSTRAINTS ---
+category=None group_type=None protein='chicken' spicy=True exclude=[] min_price=None max_price=15.0 size=None option=None menu_number=None dish_name=None similar_to=None
+
+--- EFFECTIVE MENU CONSTRAINTS ---
+category=None group_type=None protein='chicken' spicy=True exclude=[] min_price=None max_price=15.0 size=None option=None menu_number=None dish_name=None similar_to=None
 
 --- CHROMA WHERE ---
 {'spicy': True}
@@ -1388,33 +1434,26 @@ Available sizes and prices:
 RAW INFO RESULTS:
 
 FILTERED INFO RESULTS:
-Assistant: The most popular spicy chicken dishes under $15 at Ming House include:
+Assistant: For a popular spicy chicken dish under $15, here are some great options at Ming House:
 
 - C15. Hot & Spicy Chicken (Special Combination Plates) - $11.95
   Served with pork fried rice and one egg roll.
-
-- S10. General Tsos Chicken (Chefs Specialties) - $13.85
-
-- D15. Chicken w. Garlic Sauce: Chicken Wings: Boneless Ribs (All Day Special) - $12.65
-
-- C14. Chicken w. Garlic Sauce (Special Combination Plates) - $11.95
-  Served with pork fried rice and one egg roll.
-
-- L21. Chicken w. Garlic Sauce (Lunch Special) - $10.25
-  Served with pork fried rice and a choice of one egg roll or one can of soda.
-
-- L20. General Tsos Chicken (Lunch Special) - $10.25
-  Served with pork fried rice and a choice of one egg roll or one can of soda.
-
 - L26. Hot & Spicy Chicken (Lunch Special) - $10.25
   Served with pork fried rice and a choice of one egg roll or one can of soda.
+- L21. Chicken w. Garlic Sauce (Lunch Special) - $10.25
+  Served with pork fried rice and a choice of one egg roll or one can of soda.
+- S10. General Tsos Chicken (Chefs Specialties) - $13.85
+- D15. Chicken w. Garlic Sauce: Chicken Wings: Boneless Ribs (All Day Special) - $12.65
 
-These dishes are all spicy chicken options priced under $15, with a variety of serving styles and accompaniments. If you want the most value, lunch specials like L21, L20, and L26 are under $11 and include additional sides. Let me know if you'd like more details on any of these!
+The Hot & Spicy Chicken in Special Combination Plates and Lunch Special categories are both spicy and under $15, making them especially popular choices. Would you like details on any of these dishes?
 
 
 Customer: Can I get delivery and approximately how long does it take?
 
---- MENU CONSTRAINTS ---
+--- CURRENT MENU CONSTRAINTS ---
+None
+
+--- EFFECTIVE MENU CONSTRAINTS ---
 None
 
 --- CHROMA WHERE ---
@@ -1426,13 +1465,13 @@ INFO SCORES
 --- Can I get delivery and approximately how long does it take? ---
 
 FOLLOW-UP:
-False
+True
 
 ACTIVE MENU ITEM:
 None
 
 ACTIVE INFORMATION TOPIC:
-combination_plates
+delivery
 
 ROUTE:
 info
@@ -1441,14 +1480,14 @@ ORIGINAL QUERY:
 Can I get delivery and approximately how long does it take?
 
 REWRITTEN QUERY:
-Can I get delivery and approximately how long does it take?
+Ming House combination_plates. Customer follow-up: Can I get delivery and approximately how long does it take?
 
 RAW MENU RESULTS:
 
 FILTERED MENU RESULTS:
 
 RAW INFO RESULTS:
-score=0.5435881
+score=0.63775152
 Source: faq
 Topic: delivery_time
 Title: How long does delivery usually take?
@@ -1456,7 +1495,7 @@ Text: Ming House delivery time information.
 Question: How long does delivery usually take?
 Answer: The usual delivery estimate is approximately 45 minutes. The time may vary depending on how busy the restaurant is, the order size, and the delivery distance.
 
-score=0.48115635
+score=0.61605427
 Source: faq
 Topic: pickup_time
 Title: How long does pickup usually take?
@@ -1464,25 +1503,23 @@ Text: Ming House pickup time information.
 Question: How long does pickup usually take?
 Answer: Pickup orders usually take approximately 10 to 15 minutes.
 
-score=0.4445264
-Source: faq
-Topic: delivery
-Title: Do you deliver?
-Text: Ming House delivery information.
-Question: Do you deliver?
-Answer: Yes, we deliver to most locations in Worcester within approximately 4 miles.
+score=0.57782036
+Source: restaurant_info
+Topic: online_ordering
+Title: Online Ordering
+Text: Ming House Online Ordering:
+provider: DoorDash, url: https://www.doordash.com/store/ming-house-31558607/
 
-score=0.4222281
-Source: faq
-Topic: delivery
-Title: Is there a delivery fee?
-Text: Ming House delivery information.
-Question: Is there a delivery fee?
-Answer: The delivery fee is usually $2.00, but it may vary depending on distance, weather, or holidays.
+score=0.57722688
+Source: menu_information
+Topic: combination_plates
+Title: Combination Plates
+Text: Ming House Combination Plates menu information.
+Combination plates are served with pork fried rice and one egg roll
 
 
 FILTERED INFO RESULTS:
-score=0.5435881
+score=0.63775152
 Source: faq
 Topic: delivery_time
 Title: How long does delivery usually take?
@@ -1490,22 +1527,6 @@ Text: Ming House delivery time information.
 Question: How long does delivery usually take?
 Answer: The usual delivery estimate is approximately 45 minutes. The time may vary depending on how busy the restaurant is, the order size, and the delivery distance.
 
-score=0.48115635
-Source: faq
-Topic: pickup_time
-Title: How long does pickup usually take?
-Text: Ming House pickup time information.
-Question: How long does pickup usually take?
-Answer: Pickup orders usually take approximately 10 to 15 minutes.
-
-score=0.4445264
-Source: faq
-Topic: delivery
-Title: Do you deliver?
-Text: Ming House delivery information.
-Question: Do you deliver?
-Answer: Yes, we deliver to most locations in Worcester within approximately 4 miles.
-
-Assistant: Yes, Ming House offers delivery to most locations within approximately 4 miles of Worcester. The usual delivery time is approximately 45 minutes, though it may vary depending on how busy the restaurant is, the order size, and the delivery distance.
+Assistant: Yes, Ming House offers delivery. The usual delivery time is approximately 45 minutes. However, this may vary depending on how busy the restaurant is, the order size, and the delivery distance.
 
 
