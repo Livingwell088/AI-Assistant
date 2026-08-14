@@ -180,9 +180,17 @@ def test_current():
         # "Show me spicy lunch specials.",
         # "I don't eat beef."
 
-        "What's your phone number and can I order over the phone?",
-        "What time do you close Friday and do you deliver?",
-        "What's your address and do you take credit cards?"
+        # "What's your phone number and can I order over the phone?",
+        # "What time do you close Friday and do you deliver?",
+        # "What's your address and do you take credit cards?"
+
+        "I'm looking for something spicy.",
+        "I don't eat beef. What do you recommend?",
+        "I love shrimp. What should I order?",
+        "What's a good dinner under $15?",
+        "What's good for someone who doesn't like spicy food?",
+        "What's similar to General Tso's Chicken?",
+        "What's a good first-time order?"
 
     ]
     # main_test(questions)
@@ -191,13 +199,13 @@ def test_current():
 
 
 if __name__ == "__main__":
-    test_repeatable()
-    test_conversation_memory()
-    test_conversation_memory_info()
-    test_restaurant_info()
-    test_edge_cases()
+    # test_repeatable()
+    # test_conversation_memory()
+    # test_conversation_memory_info()
+    # test_restaurant_info()
+    # test_edge_cases()
     test_recommendations()
-    test_multiple()
+    # test_multiple()
 
-    # test_current()
+    test_current()
 

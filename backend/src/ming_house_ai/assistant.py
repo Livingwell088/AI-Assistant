@@ -1182,13 +1182,17 @@ class MingHouseAssistant:
         if previous is None:
             return current
 
-        merged = previous.model_copy(deep=True)
+        merged = current.model_copy(deep=True)
+
+        # Carry forward when current does not replace them
+        persistent_fields = (
+            "protein",
+            "spicy"
+        )
 
         fields = (
             "category",
             "group_type",
-            "protein",
-            "spicy",
             "min_price",
             "max_price",
             "size",
@@ -1198,11 +1202,9 @@ class MingHouseAssistant:
             "similar_to"
         )
 
-        for field in fields:
-            current_value = getattr(current, field)
-
-            if current_value is not None:
-                setattr(merged, field, current_value)
+        for field in persistent_fields:
+            if getattr(current, field) is None:
+                setattr(merged, field, getattr(previous, field))
 
         # exclusions accumulate
         merged.exclude = list({
@@ -1351,7 +1353,12 @@ class MingHouseAssistant:
         if route in {"menu", "both"}:
             current_constraints = self.extract_menu_constraints(cleaned_question)
 
-        has_explicit_menu_subject = bool(current_constraints and (current_constraints.menu_number or current_constraints.dish_name))
+        has_explicit_menu_subject = bool(current_constraints and 
+                                         (current_constraints.menu_number 
+                                          or current_constraints.dish_name
+                                          or current_constraints.similar_to
+                                          or current_constraints.category
+                                          or current_constraints.group_type))
 
 
         if has_explicit_menu_subject:
@@ -1359,18 +1366,34 @@ class MingHouseAssistant:
             self.active_menu_item = None
 
 
-        if has_explicit_menu_subject:
+        # if has_explicit_menu_subject:
+        #     retrieval_query = cleaned_question
+
+        # else:
+        #     retrieval_query = self.build_retrieval_query(cleaned_question, is_follow_up)
+
+        explicit_info_topics = self.get_explicit_info_topics(
+            cleaned_question
+        )
+
+
+
+        if has_explicit_menu_subject or explicit_info_topics:
             retrieval_query = cleaned_question
-
         else:
-            retrieval_query = self.build_retrieval_query(cleaned_question, is_follow_up)
+            retrieval_query = self.build_retrieval_query(
+                cleaned_question,
+                is_follow_up,
+            )
 
+        
 
         if is_follow_up and not has_explicit_menu_subject:
             if self.active_menu_item or self.active_menu_subject:
                 route = self.route_menu_follow_up(cleaned_question)
-            elif self.active_info_topic:
+            elif self.active_info_topic and not explicit_info_topics:
                 route = "info"
+        
         
         if (
             not is_follow_up
@@ -1428,7 +1451,6 @@ class MingHouseAssistant:
         if constraints is not None:
             menu_results = self.apply_menu_constraints(menu_results, constraints)
 
-        explicit_info_topics = self.get_explicit_info_topics(cleaned_question)
 
         # 8. Apply context filtering
         filtered_menu_results, filtered_info_results = self.filter_context(menu_results, info_results, constraints, explicit_info_topics)
