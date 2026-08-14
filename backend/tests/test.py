@@ -177,8 +177,12 @@ def test_current():
         # "I want something spicy.",
         # "Actually, not spicy."
 
-        "Show me spicy lunch specials.",
-        "I don't eat beef."
+        # "Show me spicy lunch specials.",
+        # "I don't eat beef."
+
+        "What's your phone number and can I order over the phone?",
+        "What time do you close Friday and do you deliver?",
+        "What's your address and do you take credit cards?"
 
     ]
     # main_test(questions)

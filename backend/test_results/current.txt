@@ -3,21 +3,21 @@ Running current...
 Hello from Ming House AI Assistant!
 Type 'Exit' to quit and close the assistant.
 Type 'reset' to start a new conversation.
-Customer: Show me spicy lunch specials.
+Customer: What's your phone number and can I order over the phone?
 
 --- CURRENT MENU CONSTRAINTS ---
-category='Lunch Special' group_type=None protein=None spicy=True exclude=[] min_price=None max_price=None size=None option=None menu_number=None dish_name=None
+None
 
 --- EFFECTIVE MENU CONSTRAINTS ---
-category='Lunch Special' group_type=None protein=None spicy=True exclude=[] min_price=None max_price=None size=None option=None menu_number=None dish_name=None
+None
 
 --- CHROMA WHERE ---
-{'$and': [{'category': 'Lunch Special'}, {'spicy': True}]}
+None
 
  MENU SCORES
 INFO SCORES
 
---- Show me spicy lunch specials. ---
+--- What's your phone number and can I order over the phone? ---
 
 FOLLOW-UP:
 False
@@ -29,153 +29,104 @@ ACTIVE INFORMATION TOPIC:
 None
 
 ROUTE:
-menu
+info
 
 ORIGINAL QUERY:
-Show me spicy lunch specials.
+What's your phone number and can I order over the phone?
 
 REWRITTEN QUERY:
-Show me spicy lunch specials.
+What's your phone number and can I order over the phone?
 
 RAW MENU RESULTS:
-score=0.6272071
-Menu number: L26
-Name: Hot & Spicy Chicken or Beef
-Category: Lunch Special
-Spicy: Yes
-Available sizes and prices:
-- (Chicken): $10.25
-- (Beef): $10.25
-
-score=0.5743785
-Menu number: L21
-Name: Chicken w. Garlic Sauce
-Category: Lunch Special
-Spicy: Yes
-Available sizes and prices:
-- Price: $10.25
-
-score=0.55242395
-Menu number: L24
-Name: Hunan Chicken or Beef
-Category: Lunch Special
-Spicy: Yes
-Available sizes and prices:
-- (Chicken): $10.25
-- (Beef): $10.25
-
-score=0.54801816
-Menu number: L30
-Name: Shrimp w. Garlic Sauce
-Category: Lunch Special
-Spicy: Yes
-Available sizes and prices:
-- Price: $10.25
-
-score=0.53205422
-Menu number: L20
-Name: General Tsos Chicken
-Category: Lunch Special
-Spicy: Yes
-Available sizes and prices:
-- Price: $10.25
-
-score=0.53043798
-Menu number: L31
-Name: Kung Pao Chicken or Shrimp
-Category: Lunch Special
-Spicy: Yes
-Available sizes and prices:
-- (Chicken): $10.25
-- (Shrimp): $10.25
-
 
 FILTERED MENU RESULTS:
-score=0.6272071
-Menu number: L26
-Name: Hot & Spicy Chicken or Beef
-Category: Lunch Special
-Spicy: Yes
-Available sizes and prices:
-- (Chicken): $10.25
-- (Beef): $10.25
-
-score=0.5743785
-Menu number: L21
-Name: Chicken w. Garlic Sauce
-Category: Lunch Special
-Spicy: Yes
-Available sizes and prices:
-- Price: $10.25
-
-score=0.55242395
-Menu number: L24
-Name: Hunan Chicken or Beef
-Category: Lunch Special
-Spicy: Yes
-Available sizes and prices:
-- (Chicken): $10.25
-- (Beef): $10.25
-
-score=0.54801816
-Menu number: L30
-Name: Shrimp w. Garlic Sauce
-Category: Lunch Special
-Spicy: Yes
-Available sizes and prices:
-- Price: $10.25
-
-score=0.53205422
-Menu number: L20
-Name: General Tsos Chicken
-Category: Lunch Special
-Spicy: Yes
-Available sizes and prices:
-- Price: $10.25
-
-score=0.53043798
-Menu number: L31
-Name: Kung Pao Chicken or Shrimp
-Category: Lunch Special
-Spicy: Yes
-Available sizes and prices:
-- (Chicken): $10.25
-- (Shrimp): $10.25
-
 
 RAW INFO RESULTS:
+score=0.6273205
+Source: faq
+Topic: phone_ordering
+Title: Can I order over the phone?
+Text: Ming House phone ordering information.
+Question: Can I order over the phone?
+Answer: Yes. Customers may place orders directly over the phone.
+
+score=0.45321809999999996
+Source: restaurant_info
+Topic: phone
+Title: Phone
+Text: Ming House Phone:
+508-756-6888
+
+score=0.4113103
+Source: faq
+Topic: online_ordering
+Title: Can I order online?
+Text: Ming House online ordering information.
+Question: Can I order online?
+Answer: Yes. Online ordering is currently available through DoorDash.
+
+score=0.39205409999999996
+Source: faq
+Topic: scheduled_orders
+Title: Can I schedule an order for later?
+Text: Ming House scheduled orders information.
+Question: Can I schedule an order for later?
+Answer: Scheduled orders may be available, particularly for larger orders. Please call the restaurant to arrange one.
+
 
 FILTERED INFO RESULTS:
-Assistant: Here are the spicy lunch specials available at Ming House, each served with pork fried rice and a choice of one egg roll or one can of soda:
+score=0.6273205
+Source: faq
+Topic: phone_ordering
+Title: Can I order over the phone?
+Text: Ming House phone ordering information.
+Question: Can I order over the phone?
+Answer: Yes. Customers may place orders directly over the phone.
 
-- L26. Hot & Spicy Chicken ($10.25) or Beef ($10.25)
-- L21. Chicken w. Garlic Sauce ($10.25)
-- L24. Hunan Chicken ($10.25) or Beef ($10.25)
-- L30. Shrimp w. Garlic Sauce ($10.25)
-- L20. General Tsos Chicken ($10.25)
-- L31. Kung Pao Chicken ($10.25) or Shrimp ($10.25)
+score=0.45321809999999996
+Source: restaurant_info
+Topic: phone
+Title: Phone
+Text: Ming House Phone:
+508-756-6888
 
-Let me know if you want more details about any of these dishes!
+score=0.4113103
+Source: faq
+Topic: online_ordering
+Title: Can I order online?
+Text: Ming House online ordering information.
+Question: Can I order online?
+Answer: Yes. Online ordering is currently available through DoorDash.
+
+score=0.39205409999999996
+Source: faq
+Topic: scheduled_orders
+Title: Can I schedule an order for later?
+Text: Ming House scheduled orders information.
+Question: Can I schedule an order for later?
+Answer: Scheduled orders may be available, particularly for larger orders. Please call the restaurant to arrange one.
+
+Assistant: Ming House's phone number is 508-756-6888. Yes, you can place orders directly over the phone. If you prefer online ordering, it is also available through DoorDash. If you want to schedule an order for later, especially for larger orders, please call the restaurant to arrange it.
 
 
-Customer: I don't eat beef.
+Customer: What time do you close Friday and do you deliver?
 
 --- CURRENT MENU CONSTRAINTS ---
-category=None group_type=None protein=None spicy=None exclude=['beef'] min_price=None max_price=None size=None option=None menu_number=None dish_name=None
+None
 
 --- EFFECTIVE MENU CONSTRAINTS ---
-category='Lunch Special' group_type=None protein=None spicy=True exclude=['beef'] min_price=None max_price=None size=None option=None menu_number=None dish_name=None
+None
 
 --- CHROMA WHERE ---
-{'$and': [{'category': 'Lunch Special'}, {'spicy': True}]}
+None
 
  MENU SCORES
 INFO SCORES
 
---- I don't eat beef. ---
+--- What time do you close Friday and do you deliver? ---
 
 FOLLOW-UP:
-True
+False
 
 ACTIVE MENU ITEM:
 None
@@ -184,133 +135,184 @@ ACTIVE INFORMATION TOPIC:
 None
 
 ROUTE:
-menu
+info
 
 ORIGINAL QUERY:
-I don't eat beef.
+What time do you close Friday and do you deliver?
 
 REWRITTEN QUERY:
-Previous customer question: Show me spicy lunch specials.. 
-Customer follow-up: I don't eat beef.
+What time do you close Friday and do you deliver?
 
 RAW MENU RESULTS:
-score=0.5697927
-Menu number: L26
-Name: Hot & Spicy Chicken or Beef
-Category: Lunch Special
-Spicy: Yes
-Available sizes and prices:
-- (Chicken): $10.25
-- (Beef): $10.25
-
-score=0.49406945999999996
-Menu number: L24
-Name: Hunan Chicken or Beef
-Category: Lunch Special
-Spicy: Yes
-Available sizes and prices:
-- (Chicken): $10.25
-- (Beef): $10.25
-
-score=0.42857146
-Menu number: L21
-Name: Chicken w. Garlic Sauce
-Category: Lunch Special
-Spicy: Yes
-Available sizes and prices:
-- Price: $10.25
-
-score=0.41899889999999995
-Menu number: L31
-Name: Kung Pao Chicken or Shrimp
-Category: Lunch Special
-Spicy: Yes
-Available sizes and prices:
-- (Chicken): $10.25
-- (Shrimp): $10.25
-
-score=0.4099235
-Menu number: L30
-Name: Shrimp w. Garlic Sauce
-Category: Lunch Special
-Spicy: Yes
-Available sizes and prices:
-- Price: $10.25
-
-score=0.39632577
-Menu number: L20
-Name: General Tsos Chicken
-Category: Lunch Special
-Spicy: Yes
-Available sizes and prices:
-- Price: $10.25
-
 
 FILTERED MENU RESULTS:
-score=0.5697927
-Menu number: L26
-Name: Hot & Spicy Chicken or Beef
-Category: Lunch Special
-Spicy: Yes
-Available sizes and prices:
-- (Chicken): $10.25
-- (Beef): $10.25
-
-score=0.49406945999999996
-Menu number: L24
-Name: Hunan Chicken or Beef
-Category: Lunch Special
-Spicy: Yes
-Available sizes and prices:
-- (Chicken): $10.25
-- (Beef): $10.25
-
-score=0.42857146
-Menu number: L21
-Name: Chicken w. Garlic Sauce
-Category: Lunch Special
-Spicy: Yes
-Available sizes and prices:
-- Price: $10.25
-
-score=0.41899889999999995
-Menu number: L31
-Name: Kung Pao Chicken or Shrimp
-Category: Lunch Special
-Spicy: Yes
-Available sizes and prices:
-- (Chicken): $10.25
-- (Shrimp): $10.25
-
-score=0.4099235
-Menu number: L30
-Name: Shrimp w. Garlic Sauce
-Category: Lunch Special
-Spicy: Yes
-Available sizes and prices:
-- Price: $10.25
-
-score=0.39632577
-Menu number: L20
-Name: General Tsos Chicken
-Category: Lunch Special
-Spicy: Yes
-Available sizes and prices:
-- Price: $10.25
-
 
 RAW INFO RESULTS:
+score=0.38081339999999997
+Source: faq
+Topic: delivery
+Title: Do you deliver?
+Text: Ming House delivery information.
+Question: Do you deliver?
+Answer: Yes, we deliver to most locations in Worcester within approximately 4 miles.
+
+score=0.37779759999999996
+Source: hours
+Topic: regular_hours
+Title: Regular Business Hours
+Text: Ming House regular opening and closing hours:
+Sunday: We open at 12:00 Noon and close at 10:30 PM
+Monday: We open at 11:00 AM and close at 10:30 PM
+Tuesday: We open at 11:00 AM and close at 10:30 PM
+Wednesday: We open at 11:00 AM and close at 10:30 PM
+Thursday: We open at 11:00 AM and close at 10:30 PM
+Friday: We open at 11:00 AM and close at 11:00 PM
+Saturday: We open at 11:00 AM and close at 11:00 PM
+
+score=0.35835930000000005
+Source: faq
+Topic: delivery_time
+Title: How long does delivery usually take?
+Text: Ming House delivery time information.
+Question: How long does delivery usually take?
+Answer: The usual delivery estimate is approximately 45 minutes. The time may vary depending on how busy the restaurant is, the order size, and the delivery distance.
+
+score=0.3395348
+Source: faq
+Topic: service_options
+Title: Is your restaurant dine-in or takeout only?
+Text: Ming House service options information.
+Question: Is your restaurant dine-in or takeout only?
+Answer: We offer dine-in, pickup, delivery, party orders, catering, and ordering through DoorDash.
+
 
 FILTERED INFO RESULTS:
-Assistant: Since you don't eat beef, here are spicy lunch specials without beef, each served with pork fried rice and a choice of one egg roll or one can of soda:
+score=0.38081339999999997
+Source: faq
+Topic: delivery
+Title: Do you deliver?
+Text: Ming House delivery information.
+Question: Do you deliver?
+Answer: Yes, we deliver to most locations in Worcester within approximately 4 miles.
 
-- L26. Hot & Spicy Chicken ($10.25)
-- L24. Hunan Chicken ($10.25)
-- L21. Chicken w. Garlic Sauce ($10.25)
-- L31. Kung Pao Chicken ($10.25) or Shrimp ($10.25)
-- L30. Shrimp w. Garlic Sauce ($10.25)
-- L20. General Tsos Chicken ($10.25)
+score=0.37779759999999996
+Source: hours
+Topic: regular_hours
+Title: Regular Business Hours
+Text: Ming House regular opening and closing hours:
+Sunday: We open at 12:00 Noon and close at 10:30 PM
+Monday: We open at 11:00 AM and close at 10:30 PM
+Tuesday: We open at 11:00 AM and close at 10:30 PM
+Wednesday: We open at 11:00 AM and close at 10:30 PM
+Thursday: We open at 11:00 AM and close at 10:30 PM
+Friday: We open at 11:00 AM and close at 11:00 PM
+Saturday: We open at 11:00 AM and close at 11:00 PM
 
-Let me know if you want any other recommendations or details!
+score=0.35835930000000005
+Source: faq
+Topic: delivery_time
+Title: How long does delivery usually take?
+Text: Ming House delivery time information.
+Question: How long does delivery usually take?
+Answer: The usual delivery estimate is approximately 45 minutes. The time may vary depending on how busy the restaurant is, the order size, and the delivery distance.
+
+Assistant: Ming House closes at 11:00 PM on Fridays. Yes, Ming House does deliver to most locations within approximately 4 miles in Worcester. The usual delivery time is about 45 minutes, but it may vary depending on restaurant busyness, order size, and distance.
+
+
+Customer: What's your address and do you take credit cards?
+
+--- CURRENT MENU CONSTRAINTS ---
+None
+
+--- EFFECTIVE MENU CONSTRAINTS ---
+None
+
+--- CHROMA WHERE ---
+None
+
+ MENU SCORES
+INFO SCORES
+
+--- What's your address and do you take credit cards? ---
+
+FOLLOW-UP:
+False
+
+ACTIVE MENU ITEM:
+None
+
+ACTIVE INFORMATION TOPIC:
+None
+
+ROUTE:
+info
+
+ORIGINAL QUERY:
+What's your address and do you take credit cards?
+
+REWRITTEN QUERY:
+What's your address and do you take credit cards?
+
+RAW MENU RESULTS:
+
+FILTERED MENU RESULTS:
+
+RAW INFO RESULTS:
+score=0.44470704000000005
+Source: restaurant_info
+Topic: payment_methods
+Title: Payment Methods
+Text: Ming House Payment Methods:
+Cash
+Credit cards
+Debit cards
+Tap to pay
+Apple Pay
+Google Pay
+
+score=0.34646857
+Source: restaurant_info
+Topic: address
+Title: Address
+Text: Ming House Address:
+217A Chandler St, Worcester, MA 01609
+
+score=0.33560880000000004
+Source: restaurant_info
+Topic: phone
+Title: Phone
+Text: Ming House Phone:
+508-756-6888
+
+score=0.32905114
+Source: faq
+Topic: delivery
+Title: Do you deliver?
+Text: Ming House delivery information.
+Question: Do you deliver?
+Answer: Yes, we deliver to most locations in Worcester within approximately 4 miles.
+
+
+FILTERED INFO RESULTS:
+score=0.44470704000000005
+Source: restaurant_info
+Topic: payment_methods
+Title: Payment Methods
+Text: Ming House Payment Methods:
+Cash
+Credit cards
+Debit cards
+Tap to pay
+Apple Pay
+Google Pay
+
+score=0.34646857
+Source: restaurant_info
+Topic: address
+Title: Address
+Text: Ming House Address:
+217A Chandler St, Worcester, MA 01609
+
+Assistant: Ming House is located at 217A Chandler St, Worcester, MA 01609. The restaurant accepts cash, credit cards, debit cards, tap to pay, Apple Pay, and Google Pay as payment methods.
 
 

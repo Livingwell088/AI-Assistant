@@ -389,7 +389,7 @@ class MingHouseAssistant:
 
 
 
-    def filter_context(self, menu_results: list[dict], info_results: list[dict], constraints: MenuConstraints | None = None) -> tuple[list[dict], list[dict]]:
+    def filter_context(self, menu_results: list[dict], info_results: list[dict], constraints: MenuConstraints | None = None, explicit_info_topics: set[str] | None = None,) -> tuple[list[dict], list[dict]]:
         """Filter the retrieved menu and restaurant information context to keep only the relevant results based on score thresholds."""
 
         has_menu_constraints = bool(
@@ -427,9 +427,28 @@ class MingHouseAssistant:
 
 
         print(f"INFO SCORES")
-        info_results = self.filter_relative(
-            info_results, max_score_drop=0.12, min_score=0.24
-        )
+        if explicit_info_topics:
+            info_results = [
+                result
+                for result in info_results
+                if (
+                    result.get("score", 0) >= 0.24
+                    and self.normalize_info_topic(
+                        str(
+                            result.get("metadata", {}).get(
+                                "topic",
+                                ""
+                            )
+                        )
+                    ) in explicit_info_topics
+                )
+            ]
+        else:
+            info_results = self.filter_relative(
+                info_results,
+                max_score_drop=0.12,
+                min_score=0.24,
+            )
         
         return menu_results, info_results
 
@@ -1172,6 +1191,55 @@ class MingHouseAssistant:
 
         return merged
 
+    def get_explicit_info_topics(
+        self,
+        question: str,
+    ) -> set[str]:
+        """Return restaurant-info topics explicitly requested this turn."""
+
+        q = question.lower()
+
+        topics = set()
+
+        if "phone" in q or "number" in q:
+            topics.add("phone")
+
+        if (
+            "order over the phone" in q
+            or "order by phone" in q
+            or "online" in q
+            or "doordash" in q
+            or "schedule" in q
+        ):
+            topics.add("ordering")
+
+        if "deliver" in q or "delivery" in q:
+            topics.add("delivery")
+
+        if (
+            "hours" in q
+            or "open" in q
+            or "close" in q
+        ):
+            topics.add("hours")
+
+        if (
+            "address" in q
+            or "location" in q
+            or "located" in q
+        ):
+            topics.add("address")
+
+        if (
+            "payment" in q
+            or "credit card" in q
+            or "debit card" in q
+            or "cash" in q
+        ):
+            topics.add("payment")
+
+        return topics
+
 
         
     def ask(self, question: str) -> str:
@@ -1249,9 +1317,11 @@ class MingHouseAssistant:
         # 7. Apply non-Chroma constraints
         if constraints is not None:
             menu_results = self.apply_menu_constraints(menu_results, constraints)
+
+        explicit_info_topics = self.get_explicit_info_topics(cleaned_question)
         
         # 8. Apply context filtering
-        filtered_menu_results, filtered_info_results = self.filter_context(menu_results, info_results, constraints)
+        filtered_menu_results, filtered_info_results = self.filter_context(menu_results, info_results, constraints, explicit_info_topics)
 
         
 
