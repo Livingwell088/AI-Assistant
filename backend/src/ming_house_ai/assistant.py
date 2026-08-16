@@ -1479,7 +1479,7 @@ class MingHouseAssistant:
 
 
 
-        if has_explicit_menu_subject or explicit_info_topics:
+        if has_explicit_menu_subject or explicit_info_topics or (route in {"menu", "both"} and not is_constraint_improvement):
             retrieval_query = cleaned_question
         else:
             retrieval_query = self.build_retrieval_query(
