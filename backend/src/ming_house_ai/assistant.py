@@ -58,7 +58,7 @@ class MingHouseAssistant:
         self.active_info_topic: str | None = None
 
         self.active_menu_constraints: MenuConstraints | None = None
-
+        self.persistent_menu_prferences: MenuConstraints | None = None
 
 
     def debug_results(self, label, results):
@@ -176,6 +176,71 @@ class MingHouseAssistant:
         {question}
         """.strip(),
             )
+
+        return response.output_text.strip().lower() == "yes"
+
+    def is_menu_constraint_improvement(self, question: str) -> bool:
+        """Returns whether the current message is improving upon the previous menu request or starting a new menu query"""
+
+        response = self.client.responses.create(
+            model="gpt-4.1-mini",
+            instructions="""
+        Determine whether the CURRENT customer message REFines the previous
+        menu request by adding, removing, or changing a constraint.
+
+        Return only Yes or No.
+
+        Return Yes when the customer is modifying the existing search.
+
+        Examples:
+
+        Previous: "Show me spicy chicken."
+        Current: "Under $13."
+        -> Yes
+
+        Previous: "Show me shrimp dishes."
+        Current: "No lunch specials."
+        -> Yes
+
+        Previous: "I want something spicy."
+        Current: "I don't eat beef."
+        -> Yes
+
+        Previous: "Show me combination plates."
+        Current: "Only chicken."
+        -> Yes
+
+        Return No when the current message starts a new recommendation/search
+        that can stand on its own, even if it is conversationally related.
+
+        Previous: "I want shrimp."
+        Current: "What's a good dinner under $15?"
+        -> No
+
+        Previous: "I want spicy food."
+        Current: "I love shrimp. What should I order?"
+        -> No
+
+        Previous: "What's similar to General Tso's?"
+        Current: "What's a good first-time order?"
+        -> No
+
+        Previous: "What's good under $15?"
+        Current: "I want something with vegetables."
+        -> No
+
+        Previous: "Show me spicy food."
+        Current: "What's good for someone who doesn't like spicy food?"
+        -> No
+    """,
+            input=f"""
+    Recent conversation:
+    {self.history[-4:]}
+
+    Current question:
+    {question}
+    """.strip(),
+        )
 
         return response.output_text.strip().lower() == "yes"
 
@@ -674,6 +739,7 @@ class MingHouseAssistant:
         self.active_menu_subject = None
         self.active_menu_item = None
         self.active_menu_constraints = None
+        self.persistent_menu_prferences = None
 
 
     def extract_menu_constraints(self, query: str) -> MenuConstraints:
@@ -1197,20 +1263,19 @@ class MingHouseAssistant:
             "max_price",
             "size",
             "option",
-            "menu_number",
-            "dish_name",
-            "similar_to"
+            "protein",
+            "spicy"
         )
 
-        for field in persistent_fields:
+        for field in fields:
             if getattr(current, field) is None:
                 setattr(merged, field, getattr(previous, field))
 
         # exclusions accumulate
-        merged.exclude = list({
-            *previous.exclude,
-            *current.exclude,
-        })
+        # merged.exclude = list({
+        #     *previous.exclude,
+        #     *current.exclude,
+        # })
 
         return merged
 
@@ -1335,6 +1400,33 @@ class MingHouseAssistant:
 
         return results
 
+    def update_persistent_preferences(self, current: MenuConstraints) -> None:
+        """Saves longer-lived customer preferences"""
+
+        if self.persistent_menu_prferences is None:
+            self.persistent_menu_prferences = MenuConstraints()
+
+        if current.exclude:
+            self.persistent_menu_prferences.exclude = list({
+                *self.persistent_menu_prferences.exclude,
+                *current.exclude
+            })
+
+    def apply_persistent_preferences(self, constraints: MenuConstraints) -> MenuConstraints:
+        """Apply persistent customer preferences to a menu request"""
+
+        if self.persistent_menu_prferences is None:
+            return constraints
+
+        merged = constraints.model_copy(deep=True)
+
+        merged.exclude = list({
+            *self.persistent_menu_prferences.exclude,
+            *merged.exclude    
+        })
+
+        return merged
+
         
     def ask(self, question: str) -> str:
         """Send a customer question to the AI assistant and return the response."""
@@ -1344,15 +1436,24 @@ class MingHouseAssistant:
         cleaned_question = self.validate_question(question)
 
         # 2. Determine whether this is a follow up question (depends on conversation memory)
-        is_follow_up = self.is_follow_up_question(cleaned_question)
+        is_follow_up = self.is_follow_up_question(cleaned_question)        
 
         route = self.route_question(cleaned_question)
+
+        is_constraint_improvement = False
+
+        if is_follow_up and route in {"menu", "both"}:
+            is_constraint_improvement = self.is_menu_constraint_improvement(cleaned_question)
+
 
         current_constraints = None
 
         if route in {"menu", "both"}:
             current_constraints = self.extract_menu_constraints(cleaned_question)
 
+        if current_constraints is not None:
+            self.update_persistent_preferences(current_constraints)
+        
         has_explicit_menu_subject = bool(current_constraints and 
                                          (current_constraints.menu_number 
                                           or current_constraints.dish_name
@@ -1409,11 +1510,15 @@ class MingHouseAssistant:
         constraints = None
 
         if current_constraints is not None:
-            if is_follow_up and not has_explicit_menu_subject:
+            if is_constraint_improvement and not has_explicit_menu_subject:
                 constraints = self.merge_menu_constraints(previous=self.active_menu_constraints, current=current_constraints)
+
             else:
+                # New menu search
                 constraints = current_constraints
 
+            constraints = self.apply_persistent_preferences(constraints)
+            
         if constraints is not None:
             menu_where = self.build_menu_where(constraints)
 

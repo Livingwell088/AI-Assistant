@@ -207,5 +207,5 @@ if __name__ == "__main__":
     test_recommendations()
     # test_multiple()
 
-    test_current()
+    # test_current()
 
