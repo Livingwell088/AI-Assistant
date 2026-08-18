@@ -1148,6 +1148,37 @@ class MingHouseAssistant:
         return overlap >= 0.8
 
 
+    def matches_protein(self, result: dict, protein: str | None) -> bool:
+        """Check whether a retrieved item contains the requested protein"""
+
+        if protein is None:
+            return True
+
+        metadata = result.get("metadata", {})
+
+        proteins = {
+            p.strip().lower()
+            for p in str(metadata.get("proteins", "")).split("|")
+            if p.strip()
+        }
+
+        requested = protein.strip().lower()
+
+        if requested == "seafood":
+            seafood_proteins = {
+                "seafood",
+                "shrimp",
+                "scallop",
+                "lobster",
+                "imitation crab meat",
+                "crab",
+            }
+
+            return bool(proteins.intersection(seafood_proteins))
+
+        return requested in proteins
+    
+
     def matches_exclusions(self, result: dict, exclusions: list[str]) -> bool:
         """Check whether or not the item excludes what the user requested"""
 
@@ -1161,16 +1192,50 @@ class MingHouseAssistant:
         category = self.normalize_category(str(metadata.get("category", ""))).strip().lower()
         normalized_category = category.strip().lower() if category else ""
 
-        
+        proteins = {
+            protein.strip().lower()
+            for protein in str(metadata.get("proteins", "")).split("|")
+            if protein.strip()
+        }     
 
-        
+        text = str(result.get("text", "")).lower()
+
+        options = [
+            line.strip()
+            for line in text.splitlines()
+            if line.strip().startswith("-")
+        ]
 
         for exclusion in exclusions:
             normalized = exclusion.strip().lower()
             normalized_name = self.normalize_menu_name(exclusion)
 
-            if normalized == self.normalize_category:
+            if normalized == normalized_category:
                 return False
+
+            if normalized == "seafood":
+                seafood_proteins = {
+                    "seafood",
+                    "shrimp",
+                    "scallop",
+                    "lobster",
+                    "imitation crab meat",
+                    "crab",
+                }
+
+                if proteins.intersection(seafood_proteins):
+                    return False
+
+            elif normalized in proteins:
+                valid_options = [
+                    option for option in options
+                    if normalized not in option
+                ]
+
+                if not valid_options:
+                    return False
+
+                continue
 
             # If name has the exclusion
             if normalized_name in name:
@@ -1193,8 +1258,6 @@ class MingHouseAssistant:
 
                 if not valid_options:
                     return False
-
-
 
         return True
 
@@ -1258,7 +1321,7 @@ class MingHouseAssistant:
                 continue
 
             result = self.filter_excluded_options(result, constraints.exclude)
-            
+
             filtered_results.append(result)
 
         # size or option
@@ -1449,11 +1512,64 @@ class MingHouseAssistant:
         if self.persistent_menu_prferences is None:
             self.persistent_menu_prferences = MenuConstraints()
 
+        # Add new exclusions
         if current.exclude:
             self.persistent_menu_prferences.exclude = list({
                 *self.persistent_menu_prferences.exclude,
                 *current.exclude
             })
+
+        # Expliciting requesting something of a previous exclusion
+        # if current.protein:
+        #     requested_protein = (
+        #         current.protein.strip().lower()
+        #     )
+
+        #     self.persistent_menu_prferences.exclude = [
+        #         exclusion 
+        #         for exclusion in self.persistent_menu_prferences.exclude
+        #         if exclusion.strip().lower() != requested_protein
+        #     ]
+
+        positive_values = set()
+
+        if current.protein:
+            positive_values.add(
+                current.protein.strip().lower()
+            )
+
+        if current.category:
+            positive_values.add(
+                current.category.strip().lower()
+            )
+
+        if current.option:
+            positive_values.add(
+                current.option.strip().lower()
+            )
+
+        if current.dish_name:
+            positive_values.add(
+                self.normalize_menu_name(
+                    current.dish_name
+                )
+            )
+
+        # Remove persistent exclusions contradicted
+        # by an explicit positive request.
+        self.persistent_menu_prferences.exclude = [
+            exclusion
+            for exclusion
+            in self.persistent_menu_prferences.exclude
+            if (
+                exclusion.strip().lower()
+                not in positive_values
+                and self.normalize_menu_name(exclusion)
+                not in positive_values
+            )
+        ]
+
+        
 
     def apply_persistent_preferences(self, constraints: MenuConstraints) -> MenuConstraints:
         """Apply persistent customer preferences to a menu request"""

@@ -184,14 +184,17 @@ def test_current():
         # "What time do you close Friday and do you deliver?",
         # "What's your address and do you take credit cards?"
 
-        "I'm looking for something spicy.",
-        "I don't eat beef. What do you recommend?",
-        "I love shrimp. What should I order?",
-        "What's a good dinner under $15?",
-        "What's good for someone who doesn't like spicy food?",
-        "What's similar to General Tso's Chicken?",
-        "What's a good first-time order?"
+        # "I'm looking for something spicy.",
+        # "I don't eat beef. What do you recommend?",
+        # "I love shrimp. What should I order?",
+        # "What's a good dinner under $15?",
+        # "What's good for someone who doesn't like spicy food?",
+        # "What's similar to General Tso's Chicken?",
+        # "What's a good first-time order?"
 
+        "Show me combination plates with no beef.",
+        "Show me spicy lunch specials with no beef.",
+        "Show me something with beef"
     ]
     # main_test(questions)
     # print()
@@ -204,8 +207,8 @@ if __name__ == "__main__":
     # test_conversation_memory_info()
     # test_restaurant_info()
     # test_edge_cases()
-    test_recommendations()
+    # test_recommendations()
     # test_multiple()
 
-    # test_current()
+    test_current()
 
