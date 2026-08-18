@@ -1,337 +1,338 @@
-id,number,name,size,category,price,spicy,available
-1,1,Pork Egg Roll,(1),Appetizer,2.15,False,True
-2,2,Spring Roll (Vegetable),(3),Appetizer,3.45,False,True
-3,3,Shrimp Egg Roll,(1),Appetizer,2.35,False,True
-4,4,Bar-B-Q Spare Ribs,(Sm),Appetizer,10.05,False,True
-5,4,Bar-B-Q Spare Ribs,(Lg),Appetizer,17.45,False,True
-6,5,Fried Wonton,(10),Appetizer,5.95,False,True
-7,6,Fried Jumbo Shrimp,(5),Appetizer,7.35,False,True
-8,7,BBQ Chicken Wings,(8 Halves),Appetizer,8.45,False,True
-9,8,Fried Buns,(10),Appetizer,6.45,False,True
-10,9,Crab Rangoon,(Sm 6),Appetizer,6.85,False,True
-11,9,Crab Rangoon,(Lg 10),Appetizer,9.35,False,True
-12,10,Fried or Steamed Dumpling (8),Fried,Appetizer,7.95,False,True
-13,10,Fried or Steamed Dumpling (8),Steamed,Appetizer,7.95,False,True
-14,11,Teriyaki Beef on Stick,5,Appetizer,10.25,False,True
-15,12,Teriyaki Chicken On Stick,5,Appetizer,9.95,False,True
-16,13,Fried Chicken Wings,4,Appetizer,8.25,False,True
-17,14,Boneless Spare Ribs,(Sm),Appetizer,9.95,False,True
-18,14,Boneless Spare Ribs,(Lg),Appetizer,15.95,False,True
-19,15,French Fries,(Sm),Appetizer,6.15,False,True
-20,15,French Fries,(Lg),Appetizer,7.65,False,True
-21,16,Fried Banana,(Sm),Appetizer,5.95,False,True
-22,16,Fried Banana,(Lg),Appetizer,8.15,False,True
-23,17,Pu Pu Platter,(For 1),Appetizer,11.55,False,True
-24,17,Pu Pu Platter,(For 2),Appetizer,20.95,False,True
-25,17A,Chicken Fingers,,Appetizer,10.85,False,True
-26,17B,Scallion Pancakes,,Appetizer,6.45,False,True
-27,18,Wonton Soup,(Pt),Soup,3.45,False,True
-28,18,Wonton Soup,(Qt),Soup,5.75,False,True
-29,19,Egg Drop Soup,(Pt),Soup,3.45,False,True
-30,19,Egg Drop Soup,(Qt),Soup,5.75,False,True
-31,20,Wonton Egg Drop Soup,(Pt),Soup,3.45,False,True
-32,20,Wonton Egg Drop Soup,(Qt),Soup,5.75,False,True
-33,21,Chicken Noodle Soup,(Pt),Soup,3.45,False,True
-34,21,Chicken Noodle Soup,(Qt),Soup,5.75,False,True
-35,21,Chicken Rice Soup,(Pt),Soup,3.45,False,True
-36,21,Chicken Rice Soup,(Qt),Soup,5.75,False,True
-37,22,Hot & Sour Soup,(Pt),Soup,3.45,True,True
-38,22,Hot & Sour Soup,(Qt),Soup,5.75,True,True
-39,23,Vegetable & Bean Curd Soup,(Pt),Soup,3.45,False,True
-40,23,Vegetable & Bean Curd Soup,(Qt),Soup,5.75,False,True
-41,24,Seafood Soup,(Qt),Soup,8.45,False,True
-42,25,Roast Pork Chow Mein,(Pt),Chow Mein,7.35,False,True
-43,25,Roast Pork Chow Mein,(Qt),Chow Mein,10.45,False,True
-44,26,Chicken Chow Mein,(Pt),Chow Mein,7.35,False,True
-45,26,Chicken Chow Mein,(Qt),Chow Mein,10.45,False,True
-46,27,Beef Chow Mein,(Pt),Chow Mein,7.75,False,True
-47,27,Beef Chow Mein,(Qt),Chow Mein,11.55,False,True
-48,28,Shrimp Chow Mein,(Pt),Chow Mein,7.75,False,True
-49,28,Shrimp Chow Mein,(Qt),Chow Mein,11.55,False,True
-50,29,Vegetable Chow Mein,(Pt),Chow Mein,7.25,False,True
-51,29,Vegetable Chow Mein,(Qt),Chow Mein,10.35,False,True
-52,30,House Special Chow Mein,(Pt),Chow Mein,7.95,False,True
-53,30,House Special Chow Mein,(Qt),Chow Mein,11.85,False,True
-54,31,Roast Pork Fried Rice,(Pt),Fried Rice,6.85,False,True
-55,31,Roast Pork Fried Rice,(Qt),Fried Rice,10.35,False,True
-56,32,Chicken Fried Rice,(Pt),Fried Rice,6.85,False,True
-57,32,Chicken Fried Rice,(Qt),Fried Rice,10.35,False,True
-58,33,Vegetable Fried Rice,(Pt),Fried Rice,6.55,False,True
-59,33,Vegetable Fried Rice,(Qt),Fried Rice,9.75,False,True
-60,34,Beef Fried Rice,(Pt),Fried Rice,7.75,False,True
-61,34,Beef Fried Rice,(Qt),Fried Rice,11.05,False,True
-62,35,Shrimp Fried Rice,(Pt),Fried Rice,7.75,False,True
-63,35,Shrimp Fried Rice,(Qt),Fried Rice,11.05,False,True
-64,37,House Special Fried Rice,(Pt),Fried Rice,7.85,False,True
-65,37,House Special Fried Rice,(Qt),Fried Rice,11.55,False,True
-66,38,Vegetable Lo Mein,(Pt),Lo Mein,7.85,False,True
-67,38,Vegetable Lo Mein,(Qt),Lo Mein,10.85,False,True
-68,39,Roast Pork Lo Mein,(Pt),Lo Mein,8.05,False,True
-69,39,Roast Pork Lo Mein,(Qt),Lo Mein,11.25,False,True
-70,40,Chicken Lo Mein,(Pt),Lo Mein,8.05,False,True
-71,40,Chicken Lo Mein,(Qt),Lo Mein,11.25,False,True
-72,41,Beef Lo Mein,(Pt),Lo Mein,8.25,False,True
-73,41,Beef Lo Mein,(Qt),Lo Mein,11.55,False,True
-74,42,Shrimp Lo Mein,(Pt),Lo Mein,8.25,False,True
-75,42,Shrimp Lo Mein,(Qt),Lo Mein,11.55,False,True
-76,44,House Special Lo Mein,(Pt),Lo Mein,8.55,False,True
-77,44,House Special Lo Mein,(Qt),Lo Mein,12.25,False,True
-78,45,Chicken or Pork Chow Mei Fun,(Chicken),Mei Fun,11.05,False,True
-79,45,Chicken or Pork Chow Mei Fun,(Pork),Mei Fun,11.05,False,True
-80,46,Beef or Shrimp Chow Mei Fun,(Beef),Mei Fun,11.05,False,True
-81,46,Beef or Shrimp Chow Mei Fun,(Shrimp),Mei Fun,11.05,False,True
-82,47,House Special Chow Mei Fun,,Mei Fun,11.55,False,True
-83,48,Singapore Chow Mei Fun,,Mei Fun,11.55,False,True
-84,49,Roast Pork w. Chinese Veg,(Pt),Pork,9.35,False,True
-85,49,Roast Pork w. Chinese Veg,(Qt),Pork,12.95,False,True
-86,50,Pork w. Snow Peas,(Pt),Pork,9.35,False,True
-87,50,Pork w. Snow Peas,(Qt),Pork,12.95,False,True
-88,51,Pork w. Mushrooms,(Pt),Pork,9.35,False,True
-89,51,Pork w. Mushrooms,(Qt),Pork,12.95,False,True
-90,52,Pork w. Broccoli,(Pt),Pork,9.35,False,True
-91,52,Pork w. Broccoli,(Qt),Pork,12.95,False,True
-92,53,Pork w. Garlic Sauce,,Pork,12.95,True,True
-93,54,Hunan Pork,,Pork,12.95,True,True
-94,55,Pork w. Mixed Vegetable,(Pt),Pork,9.35,False,True
-95,55,Pork w. Mixed Vegetable,(Qt),Pork,12.95,False,True
-96,56,Chicken w. Bean Curd,(Pt),Poultry,9.95,False,True
-97,56,Chicken w. Bean Curd,(Qt),Poultry,14.45,False,True
-98,57,Moo Goo Gai Pan,(Pt),Poultry,9.95,False,True
-99,57,Moo Goo Gai Pan,(Qt),Poultry,14.45,False,True
-100,58,Chicken w. Snow Peas,(Pt),Poultry,9.95,False,True
-101,58,Chicken w. Snow Peas,(Qt),Poultry,14.45,False,True
-102,59,Chicken w. Black Bean Sauce,(Pt),Poultry,9.95,False,True
-103,59,Chicken w. Black Bean Sauce,(Qt),Poultry,14.45,False,True
-104,60,Chicken w. Mushrooms,(Pt),Poultry,9.95,False,True
-105,60,Chicken w. Mushrooms,(Qt),Poultry,14.45,False,True
-106,62,Chicken w. Curry Sauce,(Pt),Poultry,9.95,True,True
-107,62,Chicken w. Curry Sauce,(Qt),Poultry,14.45,True,True
-108,63,Chicken w. Cashew Nuts,,Poultry,14.45,False,True
-109,64,Szechuan Chicken,,Poultry,14.45,True,True
-110,65,Chicken w. Garlic Sauce,,Poultry,14.45,True,True
-111,66,Hunan Chicken,,Poultry,14.45,True,True
-112,67,Chicken w. Mixed Vegetable,(Pt),Poultry,9.95,False,True
-113,67,Chicken w. Mixed Vegetable,(Qt),Poultry,14.45,False,True
-114,68,Hot & Spicy Chicken,,Poultry,14.45,True,True
-115,69,Kung Pao Chicken,,Poultry,14.45,True,True
-116,70,Chicken w. Broccoli,(Pt),Poultry,9.95,False,True
-117,70,Chicken w. Broccoli,(Qt),Poultry,14.45,False,True
-118,71,Chicken w. String Beans,,Poultry,14.45,False,True
-119,72,Chicken w. Eggplant w. Garlic Sc,,Poultry,14.45,True,True
-121,73A,Chicken w. Scallion,,Poultry,14.45,False,True
-122,74,Beef w. Chinese Vegetable,(Pt),Beef,10.45,False,True
-123,74,Beef w. Chinese Vegetable,(Qt),Beef,14.75,False,True
-124,75,Pepper Steak w. Onion,(Pt),Beef,10.45,False,True
-125,75,Pepper Steak w. Onion,(Qt),Beef,14.75,False,True
-126,76,Beef w. Snow Peas,(Pt),Beef,10.45,False,True
-127,76,Beef w. Snow Peas,(Qt),Beef,14.75,False,True
-128,77,Beef w. Mushrooms,(Pt),Beef,10.45,False,True
-129,77,Beef w. Mushrooms,(Qt),Beef,14.75,False,True
-130,78,Szechuan Beef,,Beef,14.75,True,True
-131,79,Hunan Beef,,Beef,14.75,True,True
-132,80,Beef w. Garlic Sauce,,Beef,14.75,True,True
-133,81,Beef w. Mixed Vegetable,(Pt),Beef,10.45,False,True
-134,81,Beef w. Mixed Vegetable,(Qt),Beef,14.75,False,True
-135,82,Hot & Spicy Beef,,Beef,14.75,True,True
-136,83,Beef w. Broccoli,(Pt),Beef,10.45,False,True
-137,83,Beef w. Broccoli,(Qt),Beef,14.75,False,True
-138,84,Beef w. Eggplant,,Beef,14.75,False,True
-139,85,Beef w. Bean Curd,,Beef,14.75,False,True
-140,86,Shrimp w. Bean Curd,(Pt),Shrimp,10.45,False,True
-141,86,Shrimp w. Bean Curd,(Qt),Shrimp,14.75,False,True
-142,87,Shrimp w. Lobster Sauce,(Pt),Shrimp,10.45,False,True
-143,87,Shrimp w. Lobster Sauce,(Qt),Shrimp,14.75,False,True
-144,88,Shrimp w. Chinese Veg,(Pt),Shrimp,10.45,False,True
-145,88,Shrimp w. Chinese Veg,(Qt),Shrimp,14.75,False,True
-146,89,Shrimp w. Snow Peas,(Pt),Shrimp,10.45,False,True
-147,89,Shrimp w. Snow Peas,(Qt),Shrimp,14.75,False,True
-148,90,Shrimp w. Curry Sauce,(Pt),Shrimp,10.45,True,True
-149,90,Shrimp w. Curry Sauce,(Qt),Shrimp,14.75,True,True
-150,91,Shrimp w. Mixed Vegetable,(Pt),Shrimp,10.45,False,True
-151,91,Shrimp w. Mixed Vegetable,(Qt),Shrimp,14.75,False,True
-152,92,Shrimp w. Garlic Sauce,,Shrimp,14.75,True,True
-153,93,Szechuan Shrimp,,Shrimp,14.75,True,True
-154,94,Hunan Shrimp,,Shrimp,14.75,True,True
-155,95,Shrimp w. Cashew Nuts,,Shrimp,14.75,False,True
-156,96,Kung Pao Shrimp,,Shrimp,14.75,True,True
-157,97,Shrimp w. Broccoli,(Pt),Shrimp,10.45,False,True
-158,97,Shrimp w. Broccoli,(Qt),Shrimp,14.75,False,True
-159,98,Shrimp w. Coconut,,Shrimp,14.75,False,True
-160,99,Scallop w. Garlic Sauce,,Shrimp,14.75,True,True
-161,100,Shrimp w. Chili Sauce,,Shrimp,14.75,True,True
-162,101,Hot & Spicy Shrimp,,Shrimp,14.75,True,True
-163,103,Roast Pork or Chicken Egg Foo Young,(Roast Pork),Egg Foo Young,11.05,False,True
-164,103,Roast Pork or Chicken Egg Foo Young,(Chicken),Egg Foo Young,11.05,False,True
-165,104,Shrimp or Beef Egg Foo Young,(Shrimp),Egg Foo Young,11.55,False,True
-166,104,Shrimp or Beef Egg Foo Young,(Beef),Egg Foo Young,11.55,False,True
-167,105,Vegetable Egg Foo Young,,Egg Foo Young,10.55,False,True
-168,106,Sweet & Sour Pork,(Pt),Sweet And Sour,8.35,False,True
-169,106,Sweet & Sour Pork,(Qt),Sweet And Sour,11.65,False,True
-170,107,Sweet & Sour Chicken,(Pt),Sweet And Sour,8.35,False,True
-171,107,Sweet & Sour Chicken,(Qt),Sweet And Sour,11.65,False,True
-172,108,Sweet & Sour Shrimp,(Pt),Sweet And Sour,8.55,False,True
-173,108,Sweet & Sour Shrimp,(Qt),Sweet And Sour,13.35,False,True
-174,109,Bean Curd Home Style,,Vegetable,10.35,False,True
-175,110,Szechuan Tofu,,Vegetable,10.35,True,True
-176,110A,Mapo Tofu,,Vegetable,10.35,True,True
-177,111,Buddhist Delight,,Vegetable,10.35,False,True
-178,112,Broccoli w. Garlic Sauce,,Vegetable,10.35,True,True
-179,113,Eggplant w. Garlic Sauce,,Vegetable,10.35,True,True
-180,114,Sauteed String Beans,,Vegetable,10.35,False,True
-181,115,Moo Shu Pork or Chicken,(Pork),Moo Shu,12.35,False,True
-182,115,Moo Shu Pork or Chicken,(Chicken),Moo Shu,12.35,False,True
-183,116,Moo Shu Beef or Shrimp,(Beef),Moo Shu,12.75,False,True
-184,116,Moo Shu Beef or Shrimp,(Shrimp),Moo Shu,12.75,False,True
-185,117,House Special Moo Shu,,Moo Shu,12.75,False,True
-186,C1,Chicken Chow Mein,,Special Combination Plates,11.95,False,True
-187,C2,Pepper Steak w. Onion,,Special Combination Plates,11.95,False,True
-188,C3,Roast Pork Egg Foo Young,,Special Combination Plates,11.95,False,True
-189,C4,Shrimp w. Lobster Sauce,,Special Combination Plates,11.95,False,True
-190,C5,Chicken w. Broccoli,,Special Combination Plates,11.95,False,True
-191,C6,Sweet & Sour Pork,,Special Combination Plates,11.95,False,True
-192,C7,Moo Goo Gai Pan,,Special Combination Plates,11.95,False,True
-193,C8,Bar-B-Q Spare Ribs,,Special Combination Plates,12.55,False,True
-194,C9,Beef w. Chinese Vegetable,,Special Combination Plates,11.95,False,True
-195,C10,Roast Pork w. Broccoli,,Special Combination Plates,11.95,False,True
-196,C11,Beef w. Broccoli,,Special Combination Plates,11.95,False,True
-197,C12,Shrimp w. Broccoli,,Special Combination Plates,11.95,False,True
-198,C13,Sweet & Sour Chicken,,Special Combination Plates,11.95,False,True
-199,C14,Chicken w. Garlic Sauce,,Special Combination Plates,11.95,True,True
-200,C15,Hot & Spicy Chicken,,Special Combination Plates,11.95,True,True
-201,C16,Sesame Chicken,,Special Combination Plates,11.95,False,True
-202,C17,General Tsos Chicken,,Special Combination Plates,11.95,True,True
-203,C18,Chicken Lo Mein,,Special Combination Plates,11.95,False,True
-204,C19,Boneless Spare Ribs,,Special Combination Plates,12.45,False,True
-205,C20,Fried Half Chicken,,Special Combination Plates,11.95,False,True
-206,S1,Happy Family,,Chefs Specialties,14.85,False,True
-207,S2,Tung Ting Shrimp,,Chefs Specialties,14.85,False,True
-208,S3,Seafood Delight,,Chefs Specialties,15.85,False,True
-209,S4,Triple Delight,,Chefs Specialties,14.85,False,True
-210,S5,Dragon & Pheonix,,Chefs Specialties,14.35,False,True
-211,S6,Beef w. Orange Flavor,,Chefs Specialties,14.85,True,True
-212,S7,Sesame Chicken,,Chefs Specialties,13.85,False,True
-213,S8,Four Seasons,,Chefs Specialties,14.35,False,True
-214,S9,Triple Delight w. Garlic Sauce,,Chefs Specialties,14.35,True,True
-215,S10,General Tsos Chicken,,Chefs Specialties,13.85,True,True
-216,S11,Shrimp & Beef Hunan Style,,Chefs Specialties,14.55,True,True
-217,S12,Chicken w. Orange Flavor,,Chefs Specialties,14.05,True,True
-218,S15,Sesame Shrimp,,Chefs Specialties,14.85,False,True
-219,D1,General Tsos Chicken: Crab Rangoons: Chicken Wings,,All Day Special,12.65,True,True
-220,D2,Sesame Chicken: B.B.Q Chicken Wings: Chicken Finger,,All Day Special,12.65,False,True
-221,D3,Boneless Ribs: Chicken Wings: Crab Rangoon,,All Day Special,12.65,False,True
-222,D4,Vegetable Lo Mein: B.B.Q Chicken Wings: Egg Roll,,All Day Special,12.65,False,True
-223,D5,General Tsos Chicken: Egg Roll: Crab Rangoon,,All Day Special,12.65,True,True
-224,D6,Chicken w. Broccoli: Crab Rangoon: B.B.Q Chicken Wings,,All Day Special,12.65,False,True
-225,D7,Beef w. Broccoli: Chicken Wings: Chicken Fingers,,All Day Special,12.65,False,True
-226,D8,Sesame Chicken: Crab Rangoon: Chicken Wings,,All Day Special,12.65,False,True
-227,D9,Vegetable Lo Mein: Crab Rangoon: Chicken Fingers,,All Day Special,12.65,False,True
-228,D10,Chicken w. Garlic Sauce: Chicken Wings: Chicken Finger,,All Day Special,12.65,True,True
-229,D11,Boneless Ribs: Teriyaki Beef: Chicken Finger,,All Day Special,12.65,False,True
-230,D12,Teriyaki Beef: Crab Rangoon: Egg Roll,,All Day Special,12.65,False,True
-231,D13,Boneless Ribs: Egg Roll: Chicken Fingers,,All Day Special,12.65,False,True
-232,D14,Teriyaki Beef: Chicken Wings: Fried Scallops,,All Day Special,12.65,False,True
-233,D15,Chicken w. Garlic Sauce: Chicken Wings: Boneless Ribs,,All Day Special,12.65,True,True
-234,D16,Boneless Ribs: Egg Roll: Chicken Wings,,All Day Special,12.65,False,True
-235,D17,Crab Rangoon: Fried Scallop: Chicken Fingers,,All Day Special,12.65,False,True
-236,D18,Chicken Finger: Chicken Teriyaki: Egg Roll,,All Day Special,12.65,False,True
-237,E1,General Tsos Chicken: Chicken Fingers,,All Day Special,10.85,True,True
-238,E2,General Tsos Chicken: Crab Rangoon,,All Day Special,10.85,True,True
-239,E3,Boneless Ribs: Chicken Wings,,All Day Special,10.85,False,True
-240,E4,Boneless Ribs: Chicken Fingers,,All Day Special,10.85,False,True
-241,E5,Boneless Ribs: Crab Rangoon,,All Day Special,10.85,False,True
-242,E6,Chicken Fingers: Crab Rangoon,,All Day Special,10.85,False,True
-243,E7,Sesame Chicken: Chicken Wings,,All Day Special,10.85,False,True
-244,E8,Chicken Wings: Chicken Fingers,,All Day Special,10.85,False,True
-245,E9,Chicken Wings: Crab Rangoon,,All Day Special,10.85,False,True
-246,E10,Crab Rangoon: Teriyaki Beef,,All Day Special,10.85,False,True
-247,H1,Steamed Mixed Vegetable,,Special Healthy Diet,10.75,False,True
-248,H2,Steamed Plain Broccoli,,Special Healthy Diet,10.75,False,True
-249,H3,Steamed Tofu w. Broccoli,,Special Healthy Diet,10.75,False,True
-250,H4,Steamed Chicken w. Broccoli,,Special Healthy Diet,13.05,False,True
-251,H5,Steamed Shrimp w. Broccoli,,Special Healthy Diet,13.55,False,True
-252,H6,Steamed Shrimp w. Mixed Vegetable,,Special Healthy Diet,13.55,False,True
-253,H7,Steamed Chicken w. Mixed Vegetable,,Special Healthy Diet,13.05,False,True
-254,H8,Steamed Tofu w. Chicken,,Special Healthy Diet,11.75,False,True
-255,O1,Fortune Cookies,(6 Per Bag),Other,1.5,False,True
-256,O2,Made Crisp Noodles,(1),Other,1.0,False,True
-257,O3,White Rice,(Sm),Other,3.0,False,True
-258,O3,White Rice,(Lg),Other,4.5,False,True
-259,A1,Fried Chicken Wings (4),[w. French Fries],American Dishes,11.45,False,True
-260,A1,Fried Chicken Wings (4),[Plain Fried Rice],American Dishes,11.45,False,True
-261,A1,Fried Chicken Wings (4),[w. Pork Fried Rice],American Dishes,11.85,False,True
-262,A1,Fried Chicken Wings (4),[w. Chicken Fried Rice],American Dishes,11.85,False,True
-263,A1,Fried Chicken Wings (4),[w. Vegetable Fried Rice],American Dishes,11.85,False,True
-264,A1,Fried Chicken Wings (4),[w. Beef Fried Rice],American Dishes,12.25,False,True
-265,A1,Fried Chicken Wings (4),[w. Shrimp Fried Rice],American Dishes,12.25,False,True
-266,A2,Fried Half Chicken,[w. French Fries],American Dishes,11.45,False,True
-267,A2,Fried Half Chicken,[w. Plain Fried Rice],American Dishes,11.45,False,True
-268,A2,Fried Half Chicken,[w. Pork Fried Rice],American Dishes,11.85,False,True
-269,A2,Fried Half Chicken,[w. Chicken Fried Rice],American Dishes,11.85,False,True
-270,A2,Fried Half Chicken,[w. Vegetable Fried Rice],American Dishes,11.85,False,True
-271,A2,Fried Half Chicken,[w. Beef Fried Rice],American Dishes,12.25,False,True
-272,A2,Fried Half Chicken,[w. Shrimp Fried Rice],American Dishes,12.25,False,True
-273,A3,Fried Scallops (10),[w. French Fries],American Dishes,10.15,False,True
-274,A3,Fried Scallops (10),[w. Plain Fried Rice],American Dishes,10.15,False,True
-275,A3,Fried Scallops (10),[w. Pork Fried Rice],American Dishes,10.55,False,True
-276,A3,Fried Scallops (10),[w. Chicken Fried Rice],American Dishes,10.55,False,True
-277,A3,Fried Scallops (10),[w. Vegetable Fried Rice],American Dishes,10.55,False,True
-278,A3,Fried Scallops (10),[w. Beef Fried Rice],American Dishes,10.75,False,True
-279,A3,Fried Scallops (10),[w. Shrimp Fried Rice],American Dishes,10.75,False,True
-280,A4,Fried Jumbo Shrimp (5),[w. French Fries],American Dishes,11.05,False,True
-281,A4,Fried Jumbo Shrimp (5),[w. Plain Fried Rice],American Dishes,11.05,False,True
-282,A4,Fried Jumbo Shrimp (5),[w. Pork Fried Rice],American Dishes,11.85,False,True
-283,A4,Fried Jumbo Shrimp (5),[w. Chicken Fried Rice],American Dishes,11.85,False,True
-284,A4,Fried Jumbo Shrimp (5),[w. Vegetable Fried Rice],American Dishes,11.85,False,True
-285,A4,Fried Jumbo Shrimp (5),[w. Beef Fried Rice],American Dishes,12.35,False,True
-286,A4,Fried Jumbo Shrimp (5),[w. Shrimp Fried Rice],American Dishes,12.35,False,True
-287,A5,Chicken Fingers,[w. French Fries],American Dishes,11.05,False,True
-288,A5,Chicken Fingers,[w. Plain Fried Rice],American Dishes,11.05,False,True
-289,A5,Chicken Fingers,[w. Pork Fried Rice],American Dishes,11.85,False,True
-290,A5,Chicken Fingers,[w. Chicken Fried Rice],American Dishes,11.85,False,True
-291,A5,Chicken Fingers,[w. Vegetable Fried Rice],American Dishes,11.85,False,True
-292,A5,Chicken Fingers,[w. Beef Fried Rice],American Dishes,12.35,False,True
-293,A5,Chicken Fingers,[w. Shrimp Fried Rice],American Dishes,12.35,False,True
-294,A6,Boneless Ribs,[w. French Fries],American Dishes,12.25,False,True
-295,A6,Boneless Ribs,[w. Plain Fried Rice],American Dishes,12.25,False,True
-296,A6,Boneless Ribs,[w. Pork Fried Rice],American Dishes,12.45,False,True
-297,A6,Boneless Ribs,[w. Chicken Fried Rice],American Dishes,12.45,False,True
-298,A6,Boneless Ribs,[w. Vegetable Fried Rice],American Dishes,12.45,False,True
-299,A6,Boneless Ribs,[w. Beef Fried Rice],American Dishes,12.85,False,True
-300,A6,Boneless Ribs,[w. Shrimp Fried Rice],American Dishes,12.85,False,True
-301,L1,Chicken or Shrimp Chow Mein,(Chicken),Lunch Special,10.25,False,True
-302,L1,Chicken or Shrimp Chow Mein,(Shrimp),Lunch Special,10.25,False,True
-303,L2,Roast Pork Egg Foo Young,,Lunch Special,10.25,False,True
-304,L3,Chicken Finger: Crab Rangoon: Fried Scallop,,Lunch Special,10.25,False,True
-305,L4,Pepper Steak w. Onion,,Lunch Special,10.25,False,True
-306,L5,Beef w. Broccoli,,Lunch Special,10.25,False,True
-307,L6,Shrimp w. Broccoli,,Lunch Special,10.25,False,True
-308,L7,Chicken w. Broccoli,,Lunch Special,10.25,False,True
-309,L8,Shrimp w. Lobster Sauce,,Lunch Special,10.25,False,True
-310,L9,Boneless Spare Ribs,,Lunch Special,10.85,False,True
-311,L10,Shrimp w. Chinese Vegetable,,Lunch Special,10.25,False,True
-312,L11,Beef or Chicken w. Mushroom,,Lunch Special,10.25,False,True
-313,L12,Roast Pork w. Chinese Vegetable,,Lunch Special,10.25,False,True
-314,L13,Moo Goo Gai Pan,,Lunch Special,10.25,False,True
-315,L14,Chicken Wing: Crab Rangoon: Fried Scallop,,Lunch Special,10.25,False,True
-316,L15,BBQ Chicken Wing: French Fries: Crab Rangoon,,Lunch Special,10.25,False,True
-317,L16,Boneless Spare Ribs: Chicken Fingers: French Fries,,Lunch Special,10.25,False,True
-318,L17,Roast Pork or Chicken Lo Mein,(Roast Pork),Lunch Special,10.25,False,True
-319,L17,Roast Pork or Chicken Lo Mein,(Chicken),Lunch Special,10.25,False,True
-320,L18,Sweet & Sour Chicken,,Lunch Special,10.25,False,True
-321,L19,Beef w. Mixed Vegetable,,Lunch Special,10.25,False,True
-322,L20,General Tsos Chicken,,Lunch Special,10.25,True,True
-323,L21,Chicken w. Garlic Sauce,,Lunch Special,10.25,True,True
-324,L22,Sesame Chicken,,Lunch Special,10.25,False,True
-325,L23,Sauteed String Beans,,Lunch Special,10.25,False,True
-326,L24,Hunan Chicken or Beef,(Chicken),Lunch Special,10.25,True,True
-327,L24,Hunan Chicken or Beef,(Beef),Lunch Special,10.25,True,True
-328,L25,Chicken or Shrimp w. Cashew Nuts,(Chicken),Lunch Special,10.25,False,True
-329,L25,Chicken or Shrimp w. Cashew Nuts,(Shrimp),Lunch Special,10.25,False,True
-330,L26,Hot & Spicy Chicken or Beef,(Chicken),Lunch Special,10.25,True,True
-331,L26,Hot & Spicy Chicken or Beef,(Beef),Lunch Special,10.25,True,True
-332,L27,Sweet & Sour Pork,,Lunch Special,10.25,False,True
-333,L28,Beef w. Eggplant,,Lunch Special,10.25,False,True
-334,L29,Mixed Vegetable,,Lunch Special,10.25,False,True
-335,L30,Shrimp w. Garlic Sauce,,Lunch Special,10.25,True,True
-336,L31,Kung Pao Chicken or Shrimp,(Chicken),Lunch Special,10.25,True,True
-337,L31,Kung Pao Chicken or Shrimp,(Shrimp),Lunch Special,10.25,True,True
+id,number,name,size,category,price,spicy,protein,available
+1,1,Pork Egg Roll,1,Appetizer,2.15,False,pork,True
+2,2,Spring Roll (Vegetable),3,Appetizer,3.45,False,,True
+3,3,Shrimp Egg Roll,1,Appetizer,2.35,False,shrimp,True
+4,4,Bar-B-Q Spare Ribs,(Sm),Appetizer,10.05,False,pork,True
+5,4,Bar-B-Q Spare Ribs,(Lg),Appetizer,17.45,False,pork,True
+6,5,Fried Wonton,10,Appetizer,5.95,False,pork,True
+7,6,Fried Jumbo Shrimp,5,Appetizer,7.35,False,shrimp,True
+8,7,BBQ Chicken Wings,(8 Halves),Appetizer,8.45,False,chicken,True
+9,8,Fried Buns,10,Appetizer,6.45,False,,True
+10,9,Crab Rangoon,(Sm 6),Appetizer,6.85,False,imitation crab meat,True
+11,9,Crab Rangoon,(Lg 10),Appetizer,9.35,False,imitation crab meat,True
+12,10,Fried or Steamed Dumpling (8),Fried,Appetizer,7.95,False,pork,True
+13,10,Fried or Steamed Dumpling (8),Steamed,Appetizer,7.95,False,pork,True
+14,11,Teriyaki Beef on Stick,5,Appetizer,10.25,False,beef,True
+15,12,Teriyaki Chicken On Stick,5,Appetizer,9.95,False,chicken,True
+16,13,Fried Chicken Wings,4,Appetizer,8.25,False,chicken,True
+17,14,Boneless Spare Ribs,(Sm),Appetizer,9.95,False,pork,True
+18,14,Boneless Spare Ribs,(Lg),Appetizer,15.95,False,pork,True
+19,15,French Fries,(Sm),Appetizer,6.15,False,,True
+20,15,French Fries,(Lg),Appetizer,7.65,False,,True
+21,16,Fried Banana,(Sm),Appetizer,5.95,False,,True
+22,16,Fried Banana,(Lg),Appetizer,8.15,False,,True
+23,17,Pu Pu Platter,(For 1),Appetizer,11.55,False,pork | shrimp | chicken | beef | imitation crab meat,True
+24,17,Pu Pu Platter,(For 2),Appetizer,20.95,False,pork | shrimp | chicken | beef | imitation crab meat,True
+25,17A,Chicken Fingers,,Appetizer,10.85,False,chicken,True
+26,17B,Scallion Pancakes,,Appetizer,6.45,False,,True
+27,18,Wonton Soup,(Pt),Soup,3.45,False,pork,True
+28,18,Wonton Soup,(Qt),Soup,5.75,False,pork,True
+29,19,Egg Drop Soup,(Pt),Soup,3.45,False,egg,True
+30,19,Egg Drop Soup,(Qt),Soup,5.75,False,egg,True
+31,20,Wonton Egg Drop Soup,(Pt),Soup,3.45,False,egg | pork,True
+32,20,Wonton Egg Drop Soup,(Qt),Soup,5.75,False,egg | pork,True
+33,21,Chicken Noodle Soup,(Pt),Soup,3.45,False,chicken,True
+34,21,Chicken Noodle Soup,(Qt),Soup,5.75,False,chicken,True
+35,21,Chicken Rice Soup,(Pt),Soup,3.45,False,chicken,True
+36,21,Chicken Rice Soup,(Qt),Soup,5.75,False,chicken,True
+37,22,Hot & Sour Soup,(Pt),Soup,3.45,True,,True
+38,22,Hot & Sour Soup,(Qt),Soup,5.75,True,,True
+39,23,Vegetable & Bean Curd Soup,(Pt),Soup,3.45,False,,True
+40,23,Vegetable & Bean Curd Soup,(Qt),Soup,5.75,False,,True
+41,24,Seafood Soup,(Qt),Soup,8.45,False,shrimp | scallop | imitation crab meat | seafood,True
+42,25,Roast Pork Chow Mein,(Pt),Chow Mein,7.35,False,pork,True
+43,25,Roast Pork Chow Mein,(Qt),Chow Mein,10.45,False,pork,True
+44,26,Chicken Chow Mein,(Pt),Chow Mein,7.35,False,chicken,True
+45,26,Chicken Chow Mein,(Qt),Chow Mein,10.45,False,chicken,True
+46,27,Beef Chow Mein,(Pt),Chow Mein,7.75,False,beef,True
+47,27,Beef Chow Mein,(Qt),Chow Mein,11.55,False,beef,True
+48,28,Shrimp Chow Mein,(Pt),Chow Mein,7.75,False,shrimp,True
+49,28,Shrimp Chow Mein,(Qt),Chow Mein,11.55,False,shrimp,True
+50,29,Vegetable Chow Mein,(Pt),Chow Mein,7.25,False,,True
+51,29,Vegetable Chow Mein,(Qt),Chow Mein,10.35,False,,True
+52,30,House Special Chow Mein,(Pt),Chow Mein,7.95,False,chicken | pork | shrimp,True
+53,30,House Special Chow Mein,(Qt),Chow Mein,11.85,False,chicken | pork | shrimp,True
+54,31,Roast Pork Fried Rice,(Pt),Fried Rice,6.85,False,pork,True
+55,31,Roast Pork Fried Rice,(Qt),Fried Rice,10.35,False,pork,True
+56,32,Chicken Fried Rice,(Pt),Fried Rice,6.85,False,chicken,True
+57,32,Chicken Fried Rice,(Qt),Fried Rice,10.35,False,chicken,True
+58,33,Vegetable Fried Rice,(Pt),Fried Rice,6.55,False,,True
+59,33,Vegetable Fried Rice,(Qt),Fried Rice,9.75,False,,True
+60,34,Beef Fried Rice,(Pt),Fried Rice,7.75,False,beef,True
+61,34,Beef Fried Rice,(Qt),Fried Rice,11.05,False,beef,True
+62,35,Shrimp Fried Rice,(Pt),Fried Rice,7.75,False,shrimp,True
+63,35,Shrimp Fried Rice,(Qt),Fried Rice,11.05,False,shrimp,True
+64,37,House Special Fried Rice,(Pt),Fried Rice,7.85,False,chicken | pork | shrimp,True
+65,37,House Special Fried Rice,(Qt),Fried Rice,11.55,False,chicken | pork | shrimp,True
+66,38,Vegetable Lo Mein,(Pt),Lo Mein,7.85,False,,True
+67,38,Vegetable Lo Mein,(Qt),Lo Mein,10.85,False,,True
+68,39,Roast Pork Lo Mein,(Pt),Lo Mein,8.05,False,pork,True
+69,39,Roast Pork Lo Mein,(Qt),Lo Mein,11.25,False,pork,True
+70,40,Chicken Lo Mein,(Pt),Lo Mein,8.05,False,chicken,True
+71,40,Chicken Lo Mein,(Qt),Lo Mein,11.25,False,chicken,True
+72,41,Beef Lo Mein,(Pt),Lo Mein,8.25,False,beef,True
+73,41,Beef Lo Mein,(Qt),Lo Mein,11.55,False,beef,True
+74,42,Shrimp Lo Mein,(Pt),Lo Mein,8.25,False,shrimp,True
+75,42,Shrimp Lo Mein,(Qt),Lo Mein,11.55,False,shrimp,True
+76,44,House Special Lo Mein,(Pt),Lo Mein,8.55,False,chicken | pork | shrimp,True
+77,44,House Special Lo Mein,(Qt),Lo Mein,12.25,False,chicken | pork | shrimp,True
+78,45,Chicken or Pork Chow Mei Fun,(Chicken),Mei Fun,11.05,False,chicken,True
+79,45,Chicken or Pork Chow Mei Fun,(Pork),Mei Fun,11.05,False,pork,True
+80,46,Beef or Shrimp Chow Mei Fun,(Beef),Mei Fun,11.05,False,beef,True
+81,46,Beef or Shrimp Chow Mei Fun,(Shrimp),Mei Fun,11.05,False,shrimp,True
+82,47,House Special Chow Mei Fun,,Mei Fun,11.55,False,chicken | pork | shrimp,True
+83,48,Singapore Chow Mei Fun,,Mei Fun,11.55,False,chicken | pork | shrimp,True
+84,49,Roast Pork w. Chinese Veg,(Pt),Pork,9.35,False,pork,True
+85,49,Roast Pork w. Chinese Veg,(Qt),Pork,12.95,False,pork,True
+86,50,Pork w. Snow Peas,(Pt),Pork,9.35,False,pork,True
+87,50,Pork w. Snow Peas,(Qt),Pork,12.95,False,pork,True
+88,51,Pork w. Mushrooms,(Pt),Pork,9.35,False,pork,True
+89,51,Pork w. Mushrooms,(Qt),Pork,12.95,False,pork,True
+90,52,Pork w. Broccoli,(Pt),Pork,9.35,False,pork,True
+91,52,Pork w. Broccoli,(Qt),Pork,12.95,False,pork,True
+92,53,Pork w. Garlic Sauce,,Pork,12.95,True,pork,True
+93,54,Hunan Pork,,Pork,12.95,True,pork,True
+94,55,Pork w. Mixed Vegetable,(Pt),Pork,9.35,False,pork,True
+95,55,Pork w. Mixed Vegetable,(Qt),Pork,12.95,False,pork,True
+96,56,Chicken w. Bean Curd,(Pt),Poultry,9.95,False,chicken,True
+97,56,Chicken w. Bean Curd,(Qt),Poultry,14.45,False,chicken,True
+98,57,Moo Goo Gai Pan,(Pt),Poultry,9.95,False,chicken,True
+99,57,Moo Goo Gai Pan,(Qt),Poultry,14.45,False,chicken,True
+100,58,Chicken w. Snow Peas,(Pt),Poultry,9.95,False,chicken,True
+101,58,Chicken w. Snow Peas,(Qt),Poultry,14.45,False,chicken,True
+102,59,Chicken w. Black Bean Sauce,(Pt),Poultry,9.95,False,chicken,True
+103,59,Chicken w. Black Bean Sauce,(Qt),Poultry,14.45,False,chicken,True
+104,60,Chicken w. Mushrooms,(Pt),Poultry,9.95,False,chicken,True
+105,60,Chicken w. Mushrooms,(Qt),Poultry,14.45,False,chicken,True
+106,62,Chicken w. Curry Sauce,(Pt),Poultry,9.95,True,chicken,True
+107,62,Chicken w. Curry Sauce,(Qt),Poultry,14.45,True,chicken,True
+108,63,Chicken w. Cashew Nuts,,Poultry,14.45,False,chicken,True
+109,64,Szechuan Chicken,,Poultry,14.45,True,chicken,True
+110,65,Chicken w. Garlic Sauce,,Poultry,14.45,True,chicken,True
+111,66,Hunan Chicken,,Poultry,14.45,True,chicken,True
+112,67,Chicken w. Mixed Vegetable,(Pt),Poultry,9.95,False,chicken,True
+113,67,Chicken w. Mixed Vegetable,(Qt),Poultry,14.45,False,chicken,True
+114,68,Hot & Spicy Chicken,,Poultry,14.45,True,chicken,True
+115,69,Kung Pao Chicken,,Poultry,14.45,True,chicken,True
+116,70,Chicken w. Broccoli,(Pt),Poultry,9.95,False,chicken,True
+117,70,Chicken w. Broccoli,(Qt),Poultry,14.45,False,chicken,True
+118,71,Chicken w. String Beans,,Poultry,14.45,False,chicken,True
+119,72,Chicken w. Eggplant w. Garlic Sc,,Poultry,14.45,True,chicken,True
+120,73A,Chicken w. Scallion,,Poultry,14.45,False,chicken,True
+121,74,Beef w. Chinese Vegetable,(Pt),Beef,10.45,False,beef,True
+122,74,Beef w. Chinese Vegetable,(Qt),Beef,14.75,False,beef,True
+123,75,Pepper Steak w. Onion,(Pt),Beef,10.45,False,beef,True
+124,75,Pepper Steak w. Onion,(Qt),Beef,14.75,False,beef,True
+125,76,Beef w. Snow Peas,(Pt),Beef,10.45,False,beef,True
+126,76,Beef w. Snow Peas,(Qt),Beef,14.75,False,beef,True
+127,77,Beef w. Mushrooms,(Pt),Beef,10.45,False,beef,True
+128,77,Beef w. Mushrooms,(Qt),Beef,14.75,False,beef,True
+129,78,Szechuan Beef,,Beef,14.75,True,beef,True
+130,79,Hunan Beef,,Beef,14.75,True,beef,True
+131,80,Beef w. Garlic Sauce,,Beef,14.75,True,beef,True
+132,81,Beef w. Mixed Vegetable,(Pt),Beef,10.45,False,beef,True
+133,81,Beef w. Mixed Vegetable,(Qt),Beef,14.75,False,beef,True
+134,82,Hot & Spicy Beef,,Beef,14.75,True,beef,True
+135,83,Beef w. Broccoli,(Pt),Beef,10.45,False,beef,True
+136,83,Beef w. Broccoli,(Qt),Beef,14.75,False,beef,True
+137,84,Beef w. Eggplant,,Beef,14.75,False,beef,True
+138,85,Beef w. Bean Curd,,Beef,14.75,False,beef,True
+139,86,Shrimp w. Bean Curd,(Pt),Shrimp,10.45,False,shrimp,True
+140,86,Shrimp w. Bean Curd,(Qt),Shrimp,14.75,False,shrimp,True
+141,87,Shrimp w. Lobster Sauce,(Pt),Shrimp,10.45,False,shrimp,True
+142,87,Shrimp w. Lobster Sauce,(Qt),Shrimp,14.75,False,shrimp,True
+143,88,Shrimp w. Chinese Veg,(Pt),Shrimp,10.45,False,shrimp,True
+144,88,Shrimp w. Chinese Veg,(Qt),Shrimp,14.75,False,shrimp,True
+145,89,Shrimp w. Snow Peas,(Pt),Shrimp,10.45,False,shrimp,True
+146,89,Shrimp w. Snow Peas,(Qt),Shrimp,14.75,False,shrimp,True
+147,90,Shrimp w. Curry Sauce,(Pt),Shrimp,10.45,True,shrimp,True
+148,90,Shrimp w. Curry Sauce,(Qt),Shrimp,14.75,True,shrimp,True
+149,91,Shrimp w. Mixed Vegetable,(Pt),Shrimp,10.45,False,shrimp,True
+150,91,Shrimp w. Mixed Vegetable,(Qt),Shrimp,14.75,False,shrimp,True
+151,92,Shrimp w. Garlic Sauce,,Shrimp,14.75,True,shrimp,True
+152,93,Szechuan Shrimp,,Shrimp,14.75,True,shrimp,True
+153,94,Hunan Shrimp,,Shrimp,14.75,True,shrimp,True
+154,95,Shrimp w. Cashew Nuts,,Shrimp,14.75,False,shrimp,True
+155,96,Kung Pao Shrimp,,Shrimp,14.75,True,shrimp,True
+156,97,Shrimp w. Broccoli,(Pt),Shrimp,10.45,False,shrimp,True
+157,97,Shrimp w. Broccoli,(Qt),Shrimp,14.75,False,shrimp,True
+158,98,Shrimp w. Coconut,,Shrimp,14.75,False,shrimp,True
+159,99,Scallop w. Garlic Sauce,,Shrimp,14.75,True,shrimp,True
+160,100,Shrimp w. Chili Sauce,,Shrimp,14.75,True,shrimp,True
+161,101,Hot & Spicy Shrimp,,Shrimp,14.75,True,shrimp,True
+162,103,Roast Pork or Chicken Egg Foo Young,(Roast Pork),Egg Foo Young,11.05,False,pork,True
+163,103,Roast Pork or Chicken Egg Foo Young,(Chicken),Egg Foo Young,11.05,False,chicken,True
+164,104,Shrimp or Beef Egg Foo Young,(Shrimp),Egg Foo Young,11.55,False,shrimp,True
+165,104,Shrimp or Beef Egg Foo Young,(Beef),Egg Foo Young,11.55,False,beef,True
+166,105,Vegetable Egg Foo Young,,Egg Foo Young,10.55,False,,True
+167,106,Sweet & Sour Pork,(Pt),Sweet And Sour,8.35,False,pork,True
+168,106,Sweet & Sour Pork,(Qt),Sweet And Sour,11.65,False,pork,True
+169,107,Sweet & Sour Chicken,(Pt),Sweet And Sour,8.35,False,chicken,True
+170,107,Sweet & Sour Chicken,(Qt),Sweet And Sour,11.65,False,chicken,True
+171,108,Sweet & Sour Shrimp,(Pt),Sweet And Sour,8.55,False,shrimp,True
+172,108,Sweet & Sour Shrimp,(Qt),Sweet And Sour,13.35,False,shrimp,True
+173,109,Bean Curd Home Style,,Vegetable,10.35,False,,True
+174,110,Szechuan Tofu,,Vegetable,10.35,True,,True
+175,110A,Mapo Tofu,,Vegetable,10.35,True,pork,True
+176,111,Buddhist Delight,,Vegetable,10.35,False,,True
+177,112,Broccoli w. Garlic Sauce,,Vegetable,10.35,True,,True
+178,113,Eggplant w. Garlic Sauce,,Vegetable,10.35,True,,True
+179,114,Sauteed String Beans,,Vegetable,10.35,False,,True
+180,115,Moo Shu Pork or Chicken,(Pork),Moo Shu,12.35,False,pork,True
+181,115,Moo Shu Pork or Chicken,(Chicken),Moo Shu,12.35,False,chicken,True
+182,116,Moo Shu Beef or Shrimp,(Beef),Moo Shu,12.75,False,beef,True
+183,116,Moo Shu Beef or Shrimp,(Shrimp),Moo Shu,12.75,False,shrimp,True
+184,117,House Special Moo Shu,,Moo Shu,12.75,False,chicken | pork | shrimp,True
+185,C1,Chicken Chow Mein,,Special Combination Plates,11.95,False,chicken,True
+186,C2,Pepper Steak w. Onion,,Special Combination Plates,11.95,False,beef,True
+187,C3,Roast Pork Egg Foo Young,,Special Combination Plates,11.95,False,pork,True
+188,C4,Shrimp w. Lobster Sauce,,Special Combination Plates,11.95,False,shrimp,True
+189,C5,Chicken w. Broccoli,,Special Combination Plates,11.95,False,chicken,True
+190,C6,Sweet & Sour Pork,,Special Combination Plates,11.95,False,pork,True
+191,C7,Moo Goo Gai Pan,,Special Combination Plates,11.95,False,chicken,True
+192,C8,Bar-B-Q Spare Ribs,,Special Combination Plates,12.55,False,pork,True
+193,C9,Beef w. Chinese Vegetable,,Special Combination Plates,11.95,False,beef,True
+194,C10,Roast Pork w. Broccoli,,Special Combination Plates,11.95,False,pork,True
+195,C11,Beef w. Broccoli,,Special Combination Plates,11.95,False,beef,True
+196,C12,Shrimp w. Broccoli,,Special Combination Plates,11.95,False,shrimp,True
+197,C13,Sweet & Sour Chicken,,Special Combination Plates,11.95,False,chicken,True
+198,C14,Chicken w. Garlic Sauce,,Special Combination Plates,11.95,True,chicken,True
+199,C15,Hot & Spicy Chicken,,Special Combination Plates,11.95,True,chicken,True
+200,C16,Sesame Chicken,,Special Combination Plates,11.95,False,chicken,True
+201,C17,General Tsos Chicken,,Special Combination Plates,11.95,True,chicken,True
+202,C18,Chicken Lo Mein,,Special Combination Plates,11.95,False,chicken,True
+203,C19,Boneless Spare Ribs,,Special Combination Plates,12.45,False,pork,True
+204,C20,Fried Half Chicken,,Special Combination Plates,11.95,False,chicken,True
+205,S1,Happy Family,,Chefs Specialties,14.85,False,chicken | pork | shrimp | beef | lobster,True
+206,S2,Tung Ting Shrimp,,Chefs Specialties,14.85,False,shrimp,True
+207,S3,Seafood Delight,,Chefs Specialties,15.85,False,shrimp | scallop | imitation crab meat | seafood,True
+208,S4,Triple Delight,,Chefs Specialties,14.85,False,chicken | beef | shrimp,True
+209,S5,Dragon & Pheonix,,Chefs Specialties,14.35,False,chicken | shrimp,True
+210,S6,Beef w. Orange Flavor,,Chefs Specialties,14.85,True,beef,True
+211,S7,Sesame Chicken,,Chefs Specialties,13.85,False,chicken,True
+212,S8,Four Seasons,,Chefs Specialties,14.35,False,chicken | beef | shrimp | pork,True
+213,S9,Triple Delight w. Garlic Sauce,,Chefs Specialties,14.35,True,chicken | beef | shrimp,True
+214,S10,General Tsos Chicken,,Chefs Specialties,13.85,True,chicken,True
+215,S11,Shrimp & Beef Hunan Style,,Chefs Specialties,14.55,True,shrimp | beef,True
+216,S12,Chicken w. Orange Flavor,,Chefs Specialties,14.05,True,chicken,True
+217,S15,Sesame Shrimp,,Chefs Specialties,14.85,False,shrimp,True
+218,D1,General Tsos Chicken: Crab Rangoons: Chicken Wings,,All Day Special,12.65,True,chicken | imitation crab meat,True
+219,D2,Sesame Chicken: B.B.Q Chicken Wings: Chicken Finger,,All Day Special,12.65,False,chicken,True
+220,D3,Boneless Ribs: Chicken Wings: Crab Rangoon,,All Day Special,12.65,False,chicken | imitation crab meat | pork,True
+221,D4,Vegetable Lo Mein: B.B.Q Chicken Wings: Egg Roll,,All Day Special,12.65,False,chicken | pork,True
+222,D5,General Tsos Chicken: Egg Roll: Crab Rangoon,,All Day Special,12.65,True,chicken | imitation crab meat | pork,True
+223,D6,Chicken w. Broccoli: Crab Rangoon: B.B.Q Chicken Wings,,All Day Special,12.65,False,chicken | imitation crab meat,True
+224,D7,Beef w. Broccoli: Chicken Wings: Chicken Fingers,,All Day Special,12.65,False,beef | chicken,True
+225,D8,Sesame Chicken: Crab Rangoon: Chicken Wings,,All Day Special,12.65,False,chicken | imitation crab meat,True
+226,D9,Vegetable Lo Mein: Crab Rangoon: Chicken Fingers,,All Day Special,12.65,False,chicken | imitation crab meat,True
+227,D10,Chicken w. Garlic Sauce: Chicken Wings: Chicken Finger,,All Day Special,12.65,True,chicken,True
+228,D11,Boneless Ribs: Teriyaki Beef: Chicken Finger,,All Day Special,12.65,False,pork | beef | chicken,True
+229,D12,Teriyaki Beef: Crab Rangoon: Egg Roll,,All Day Special,12.65,False,beef | imitation crab meat | pork,True
+230,D13,Boneless Ribs: Egg Roll: Chicken Fingers,,All Day Special,12.65,False,pork | chicken,True
+231,D14,Teriyaki Beef: Chicken Wings: Fried Scallops,,All Day Special,12.65,False,beef | chicken | seafood,True
+232,D15,Chicken w. Garlic Sauce: Chicken Wings: Boneless Ribs,,All Day Special,12.65,True,chicken | pork,True
+233,D16,Boneless Ribs: Egg Roll: Chicken Wings,,All Day Special,12.65,False,pork | chicken,True
+234,D17,Crab Rangoon: Fried Scallop: Chicken Fingers,,All Day Special,12.65,False,imitation crab meat | seafood | chicken,True
+235,D18,Chicken Finger: Chicken Teriyaki: Egg Roll,,All Day Special,12.65,False,chicken | pork,True
+236,E1,General Tsos Chicken: Chicken Fingers,,All Day Special,10.85,True,chicken,True
+237,E2,General Tsos Chicken: Crab Rangoon,,All Day Special,10.85,True,chicken | imitation crab meat,True
+238,E3,Boneless Ribs: Chicken Wings,,All Day Special,10.85,False,pork | chicken,True
+239,E4,Boneless Ribs: Chicken Fingers,,All Day Special,10.85,False,pork | chicken,True
+240,E5,Boneless Ribs: Crab Rangoon,,All Day Special,10.85,False,pork | imitation crab meat,True
+241,E6,Chicken Fingers: Crab Rangoon,,All Day Special,10.85,False,chicken | imitation crab meat,True
+242,E7,Sesame Chicken: Chicken Wings,,All Day Special,10.85,False,chicken,True
+243,E8,Chicken Wings: Chicken Fingers,,All Day Special,10.85,False,chicken,True
+244,E9,Chicken Wings: Crab Rangoon,,All Day Special,10.85,False,chicken | imitation crab meat,True
+245,E10,Crab Rangoon: Teriyaki Beef,,All Day Special,10.85,False,imitation crab meat | beef,True
+246,H1,Steamed Mixed Vegetable,,Special Healthy Diet,10.75,False,,True
+247,H2,Steamed Plain Broccoli,,Special Healthy Diet,10.75,False,,True
+248,H3,Steamed Tofu w. Broccoli,,Special Healthy Diet,10.75,False,,True
+249,H4,Steamed Chicken w. Broccoli,,Special Healthy Diet,13.05,False,chicken,True
+250,H5,Steamed Shrimp w. Broccoli,,Special Healthy Diet,13.55,False,shrimp,True
+251,H6,Steamed Shrimp w. Mixed Vegetable,,Special Healthy Diet,13.55,False,shrimp,True
+252,H7,Steamed Chicken w. Mixed Vegetable,,Special Healthy Diet,13.05,False,chicken,True
+253,H8,Steamed Tofu w. Chicken,,Special Healthy Diet,11.75,False,,True
+254,O1,Fortune Cookies,(6 Per Bag),Other,1.5,False,,True
+255,O2,Made Crisp Noodles,-1,Other,1.0,False,,True
+256,O3,White Rice,(Sm),Other,3.0,False,,True
+257,O3,White Rice,(Lg),Other,4.5,False,,True
+258,A1,Fried Chicken Wings (4),[w. French Fries],American Dishes,11.45,False,chicken,True
+259,A1,Fried Chicken Wings (4),[Plain Fried Rice],American Dishes,11.45,False,chicken,True
+260,A1,Fried Chicken Wings (4),[w. Pork Fried Rice],American Dishes,11.85,False,chicken,True
+261,A1,Fried Chicken Wings (4),[w. Chicken Fried Rice],American Dishes,11.85,False,chicken,True
+262,A1,Fried Chicken Wings (4),[w. Vegetable Fried Rice],American Dishes,11.85,False,chicken,True
+263,A1,Fried Chicken Wings (4),[w. Beef Fried Rice],American Dishes,12.25,False,chicken,True
+264,A1,Fried Chicken Wings (4),[w. Shrimp Fried Rice],American Dishes,12.25,False,chicken,True
+265,A2,Fried Half Chicken,[w. French Fries],American Dishes,11.45,False,chicken,True
+266,A2,Fried Half Chicken,[w. Plain Fried Rice],American Dishes,11.45,False,chicken,True
+267,A2,Fried Half Chicken,[w. Pork Fried Rice],American Dishes,11.85,False,chicken,True
+268,A2,Fried Half Chicken,[w. Chicken Fried Rice],American Dishes,11.85,False,chicken,True
+269,A2,Fried Half Chicken,[w. Vegetable Fried Rice],American Dishes,11.85,False,chicken,True
+270,A2,Fried Half Chicken,[w. Beef Fried Rice],American Dishes,12.25,False,chicken,True
+271,A2,Fried Half Chicken,[w. Shrimp Fried Rice],American Dishes,12.25,False,chicken,True
+272,A3,Fried Scallops (10),[w. French Fries],American Dishes,10.15,False,scallop,True
+273,A3,Fried Scallops (10),[w. Plain Fried Rice],American Dishes,10.15,False,scallop,True
+274,A3,Fried Scallops (10),[w. Pork Fried Rice],American Dishes,10.55,False,scallop,True
+275,A3,Fried Scallops (10),[w. Chicken Fried Rice],American Dishes,10.55,False,scallop,True
+276,A3,Fried Scallops (10),[w. Vegetable Fried Rice],American Dishes,10.55,False,scallop,True
+277,A3,Fried Scallops (10),[w. Beef Fried Rice],American Dishes,10.75,False,scallop,True
+278,A3,Fried Scallops (10),[w. Shrimp Fried Rice],American Dishes,10.75,False,scallop,True
+279,A4,Fried Jumbo Shrimp (5),[w. French Fries],American Dishes,11.05,False,shrimp,True
+280,A4,Fried Jumbo Shrimp (5),[w. Plain Fried Rice],American Dishes,11.05,False,shrimp,True
+281,A4,Fried Jumbo Shrimp (5),[w. Pork Fried Rice],American Dishes,11.85,False,shrimp,True
+282,A4,Fried Jumbo Shrimp (5),[w. Chicken Fried Rice],American Dishes,11.85,False,shrimp,True
+283,A4,Fried Jumbo Shrimp (5),[w. Vegetable Fried Rice],American Dishes,11.85,False,shrimp,True
+284,A4,Fried Jumbo Shrimp (5),[w. Beef Fried Rice],American Dishes,12.35,False,shrimp,True
+285,A4,Fried Jumbo Shrimp (5),[w. Shrimp Fried Rice],American Dishes,12.35,False,shrimp,True
+286,A5,Chicken Fingers,[w. French Fries],American Dishes,11.05,False,chicken,True
+287,A5,Chicken Fingers,[w. Plain Fried Rice],American Dishes,11.05,False,chicken,True
+288,A5,Chicken Fingers,[w. Pork Fried Rice],American Dishes,11.85,False,chicken,True
+289,A5,Chicken Fingers,[w. Chicken Fried Rice],American Dishes,11.85,False,chicken,True
+290,A5,Chicken Fingers,[w. Vegetable Fried Rice],American Dishes,11.85,False,chicken,True
+291,A5,Chicken Fingers,[w. Beef Fried Rice],American Dishes,12.35,False,chicken,True
+292,A5,Chicken Fingers,[w. Shrimp Fried Rice],American Dishes,12.35,False,chicken,True
+293,A6,Boneless Ribs,[w. French Fries],American Dishes,12.25,False,pork,True
+294,A6,Boneless Ribs,[w. Plain Fried Rice],American Dishes,12.25,False,pork,True
+295,A6,Boneless Ribs,[w. Pork Fried Rice],American Dishes,12.45,False,pork,True
+296,A6,Boneless Ribs,[w. Chicken Fried Rice],American Dishes,12.45,False,pork,True
+297,A6,Boneless Ribs,[w. Vegetable Fried Rice],American Dishes,12.45,False,pork,True
+298,A6,Boneless Ribs,[w. Beef Fried Rice],American Dishes,12.85,False,pork,True
+299,A6,Boneless Ribs,[w. Shrimp Fried Rice],American Dishes,12.85,False,pork,True
+300,L1,Chicken or Shrimp Chow Mein,(Chicken),Lunch Special,10.25,False,chicken,True
+301,L1,Chicken or Shrimp Chow Mein,(Shrimp),Lunch Special,10.25,False,shrimp,True
+302,L2,Roast Pork Egg Foo Young,,Lunch Special,10.25,False,pork,True
+303,L3,Chicken Finger: Crab Rangoon: Fried Scallop,,Lunch Special,10.25,False,chicken | imitation crab meat | seafood,True
+304,L4,Pepper Steak w. Onion,,Lunch Special,10.25,False,beef,True
+305,L5,Beef w. Broccoli,,Lunch Special,10.25,False,beef,True
+306,L6,Shrimp w. Broccoli,,Lunch Special,10.25,False,shrimp,True
+307,L7,Chicken w. Broccoli,,Lunch Special,10.25,False,chicken,True
+308,L8,Shrimp w. Lobster Sauce,,Lunch Special,10.25,False,shrimp,True
+309,L9,Boneless Spare Ribs,,Lunch Special,10.85,False,pork,True
+310,L10,Shrimp w. Chinese Vegetable,,Lunch Special,10.25,False,shrimp,True
+311,L11,Beef or Chicken w. Mushroom,(Beef),Lunch Special,10.25,False,beef,True
+312,L11,Beef or Chicken w. Mushroom,(Chicken),Lunch Special,10.25,False,chicken,True
+313,L12,Roast Pork w. Chinese Vegetable,,Lunch Special,10.25,False,pork,True
+314,L13,Moo Goo Gai Pan,,Lunch Special,10.25,False,chicken,True
+315,L14,Chicken Wing: Crab Rangoon: Fried Scallop,,Lunch Special,10.25,False,chicken | imitation crab meat | seafood,True
+316,L15,BBQ Chicken Wing: French Fries: Crab Rangoon,,Lunch Special,10.25,False,chicken | imitation crab meat,True
+317,L16,Boneless Spare Ribs: Chicken Fingers: French Fries,,Lunch Special,10.25,False,pork | chicken,True
+318,L17,Roast Pork or Chicken Lo Mein,(Roast Pork),Lunch Special,10.25,False,pork,True
+319,L17,Roast Pork or Chicken Lo Mein,(Chicken),Lunch Special,10.25,False,chicken,True
+320,L18,Sweet & Sour Chicken,,Lunch Special,10.25,False,chicken,True
+321,L19,Beef w. Mixed Vegetable,,Lunch Special,10.25,False,beef,True
+322,L20,General Tsos Chicken,,Lunch Special,10.25,True,chicken,True
+323,L21,Chicken w. Garlic Sauce,,Lunch Special,10.25,True,chicken,True
+324,L22,Sesame Chicken,,Lunch Special,10.25,False,chicken,True
+325,L23,Sauteed String Beans,,Lunch Special,10.25,False,,True
+326,L24,Hunan Chicken or Beef,(Chicken),Lunch Special,10.25,True,chicken,True
+327,L24,Hunan Chicken or Beef,(Beef),Lunch Special,10.25,True,beef,True
+328,L25,Chicken or Shrimp w. Cashew Nuts,(Chicken),Lunch Special,10.25,False,chicken,True
+329,L25,Chicken or Shrimp w. Cashew Nuts,(Shrimp),Lunch Special,10.25,False,shrimp,True
+330,L26,Hot & Spicy Chicken or Beef,(Chicken),Lunch Special,10.25,True,chicken,True
+331,L26,Hot & Spicy Chicken or Beef,(Beef),Lunch Special,10.25,True,beef,True
+332,L27,Sweet & Sour Pork,,Lunch Special,10.25,False,pork,True
+333,L28,Beef w. Eggplant,,Lunch Special,10.25,False,beef,True
+334,L29,Mixed Vegetable,,Lunch Special,10.25,False,,True
+335,L30,Shrimp w. Garlic Sauce,,Lunch Special,10.25,True,shrimp,True
+336,L31,Kung Pao Chicken or Shrimp,(Chicken),Lunch Special,10.25,True,chicken,True
+337,L31,Kung Pao Chicken or Shrimp,(Shrimp),Lunch Special,10.25,True,shrimp,True

@@ -67,6 +67,21 @@ def group_menu_items(
             key=lambda item: str(item.get("id") or "")
         )
 
+        proteins: set[str] = set()
+
+        for variant in variants:
+            current_protein = variant.get("protein")
+
+            if not current_protein:
+                continue
+
+            for protein in str(current_protein).split("|"):
+                normalized = protein.strip().lower()
+
+                if normalized:
+                    proteins.add(normalized)
+
+
         items.append(
             {
                 "number": number,
@@ -78,6 +93,7 @@ def group_menu_items(
                 "available": any(
                     bool(variant.get("available")) for variant in variants
                 ),
+                "proteins": sorted(proteins),
                 "sizes": [
                     {
                         "id": variant.get("id"),
@@ -105,10 +121,18 @@ def item_to_text(item: dict) -> str:
     # size = item.get("size")
     spicy = "Yes" if item.get("spicy") else "No"
 
+    proteins = item.get("proteins", [])
+
+    protein_text = (
+        ", ".join(proteins)
+        if proteins else "None"
+    )
+
     parts = [
         f"Menu number: {item.get('number')}",
         f"Name: {item.get('name')}",
         f"Category: {item.get('category')}",
+        f"Proteins: {protein_text}",
         f"Spicy: {spicy}",
         "Available sizes and prices:"
     ]
@@ -117,14 +141,23 @@ def item_to_text(item: dict) -> str:
 
         size = variant.get("size")
         price = variant.get("price")
+        protein = variant.get("protein")
+
+        variant_text = ""
 
         if size:
-            parts.append(f"- {size}: ${price:.2f}")
+            variant_text = (f"- {size}: ${price:.2f}")
 
         else:
-            parts.append(f"- Price: ${price:.2f}")
+            variant_text = (f"- Price: ${price:.2f}")
+
+        if protein:
+            variant_text += f" | Protein: {protein}"
+
+        parts.append(variant_text)
 
     return "\n".join(parts)
+
 
 CATEGORY_RULES = {
     "Chef's Specialties": (
@@ -192,10 +225,14 @@ def item_to_metadata(item: dict[str, Any]) -> dict[str, Any]:
         for variant in item.get("sizes", []) if variant.get("price") is not None
     ]
 
+    proteins = item.get("proteins", [])
+    proteins_text = "|".join(proteins)
+
     return {
         "number": str(item.get("number") or ""),
         "name": str(item.get("name") or ""),
         "category": str(item.get("category") or ""),
+        "proteins": proteins_text,
         "spicy": bool(item.get("spicy", False)),
         "available": bool(item.get("available", True)),
         "min_price": min(prices) if prices else 0.0,

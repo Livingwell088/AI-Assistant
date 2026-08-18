@@ -1159,42 +1159,83 @@ class MingHouseAssistant:
         name = self.normalize_menu_name(str(metadata.get("name", "")))
 
         category = self.normalize_category(str(metadata.get("category", ""))).strip().lower()
+        normalized_category = category.strip().lower() if category else ""
 
-        text = str(result.get("text", "")).lower()
+        
 
-        options = [
-            line.strip()
-            for line in text.splitlines()
-            if line.strip().startswith("-")
-        ]
+        
 
         for exclusion in exclusions:
             normalized = exclusion.strip().lower()
             normalized_name = self.normalize_menu_name(exclusion)
 
-            if normalized == category:
+            if normalized == self.normalize_category:
                 return False
 
             # If name has the exclusion
             if normalized_name in name:
-
-                # Number of options that should be excluded
-                invalid = sum(normalized in option for option in options)
-
-
+                text = str(result.get("text", "")).lower()
+                options = [
+                            line.strip()
+                            for line in text.splitlines()
+                            if line.strip().startswith("-")
+                        ]
                 if not options:
                     return False
+                
+                # If there are variants WITHOUT the exclusion,
+                # keep the result for variant filtering.
+                valid_options = [
+                    option
+                    for option in options
+                    if normalized not in option
+                ]
 
-                if invalid == len(options):
+                if not valid_options:
                     return False
 
-                if invalid == 0:
-                    return False
-
-                return True
 
 
         return True
+
+    def filter_excluded_options(
+        self,
+        result: dict,
+        exclusions: list[str],
+    ) -> dict:
+        """Remove individual size/option lines that conflict with exclusions."""
+
+        if not exclusions:
+            return result
+
+        excluded = [
+            exclusion.strip().lower()
+            for exclusion in exclusions
+        ]
+
+        lines = str(result.get("text", "")).splitlines()
+
+        filtered_lines = []
+
+        for line in lines:
+
+            stripped = line.strip()
+
+            if stripped.startswith("-"):
+                normalized_line = stripped.lower()
+
+                if any(
+                    exclusion in normalized_line
+                    for exclusion in excluded
+                ):
+                    continue
+
+            filtered_lines.append(line)
+
+        updated = result.copy()
+        updated["text"] = "\n".join(filtered_lines)
+
+        return updated
 
 
     def apply_menu_constraints(self, results: list[dict], constraints: MenuConstraints) -> list[dict]:
@@ -1216,6 +1257,8 @@ class MingHouseAssistant:
             if not self.matches_exclusions(result, constraints.exclude):
                 continue
 
+            result = self.filter_excluded_options(result, constraints.exclude)
+            
             filtered_results.append(result)
 
         # size or option

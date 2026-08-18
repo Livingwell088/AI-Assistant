@@ -6,10 +6,20 @@ import pandas as pd
 MENU_FILE_PATH = Path("data/menu/menu.csv")
 MENU_JSON = Path("data/menu/menu.json")
 
-REQUIRED_COLUMNS = {
-    'Id', 'Number', 'Name', 'Size', 'Category', 'Price', 'Spicy'
-}
+# REQUIRED_COLUMNS = {
+#     'Id', 'Number', 'Name', 'Size', 'Category', 'Price', 'Spicy', 'Protein'
+# }
 
+REQUIRED_COLUMNS = {
+    "id",
+    "number",
+    "name",
+    "size",
+    "category",
+    "price",
+    "spicy",
+    "protein",
+}
 
 def load_menu() -> pd.DataFrame:
     """Load and validate the Ming House menu csv"""
@@ -19,8 +29,10 @@ def load_menu() -> pd.DataFrame:
 
     menu = pd.read_csv(
         MENU_FILE_PATH,
-
     )
+
+    print("Loaded columns:", menu.columns.tolist())
+    print(menu.head())
 
     missing_columns = REQUIRED_COLUMNS - set(menu.columns)
 
@@ -54,11 +66,12 @@ def clean_menu(menu: pd.DataFrame) -> pd.DataFrame:
              'Size': "size", 
              'Category': "category", 
              'Price': "price", 
-             'Spicy': "spicy"
+             'Spicy': "spicy",
+             "Protein": "protein"
         }
     )
 
-    for column in ["number", "name", "size", "category"]:
+    for column in ["number", "name", "size", "category", "protein"]:
         cleaned[column] = clean_text_column(cleaned[column])
 
     cleaned["price"] = pd.to_numeric(
@@ -83,6 +96,7 @@ def clean_menu(menu: pd.DataFrame) -> pd.DataFrame:
             "category",
             "price",
             "spicy",
+            "protein",
             "available"]
     ]
 
@@ -98,7 +112,7 @@ def validate_menu(menu: pd.DataFrame) -> None:
     if not duplicate_ids.empty:
         errors.append(
             f"Duplicate Ids found: "
-            f"{duplicate_ids["id"].unique().tolist()}"
+            f"{duplicate_ids['id'].unique().tolist()}"
         )
 
     missing_names = menu[menu["name"].isna()]
