@@ -3,24 +3,24 @@ Running current...
 Hello from Ming House AI Assistant!
 Type 'Exit' to quit and close the assistant.
 Type 'reset' to start a new conversation.
-Customer: Show me combination plates with no beef.
+Customer: I'm looking for something spicy.
 
 --- CURRENT MENU CONSTRAINTS ---
-category=None group_type='combo' protein=None spicy=None exclude=['beef'] min_price=None max_price=None size=None option=None menu_number=None dish_name=None similar_to=None
+category=None group_type=None protein=None spicy=True exclude=[] persistent_exclude=[] min_price=None max_price=None size=None option=None menu_number=None dish_name=None similar_to=None
 
 --- EFFECTIVE MENU CONSTRAINTS ---
-category=None group_type='combo' protein=None spicy=None exclude=['beef'] min_price=None max_price=None size=None option=None menu_number=None dish_name=None similar_to=None
+category=None group_type=None protein=None spicy=True exclude=[] persistent_exclude=[] min_price=None max_price=None size=None option=None menu_number=None dish_name=None similar_to=None
 
 --- CHROMA WHERE ---
-{'category': {'$in': ['Special Combination Plates', 'Lunch Special', 'All Day Special', 'American Dishes']}}
+{'spicy': True}
 
  MENU SCORES
 INFO SCORES
 
---- Show me combination plates with no beef. ---
+--- I'm looking for something spicy. ---
 
 FOLLOW-UP:
-True
+False
 
 ACTIVE MENU ITEM:
 None
@@ -32,555 +32,1516 @@ ROUTE:
 menu
 
 ORIGINAL QUERY:
-Show me combination plates with no beef.
+I'm looking for something spicy.
 
 REWRITTEN QUERY:
-Show me combination plates with no beef.
+I'm looking for something spicy.
 
 RAW MENU RESULTS:
-score=0.49272039999999995
-Menu number: C11
-Name: Beef w. Broccoli
-Category: Special Combination Plates
-Proteins: beef
-Spicy: No
-Available sizes and prices:
-- Price: $11.95
-
-score=0.48661129999999997
-Menu number: C9
-Name: Beef w. Chinese Vegetable
-Category: Special Combination Plates
-Proteins: beef
-Spicy: No
-Available sizes and prices:
-- Price: $11.95
-
-score=0.4673984
-Menu number: C2
-Name: Pepper Steak w. Onion
-Category: Special Combination Plates
-Proteins: beef
-Spicy: No
-Available sizes and prices:
-- Price: $11.95
-
-score=0.43186460000000004
-Menu number: C19
-Name: Boneless Spare Ribs
-Category: Special Combination Plates
-Proteins: pork
-Spicy: No
-Available sizes and prices:
-- Price: $12.45
-
-score=0.43062043000000005
-Menu number: C8
-Name: Bar-B-Q Spare Ribs
-Category: Special Combination Plates
-Proteins: pork
-Spicy: No
-Available sizes and prices:
-- Price: $12.55
-
-score=0.4107225
-Menu number: L19
-Name: Beef w. Mixed Vegetable
-Category: Lunch Special
-Proteins: beef
-Spicy: No
-Available sizes and prices:
-- Price: $10.25
-
-score=0.40929382999999997
-Menu number: C5
-Name: Chicken w. Broccoli
-Category: Special Combination Plates
-Proteins: chicken
-Spicy: No
-Available sizes and prices:
-- Price: $11.95
-
-score=0.40227460000000004
-Menu number: C3
-Name: Roast Pork Egg Foo Young
-Category: Special Combination Plates
-Proteins: pork
-Spicy: No
-Available sizes and prices:
-- Price: $11.95
-
-score=0.4020709
-Menu number: C7
-Name: Moo Goo Gai Pan
-Category: Special Combination Plates
-Proteins: chicken
-Spicy: No
-Available sizes and prices:
-- Price: $11.95
-
-score=0.39898073999999994
-Menu number: C10
-Name: Roast Pork w. Broccoli
-Category: Special Combination Plates
-Proteins: pork
-Spicy: No
-Available sizes and prices:
-- Price: $11.95
-
-score=0.39784765
-Menu number: C12
-Name: Shrimp w. Broccoli
-Category: Special Combination Plates
-Proteins: shrimp
-Spicy: No
-Available sizes and prices:
-- Price: $11.95
-
-score=0.39724499999999996
-Menu number: C6
-Name: Sweet & Sour Pork
-Category: Special Combination Plates
-Proteins: pork
-Spicy: No
-Available sizes and prices:
-- Price: $11.95
-
-score=0.39423529999999996
-Menu number: C15
-Name: Hot & Spicy Chicken
-Category: Special Combination Plates
-Proteins: chicken
-Spicy: Yes
-Available sizes and prices:
-- Price: $11.95
-
-score=0.38923640000000004
-Menu number: C14
-Name: Chicken w. Garlic Sauce
-Category: Special Combination Plates
-Proteins: chicken
-Spicy: Yes
-Available sizes and prices:
-- Price: $11.95
-
-score=0.38440929999999995
-Menu number: C4
-Name: Shrimp w. Lobster Sauce
-Category: Special Combination Plates
-Proteins: shrimp
-Spicy: No
-Available sizes and prices:
-- Price: $11.95
-
-
-FILTERED MENU RESULTS:
-score=0.49272039999999995
-Menu number: C11
-Name: Beef w. Broccoli
-Category: Special Combination Plates
-Proteins: beef
-Spicy: No
-Available sizes and prices:
-- Price: $11.95
-
-score=0.48661129999999997
-Menu number: C9
-Name: Beef w. Chinese Vegetable
-Category: Special Combination Plates
-Proteins: beef
-Spicy: No
-Available sizes and prices:
-- Price: $11.95
-
-score=0.4673984
-Menu number: C2
-Name: Pepper Steak w. Onion
-Category: Special Combination Plates
-Proteins: beef
-Spicy: No
-Available sizes and prices:
-- Price: $11.95
-
-score=0.43186460000000004
-Menu number: C19
-Name: Boneless Spare Ribs
-Category: Special Combination Plates
-Proteins: pork
-Spicy: No
-Available sizes and prices:
-- Price: $12.45
-
-score=0.43062043000000005
-Menu number: C8
-Name: Bar-B-Q Spare Ribs
-Category: Special Combination Plates
-Proteins: pork
-Spicy: No
-Available sizes and prices:
-- Price: $12.55
-
-score=0.4107225
-Menu number: L19
-Name: Beef w. Mixed Vegetable
-Category: Lunch Special
-Proteins: beef
-Spicy: No
-Available sizes and prices:
-- Price: $10.25
-
-score=0.40929382999999997
-Menu number: C5
-Name: Chicken w. Broccoli
-Category: Special Combination Plates
-Proteins: chicken
-Spicy: No
-Available sizes and prices:
-- Price: $11.95
-
-score=0.40227460000000004
-Menu number: C3
-Name: Roast Pork Egg Foo Young
-Category: Special Combination Plates
-Proteins: pork
-Spicy: No
-Available sizes and prices:
-- Price: $11.95
-
-score=0.4020709
-Menu number: C7
-Name: Moo Goo Gai Pan
-Category: Special Combination Plates
-Proteins: chicken
-Spicy: No
-Available sizes and prices:
-- Price: $11.95
-
-score=0.39898073999999994
-Menu number: C10
-Name: Roast Pork w. Broccoli
-Category: Special Combination Plates
-Proteins: pork
-Spicy: No
-Available sizes and prices:
-- Price: $11.95
-
-score=0.39784765
-Menu number: C12
-Name: Shrimp w. Broccoli
-Category: Special Combination Plates
-Proteins: shrimp
-Spicy: No
-Available sizes and prices:
-- Price: $11.95
-
-score=0.39724499999999996
-Menu number: C6
-Name: Sweet & Sour Pork
-Category: Special Combination Plates
-Proteins: pork
-Spicy: No
-Available sizes and prices:
-- Price: $11.95
-
-score=0.39423529999999996
-Menu number: C15
-Name: Hot & Spicy Chicken
-Category: Special Combination Plates
-Proteins: chicken
-Spicy: Yes
-Available sizes and prices:
-- Price: $11.95
-
-score=0.38923640000000004
-Menu number: C14
-Name: Chicken w. Garlic Sauce
-Category: Special Combination Plates
-Proteins: chicken
-Spicy: Yes
-Available sizes and prices:
-- Price: $11.95
-
-score=0.38440929999999995
-Menu number: C4
-Name: Shrimp w. Lobster Sauce
-Category: Special Combination Plates
-Proteins: shrimp
-Spicy: No
-Available sizes and prices:
-- Price: $11.95
-
-
-RAW INFO RESULTS:
-
-FILTERED INFO RESULTS:
-Assistant: Here are the Special Combination Plates with no beef, each served with pork fried rice and one egg roll:
-
-- C19. Boneless Spare Ribs - $12.45
-- C8. Bar-B-Q Spare Ribs - $12.55
-- C5. Chicken w. Broccoli - $11.95
-- C3. Roast Pork Egg Foo Young - $11.95
-- C7. Moo Goo Gai Pan - $11.95
-- C10. Roast Pork w. Broccoli - $11.95
-- C12. Shrimp w. Broccoli - $11.95
-- C6. Sweet & Sour Pork - $11.95
-- C15. Hot & Spicy Chicken - $11.95
-- C14. Chicken w. Garlic Sauce - $11.95
-- C4. Shrimp w. Lobster Sauce - $11.95
-
-Let me know if you want more details or have other preferences!
-
-
-Customer: Show me spicy lunch specials with no beef.
-
---- CURRENT MENU CONSTRAINTS ---
-category='Lunch Special' group_type=None protein=None spicy=True exclude=['beef'] min_price=None max_price=None size=None option=None menu_number=None dish_name=None similar_to=None
-
---- EFFECTIVE MENU CONSTRAINTS ---
-category='Lunch Special' group_type=None protein=None spicy=True exclude=['beef'] min_price=None max_price=None size=None option=None menu_number=None dish_name=None similar_to=None
-
---- CHROMA WHERE ---
-{'$and': [{'category': 'Lunch Special'}, {'spicy': True}]}
-
- MENU SCORES
-INFO SCORES
-
---- Show me spicy lunch specials with no beef. ---
-
-FOLLOW-UP:
-True
-
-ACTIVE MENU ITEM:
-None
-
-ACTIVE INFORMATION TOPIC:
-None
-
-ROUTE:
-menu
-
-ORIGINAL QUERY:
-Show me spicy lunch specials with no beef.
-
-REWRITTEN QUERY:
-Show me spicy lunch specials with no beef.
-
-RAW MENU RESULTS:
-score=0.59555078
-Menu number: L26
-Name: Hot & Spicy Chicken or Beef
-Category: Lunch Special
-Proteins: beef, chicken
-Spicy: Yes
-Available sizes and prices:
-- (Chicken): $10.25
-
-score=0.5184154000000001
-Menu number: L24
-Name: Hunan Chicken or Beef
-Category: Lunch Special
-Proteins: beef, chicken
-Spicy: Yes
-Available sizes and prices:
-- (Chicken): $10.25
-
-score=0.48809146999999997
-Menu number: L21
-Name: Chicken w. Garlic Sauce
-Category: Lunch Special
-Proteins: chicken
-Spicy: Yes
-Available sizes and prices:
-- Price: $10.25
-
-score=0.45685849999999995
-Menu number: L30
-Name: Shrimp w. Garlic Sauce
-Category: Lunch Special
-Proteins: shrimp
-Spicy: Yes
-Available sizes and prices:
-- Price: $10.25
-
-score=0.44016390000000005
-Menu number: L31
-Name: Kung Pao Chicken or Shrimp
-Category: Lunch Special
-Proteins: chicken, shrimp
-Spicy: Yes
-Available sizes and prices:
-- (Chicken): $10.25
-- (Shrimp): $10.25
-
-score=0.4352488
-Menu number: L20
-Name: General Tsos Chicken
-Category: Lunch Special
-Proteins: chicken
-Spicy: Yes
-Available sizes and prices:
-- Price: $10.25
-
-
-FILTERED MENU RESULTS:
-score=0.59555078
-Menu number: L26
-Name: Hot & Spicy Chicken or Beef
-Category: Lunch Special
-Proteins: beef, chicken
-Spicy: Yes
-Available sizes and prices:
-- (Chicken): $10.25
-
-score=0.5184154000000001
-Menu number: L24
-Name: Hunan Chicken or Beef
-Category: Lunch Special
-Proteins: beef, chicken
-Spicy: Yes
-Available sizes and prices:
-- (Chicken): $10.25
-
-score=0.48809146999999997
-Menu number: L21
-Name: Chicken w. Garlic Sauce
-Category: Lunch Special
-Proteins: chicken
-Spicy: Yes
-Available sizes and prices:
-- Price: $10.25
-
-score=0.45685849999999995
-Menu number: L30
-Name: Shrimp w. Garlic Sauce
-Category: Lunch Special
-Proteins: shrimp
-Spicy: Yes
-Available sizes and prices:
-- Price: $10.25
-
-score=0.44016390000000005
-Menu number: L31
-Name: Kung Pao Chicken or Shrimp
-Category: Lunch Special
-Proteins: chicken, shrimp
-Spicy: Yes
-Available sizes and prices:
-- (Chicken): $10.25
-- (Shrimp): $10.25
-
-score=0.4352488
-Menu number: L20
-Name: General Tsos Chicken
-Category: Lunch Special
-Proteins: chicken
-Spicy: Yes
-Available sizes and prices:
-- Price: $10.25
-
-
-RAW INFO RESULTS:
-
-FILTERED INFO RESULTS:
-Assistant: Here are the spicy lunch specials with no beef, each served with pork fried rice and a choice of one egg roll or one can of soda:
-
-- L21. Chicken w. Garlic Sauce - $10.25
-- L30. Shrimp w. Garlic Sauce - $10.25
-- L31. Kung Pao Chicken or Shrimp
-  - Chicken: $10.25
-  - Shrimp: $10.25
-- L20. General Tsos Chicken - $10.25
-- L26. Hot & Spicy Chicken (no beef option) - $10.25
-- L24. Hunan Chicken (no beef option) - $10.25
-
-Let me know if you want recommendations or more information on any of these!
-
-
-Customer: Show me something with beef
-
---- CURRENT MENU CONSTRAINTS ---
-category=None group_type=None protein='beef' spicy=None exclude=[] min_price=None max_price=None size=None option=None menu_number=None dish_name=None similar_to=None
-
---- EFFECTIVE MENU CONSTRAINTS ---
-category=None group_type=None protein='beef' spicy=None exclude=[] min_price=None max_price=None size=None option=None menu_number=None dish_name=None similar_to=None
-
---- CHROMA WHERE ---
-None
-
- MENU SCORES
-INFO SCORES
-
---- Show me something with beef ---
-
-FOLLOW-UP:
-True
-
-ACTIVE MENU ITEM:
-None
-
-ACTIVE INFORMATION TOPIC:
-None
-
-ROUTE:
-menu
-
-ORIGINAL QUERY:
-Show me something with beef
-
-REWRITTEN QUERY:
-Show me something with beef
-
-RAW MENU RESULTS:
-score=0.54278293
-Menu number: 81
-Name: Beef w. Mixed Vegetable
+score=0.3893736
+Menu number: 82
+Name: Hot & Spicy Beef
 Category: Beef
 Proteins: beef
-Spicy: No
-Available sizes and prices:
-- (Pt): $10.45
-- (Qt): $14.75
-
-score=0.53700703
-Menu number: 76
-Name: Beef w. Snow Peas
-Category: Beef
-Proteins: beef
-Spicy: No
-Available sizes and prices:
-- (Pt): $10.45
-- (Qt): $14.75
-
-score=0.53002673
-Menu number: 77
-Name: Beef w. Mushrooms
-Category: Beef
-Proteins: beef
-Spicy: No
-Available sizes and prices:
-- (Pt): $10.45
-- (Qt): $14.75
-
-score=0.5285126
-Menu number: 85
-Name: Beef w. Bean Curd
-Category: Beef
-Proteins: beef
-Spicy: No
+Spicy: Yes
 Available sizes and prices:
 - Price: $14.75
 
-score=0.5278086
-Menu number: 83
-Name: Beef w. Broccoli
+score=0.35985370000000005
+Menu number: 68
+Name: Hot & Spicy Chicken
+Category: Poultry
+Proteins: chicken
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.45
+
+score=0.35379499999999997
+Menu number: C15
+Name: Hot & Spicy Chicken
+Category: Special Combination Plates
+Proteins: chicken
+Spicy: Yes
+Available sizes and prices:
+- Price: $11.95
+
+score=0.35241663
+Menu number: S6
+Name: Beef w. Orange Flavor
+Category: Chefs Specialties
+Proteins: beef
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.85
+
+score=0.34949182999999995
+Menu number: L26
+Name: Hot & Spicy Chicken or Beef
+Category: Lunch Special
+Proteins: beef, chicken
+Spicy: Yes
+Available sizes and prices:
+- (Chicken): $10.25
+- (Beef): $10.25
+
+score=0.3389871
+Menu number: 101
+Name: Hot & Spicy Shrimp
+Category: Shrimp
+Proteins: shrimp
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.75
+
+score=0.33042246
+Menu number: 100
+Name: Shrimp w. Chili Sauce
+Category: Shrimp
+Proteins: shrimp
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.75
+
+score=0.3231729
+Menu number: S12
+Name: Chicken w. Orange Flavor
+Category: Chefs Specialties
+Proteins: chicken
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.05
+
+score=0.3205112
+Menu number: 80
+Name: Beef w. Garlic Sauce
 Category: Beef
 Proteins: beef
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.75
+
+score=0.3169632
+Menu number: S9
+Name: Triple Delight w. Garlic Sauce
+Category: Chefs Specialties
+Proteins: beef, chicken, shrimp
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.35
+
+score=0.31316155
+Menu number: 79
+Name: Hunan Beef
+Category: Beef
+Proteins: beef
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.75
+
+score=0.31300680000000003
+Menu number: 72
+Name: Chicken w. Eggplant w. Garlic Sc
+Category: Poultry
+Proteins: chicken
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.45
+
+score=0.31150310000000003
+Menu number: 78
+Name: Szechuan Beef
+Category: Beef
+Proteins: beef
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.75
+
+score=0.29853415000000005
+Menu number: 93
+Name: Szechuan Shrimp
+Category: Shrimp
+Proteins: shrimp
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.75
+
+score=0.2899374
+Menu number: 53
+Name: Pork w. Garlic Sauce
+Category: Pork
+Proteins: pork
+Spicy: Yes
+Available sizes and prices:
+- Price: $12.95
+
+
+FILTERED MENU RESULTS:
+score=0.3893736
+Menu number: 82
+Name: Hot & Spicy Beef
+Category: Beef
+Proteins: beef
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.75
+
+score=0.35985370000000005
+Menu number: 68
+Name: Hot & Spicy Chicken
+Category: Poultry
+Proteins: chicken
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.45
+
+score=0.35379499999999997
+Menu number: C15
+Name: Hot & Spicy Chicken
+Category: Special Combination Plates
+Proteins: chicken
+Spicy: Yes
+Available sizes and prices:
+- Price: $11.95
+
+score=0.35241663
+Menu number: S6
+Name: Beef w. Orange Flavor
+Category: Chefs Specialties
+Proteins: beef
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.85
+
+score=0.34949182999999995
+Menu number: L26
+Name: Hot & Spicy Chicken or Beef
+Category: Lunch Special
+Proteins: beef, chicken
+Spicy: Yes
+Available sizes and prices:
+- (Chicken): $10.25
+- (Beef): $10.25
+
+score=0.3389871
+Menu number: 101
+Name: Hot & Spicy Shrimp
+Category: Shrimp
+Proteins: shrimp
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.75
+
+score=0.33042246
+Menu number: 100
+Name: Shrimp w. Chili Sauce
+Category: Shrimp
+Proteins: shrimp
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.75
+
+score=0.3231729
+Menu number: S12
+Name: Chicken w. Orange Flavor
+Category: Chefs Specialties
+Proteins: chicken
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.05
+
+score=0.3205112
+Menu number: 80
+Name: Beef w. Garlic Sauce
+Category: Beef
+Proteins: beef
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.75
+
+score=0.3169632
+Menu number: S9
+Name: Triple Delight w. Garlic Sauce
+Category: Chefs Specialties
+Proteins: beef, chicken, shrimp
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.35
+
+score=0.31316155
+Menu number: 79
+Name: Hunan Beef
+Category: Beef
+Proteins: beef
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.75
+
+score=0.31300680000000003
+Menu number: 72
+Name: Chicken w. Eggplant w. Garlic Sc
+Category: Poultry
+Proteins: chicken
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.45
+
+score=0.31150310000000003
+Menu number: 78
+Name: Szechuan Beef
+Category: Beef
+Proteins: beef
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.75
+
+score=0.29853415000000005
+Menu number: 93
+Name: Szechuan Shrimp
+Category: Shrimp
+Proteins: shrimp
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.75
+
+score=0.2899374
+Menu number: 53
+Name: Pork w. Garlic Sauce
+Category: Pork
+Proteins: pork
+Spicy: Yes
+Available sizes and prices:
+- Price: $12.95
+
+
+RAW INFO RESULTS:
+
+FILTERED INFO RESULTS:
+Assistant: If you're looking for something spicy at Ming House, here are several options across different categories:
+
+- Beef:
+  - 82. Hot & Spicy Beef - $14.75
+  - 80. Beef w. Garlic Sauce - $14.75
+  - 79. Hunan Beef - $14.75
+  - 78. Szechuan Beef - $14.75
+
+- Poultry:
+  - 68. Hot & Spicy Chicken - $14.45 (served with a side of white rice)
+  - 72. Chicken w. Eggplant w. Garlic Sc - $14.45 (served with a side of white rice)
+
+- Special Combination Plates:
+  - C15. Hot & Spicy Chicken - $11.95 (served with pork fried rice and one egg roll)
+
+- Shrimp:
+  - 101. Hot & Spicy Shrimp - $14.75
+  - 100. Shrimp w. Chili Sauce - $14.75
+  - 93. Szechuan Shrimp - $14.75
+
+- Chefs Specialties:
+  - S6. Beef w. Orange Flavor - $14.85
+  - S12. Chicken w. Orange Flavor - $14.05
+  - S9. Triple Delight w. Garlic Sauce - $14.35 (includes beef, chicken, shrimp)
+
+- Pork:
+  - 53. Pork w. Garlic Sauce - $12.95
+
+- Lunch Special:
+  - L26. Hot & Spicy Chicken or Beef 
+    - Chicken - $10.25
+    - Beef - $10.25
+    (served with pork fried rice and choice of one egg roll or one can of soda)
+
+If you'd like, I can help you choose based on your preferred protein or style!
+
+
+Customer: I don't eat beef.
+
+--- CURRENT MENU CONSTRAINTS ---
+category=None group_type=None protein=None spicy=None exclude=[] persistent_exclude=['beef'] min_price=None max_price=None size=None option=None menu_number=None dish_name=None similar_to=None
+
+--- EFFECTIVE MENU CONSTRAINTS ---
+category=None group_type=None protein=None spicy=True exclude=['beef'] persistent_exclude=['beef'] min_price=None max_price=None size=None option=None menu_number=None dish_name=None similar_to=None
+
+--- CHROMA WHERE ---
+{'spicy': True}
+
+ MENU SCORES
+INFO SCORES
+
+--- I don't eat beef. ---
+
+FOLLOW-UP:
+True
+
+ACTIVE MENU ITEM:
+None
+
+ACTIVE INFORMATION TOPIC:
+None
+
+ROUTE:
+menu
+
+ORIGINAL QUERY:
+I don't eat beef.
+
+REWRITTEN QUERY:
+Previous customer question: I'm looking for something spicy.. 
+Customer follow-up: I don't eat beef.
+
+RAW MENU RESULTS:
+score=0.44375410000000004
+Menu number: L26
+Name: Hot & Spicy Chicken or Beef
+Category: Lunch Special
+Proteins: beef, chicken
+Spicy: Yes
+Available sizes and prices:
+- (Chicken): $10.25
+
+score=0.3768298
+Menu number: 68
+Name: Hot & Spicy Chicken
+Category: Poultry
+Proteins: chicken
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.45
+
+score=0.3738749
+Menu number: 110
+Name: Szechuan Tofu
+Category: Vegetable
+Proteins: None
+Spicy: Yes
+Available sizes and prices:
+- Price: $10.35
+
+score=0.36190580000000006
+Menu number: C15
+Name: Hot & Spicy Chicken
+Category: Special Combination Plates
+Proteins: chicken
+Spicy: Yes
+Available sizes and prices:
+- Price: $11.95
+
+score=0.3603451
+Menu number: L24
+Name: Hunan Chicken or Beef
+Category: Lunch Special
+Proteins: beef, chicken
+Spicy: Yes
+Available sizes and prices:
+- (Chicken): $10.25
+
+score=0.3483242
+Menu number: 110A
+Name: Mapo Tofu
+Category: Vegetable
+Proteins: pork
+Spicy: Yes
+Available sizes and prices:
+- Price: $10.35
+
+score=0.33912909999999996
+Menu number: S12
+Name: Chicken w. Orange Flavor
+Category: Chefs Specialties
+Proteins: chicken
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.05
+
+score=0.33711650000000004
+Menu number: 54
+Name: Hunan Pork
+Category: Pork
+Proteins: pork
+Spicy: Yes
+Available sizes and prices:
+- Price: $12.95
+
+
+FILTERED MENU RESULTS:
+score=0.44375410000000004
+Menu number: L26
+Name: Hot & Spicy Chicken or Beef
+Category: Lunch Special
+Proteins: beef, chicken
+Spicy: Yes
+Available sizes and prices:
+- (Chicken): $10.25
+
+score=0.3768298
+Menu number: 68
+Name: Hot & Spicy Chicken
+Category: Poultry
+Proteins: chicken
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.45
+
+score=0.3738749
+Menu number: 110
+Name: Szechuan Tofu
+Category: Vegetable
+Proteins: None
+Spicy: Yes
+Available sizes and prices:
+- Price: $10.35
+
+score=0.36190580000000006
+Menu number: C15
+Name: Hot & Spicy Chicken
+Category: Special Combination Plates
+Proteins: chicken
+Spicy: Yes
+Available sizes and prices:
+- Price: $11.95
+
+score=0.3603451
+Menu number: L24
+Name: Hunan Chicken or Beef
+Category: Lunch Special
+Proteins: beef, chicken
+Spicy: Yes
+Available sizes and prices:
+- (Chicken): $10.25
+
+score=0.3483242
+Menu number: 110A
+Name: Mapo Tofu
+Category: Vegetable
+Proteins: pork
+Spicy: Yes
+Available sizes and prices:
+- Price: $10.35
+
+score=0.33912909999999996
+Menu number: S12
+Name: Chicken w. Orange Flavor
+Category: Chefs Specialties
+Proteins: chicken
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.05
+
+score=0.33711650000000004
+Menu number: 54
+Name: Hunan Pork
+Category: Pork
+Proteins: pork
+Spicy: Yes
+Available sizes and prices:
+- Price: $12.95
+
+
+RAW INFO RESULTS:
+
+FILTERED INFO RESULTS:
+Assistant: Since you don't eat beef and are looking for something spicy, here are some great options at Ming House without beef:
+
+- 68. Hot & Spicy Chicken - $14.45  
+  (Poultry, served with a side of white rice)
+
+- L26. Hot & Spicy Chicken (Lunch Special) - $10.25  
+  (Served with pork fried rice and choice of one egg roll or one can of soda)
+
+- C15. Hot & Spicy Chicken (Special Combination Plate) - $11.95  
+  (Served with pork fried rice and one egg roll)
+
+- L24. Hunan Chicken (Lunch Special) - $10.25  
+  (Served with pork fried rice and choice of one egg roll or one can of soda)
+
+- 110. Szechuan Tofu - $10.35  
+  (Vegetable, spicy with no meat)
+
+- S12. Chicken w. Orange Flavor (Chef’s Specialty) - $14.05  
+  (Spicy chicken dish)
+
+- 54. Hunan Pork - $12.95  
+  (If you eat pork and want a spicy dish)
+
+- 110A. Mapo Tofu - $10.35  
+  (Vegetable dish with pork, spicy)
+
+Would you like recommendations specifically for chicken, tofu/vegetable, or pork?
+
+
+Customer: Show me something cheap.
+
+--- CURRENT MENU CONSTRAINTS ---
+category=None group_type=None protein=None spicy=None exclude=[] persistent_exclude=[] min_price=None max_price=None size=None option=None menu_number=None dish_name=None similar_to=None
+
+--- EFFECTIVE MENU CONSTRAINTS ---
+category=None group_type=None protein=None spicy=True exclude=['beef'] persistent_exclude=[] min_price=None max_price=None size=None option=None menu_number=None dish_name=None similar_to=None
+
+--- CHROMA WHERE ---
+{'spicy': True}
+
+ MENU SCORES
+INFO SCORES
+
+--- Show me something cheap. ---
+
+FOLLOW-UP:
+True
+
+ACTIVE MENU ITEM:
+None
+
+ACTIVE INFORMATION TOPIC:
+None
+
+ROUTE:
+both
+
+ORIGINAL QUERY:
+Show me something cheap.
+
+REWRITTEN QUERY:
+Previous customer question: I don't eat beef.. 
+Customer follow-up: Show me something cheap.
+
+RAW MENU RESULTS:
+score=0.40612864000000004
+Menu number: L26
+Name: Hot & Spicy Chicken or Beef
+Category: Lunch Special
+Proteins: beef, chicken
+Spicy: Yes
+Available sizes and prices:
+- (Chicken): $10.25
+
+score=0.40155505999999996
+Menu number: 110
+Name: Szechuan Tofu
+Category: Vegetable
+Proteins: None
+Spicy: Yes
+Available sizes and prices:
+- Price: $10.35
+
+score=0.3897836
+Menu number: 110A
+Name: Mapo Tofu
+Category: Vegetable
+Proteins: pork
+Spicy: Yes
+Available sizes and prices:
+- Price: $10.35
+
+score=0.3895335
+Menu number: L24
+Name: Hunan Chicken or Beef
+Category: Lunch Special
+Proteins: beef, chicken
+Spicy: Yes
+Available sizes and prices:
+- (Chicken): $10.25
+
+score=0.37148815
+Menu number: 54
+Name: Hunan Pork
+Category: Pork
+Proteins: pork
+Spicy: Yes
+Available sizes and prices:
+- Price: $12.95
+
+score=0.36615133
+Menu number: 112
+Name: Broccoli w. Garlic Sauce
+Category: Vegetable
+Proteins: None
+Spicy: Yes
+Available sizes and prices:
+- Price: $10.35
+
+score=0.35612005
+Menu number: 113
+Name: Eggplant w. Garlic Sauce
+Category: Vegetable
+Proteins: None
+Spicy: Yes
+Available sizes and prices:
+- Price: $10.35
+
+score=0.3503543
+Menu number: 68
+Name: Hot & Spicy Chicken
+Category: Poultry
+Proteins: chicken
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.45
+
+score=0.34849966
+Menu number: 64
+Name: Szechuan Chicken
+Category: Poultry
+Proteins: chicken
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.45
+
+
+FILTERED MENU RESULTS:
+score=0.40612864000000004
+Menu number: L26
+Name: Hot & Spicy Chicken or Beef
+Category: Lunch Special
+Proteins: beef, chicken
+Spicy: Yes
+Available sizes and prices:
+- (Chicken): $10.25
+
+score=0.40155505999999996
+Menu number: 110
+Name: Szechuan Tofu
+Category: Vegetable
+Proteins: None
+Spicy: Yes
+Available sizes and prices:
+- Price: $10.35
+
+score=0.3897836
+Menu number: 110A
+Name: Mapo Tofu
+Category: Vegetable
+Proteins: pork
+Spicy: Yes
+Available sizes and prices:
+- Price: $10.35
+
+score=0.3895335
+Menu number: L24
+Name: Hunan Chicken or Beef
+Category: Lunch Special
+Proteins: beef, chicken
+Spicy: Yes
+Available sizes and prices:
+- (Chicken): $10.25
+
+score=0.37148815
+Menu number: 54
+Name: Hunan Pork
+Category: Pork
+Proteins: pork
+Spicy: Yes
+Available sizes and prices:
+- Price: $12.95
+
+score=0.36615133
+Menu number: 112
+Name: Broccoli w. Garlic Sauce
+Category: Vegetable
+Proteins: None
+Spicy: Yes
+Available sizes and prices:
+- Price: $10.35
+
+score=0.35612005
+Menu number: 113
+Name: Eggplant w. Garlic Sauce
+Category: Vegetable
+Proteins: None
+Spicy: Yes
+Available sizes and prices:
+- Price: $10.35
+
+score=0.3503543
+Menu number: 68
+Name: Hot & Spicy Chicken
+Category: Poultry
+Proteins: chicken
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.45
+
+score=0.34849966
+Menu number: 64
+Name: Szechuan Chicken
+Category: Poultry
+Proteins: chicken
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.45
+
+
+RAW INFO RESULTS:
+score=0.41343870000000005
+Source: menu_information
+Topic: beef
+Title: Beef
+Text: Ming House Beef menu information.
+The beef entrees are served with a side of white rice
+
+score=0.32927510000000004
+Source: faq
+Topic: customization
+Title: Can you make a dish less spicy?
+Text: Ming House customization information.
+Question: Can you make a dish less spicy?
+Answer: Some dishes may be adjusted to be less spicy. Please call the restaurant to confirm whether a particular dish can be modified.
+
+score=0.3191195
+Source: restaurant_info
+Topic: online_ordering
+Title: Online Ordering
+Text: Ming House Online Ordering:
+provider: DoorDash, url: https://www.doordash.com/store/ming-house-31558607/
+
+score=0.3182273
+Source: menu_information
+Topic: vegetable
+Title: Vegetable
+Text: Ming House Vegetable menu information.
+The vegetable orders are served with a side of white rice
+
+
+FILTERED INFO RESULTS:
+score=0.41343870000000005
+Source: menu_information
+Topic: beef
+Title: Beef
+Text: Ming House Beef menu information.
+The beef entrees are served with a side of white rice
+
+score=0.32927510000000004
+Source: faq
+Topic: customization
+Title: Can you make a dish less spicy?
+Text: Ming House customization information.
+Question: Can you make a dish less spicy?
+Answer: Some dishes may be adjusted to be less spicy. Please call the restaurant to confirm whether a particular dish can be modified.
+
+score=0.3191195
+Source: restaurant_info
+Topic: online_ordering
+Title: Online Ordering
+Text: Ming House Online Ordering:
+provider: DoorDash, url: https://www.doordash.com/store/ming-house-31558607/
+
+score=0.3182273
+Source: menu_information
+Topic: vegetable
+Title: Vegetable
+Text: Ming House Vegetable menu information.
+The vegetable orders are served with a side of white rice
+
+Assistant: Here are some affordable spicy options at Ming House:
+
+- L26. Hot & Spicy Chicken (Lunch Special) - $10.25  
+  Served with pork fried rice and choice of one egg roll or one can of soda.
+
+- L24. Hunan Chicken (Lunch Special) - $10.25  
+  Served with pork fried rice and choice of one egg roll or one can of soda.
+
+- 110. Szechuan Tofu (Vegetable) - $10.35  
+  Served with a side of white rice.
+
+- 110A. Mapo Tofu (Vegetable, with pork) - $10.35  
+  Served with a side of white rice.
+
+- 112. Broccoli w. Garlic Sauce (Vegetable) - $10.35  
+  Served with a side of white rice.
+
+- 113. Eggplant w. Garlic Sauce (Vegetable) - $10.35  
+  Served with a side of white rice.
+
+Would you like any recommendations based on protein preference or dietary needs?
+
+
+Customer: reset
+Assistant: Conversation memory cleared.
+Customer: Show me something spicy.
+
+--- CURRENT MENU CONSTRAINTS ---
+category=None group_type=None protein=None spicy=True exclude=[] persistent_exclude=[] min_price=None max_price=None size=None option=None menu_number=None dish_name=None similar_to=None
+
+--- EFFECTIVE MENU CONSTRAINTS ---
+category=None group_type=None protein=None spicy=True exclude=[] persistent_exclude=[] min_price=None max_price=None size=None option=None menu_number=None dish_name=None similar_to=None
+
+--- CHROMA WHERE ---
+{'spicy': True}
+
+ MENU SCORES
+INFO SCORES
+
+--- Show me something spicy. ---
+
+FOLLOW-UP:
+False
+
+ACTIVE MENU ITEM:
+None
+
+ACTIVE INFORMATION TOPIC:
+None
+
+ROUTE:
+menu
+
+ORIGINAL QUERY:
+Show me something spicy.
+
+REWRITTEN QUERY:
+Show me something spicy.
+
+RAW MENU RESULTS:
+score=0.39373106
+Menu number: 82
+Name: Hot & Spicy Beef
+Category: Beef
+Proteins: beef
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.75
+
+score=0.37538815000000003
+Menu number: L26
+Name: Hot & Spicy Chicken or Beef
+Category: Lunch Special
+Proteins: beef, chicken
+Spicy: Yes
+Available sizes and prices:
+- (Chicken): $10.25
+- (Beef): $10.25
+
+score=0.3657068
+Menu number: C15
+Name: Hot & Spicy Chicken
+Category: Special Combination Plates
+Proteins: chicken
+Spicy: Yes
+Available sizes and prices:
+- Price: $11.95
+
+score=0.36494607
+Menu number: S6
+Name: Beef w. Orange Flavor
+Category: Chefs Specialties
+Proteins: beef
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.85
+
+score=0.35246044
+Menu number: 68
+Name: Hot & Spicy Chicken
+Category: Poultry
+Proteins: chicken
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.45
+
+score=0.3430444
+Menu number: 80
+Name: Beef w. Garlic Sauce
+Category: Beef
+Proteins: beef
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.75
+
+score=0.3427348
+Menu number: S9
+Name: Triple Delight w. Garlic Sauce
+Category: Chefs Specialties
+Proteins: beef, chicken, shrimp
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.35
+
+score=0.3400835
+Menu number: 101
+Name: Hot & Spicy Shrimp
+Category: Shrimp
+Proteins: shrimp
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.75
+
+score=0.3372486
+Menu number: 100
+Name: Shrimp w. Chili Sauce
+Category: Shrimp
+Proteins: shrimp
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.75
+
+score=0.33068526
+Menu number: 79
+Name: Hunan Beef
+Category: Beef
+Proteins: beef
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.75
+
+score=0.326229
+Menu number: 78
+Name: Szechuan Beef
+Category: Beef
+Proteins: beef
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.75
+
+score=0.32594270000000003
+Menu number: S12
+Name: Chicken w. Orange Flavor
+Category: Chefs Specialties
+Proteins: chicken
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.05
+
+score=0.32406429999999997
+Menu number: 72
+Name: Chicken w. Eggplant w. Garlic Sc
+Category: Poultry
+Proteins: chicken
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.45
+
+score=0.3144323
+Menu number: 113
+Name: Eggplant w. Garlic Sauce
+Category: Vegetable
+Proteins: None
+Spicy: Yes
+Available sizes and prices:
+- Price: $10.35
+
+score=0.31273246
+Menu number: C14
+Name: Chicken w. Garlic Sauce
+Category: Special Combination Plates
+Proteins: chicken
+Spicy: Yes
+Available sizes and prices:
+- Price: $11.95
+
+
+FILTERED MENU RESULTS:
+score=0.39373106
+Menu number: 82
+Name: Hot & Spicy Beef
+Category: Beef
+Proteins: beef
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.75
+
+score=0.37538815000000003
+Menu number: L26
+Name: Hot & Spicy Chicken or Beef
+Category: Lunch Special
+Proteins: beef, chicken
+Spicy: Yes
+Available sizes and prices:
+- (Chicken): $10.25
+- (Beef): $10.25
+
+score=0.3657068
+Menu number: C15
+Name: Hot & Spicy Chicken
+Category: Special Combination Plates
+Proteins: chicken
+Spicy: Yes
+Available sizes and prices:
+- Price: $11.95
+
+score=0.36494607
+Menu number: S6
+Name: Beef w. Orange Flavor
+Category: Chefs Specialties
+Proteins: beef
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.85
+
+score=0.35246044
+Menu number: 68
+Name: Hot & Spicy Chicken
+Category: Poultry
+Proteins: chicken
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.45
+
+score=0.3430444
+Menu number: 80
+Name: Beef w. Garlic Sauce
+Category: Beef
+Proteins: beef
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.75
+
+score=0.3427348
+Menu number: S9
+Name: Triple Delight w. Garlic Sauce
+Category: Chefs Specialties
+Proteins: beef, chicken, shrimp
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.35
+
+score=0.3400835
+Menu number: 101
+Name: Hot & Spicy Shrimp
+Category: Shrimp
+Proteins: shrimp
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.75
+
+score=0.3372486
+Menu number: 100
+Name: Shrimp w. Chili Sauce
+Category: Shrimp
+Proteins: shrimp
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.75
+
+score=0.33068526
+Menu number: 79
+Name: Hunan Beef
+Category: Beef
+Proteins: beef
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.75
+
+score=0.326229
+Menu number: 78
+Name: Szechuan Beef
+Category: Beef
+Proteins: beef
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.75
+
+score=0.32594270000000003
+Menu number: S12
+Name: Chicken w. Orange Flavor
+Category: Chefs Specialties
+Proteins: chicken
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.05
+
+score=0.32406429999999997
+Menu number: 72
+Name: Chicken w. Eggplant w. Garlic Sc
+Category: Poultry
+Proteins: chicken
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.45
+
+score=0.3144323
+Menu number: 113
+Name: Eggplant w. Garlic Sauce
+Category: Vegetable
+Proteins: None
+Spicy: Yes
+Available sizes and prices:
+- Price: $10.35
+
+score=0.31273246
+Menu number: C14
+Name: Chicken w. Garlic Sauce
+Category: Special Combination Plates
+Proteins: chicken
+Spicy: Yes
+Available sizes and prices:
+- Price: $11.95
+
+
+RAW INFO RESULTS:
+
+FILTERED INFO RESULTS:
+Assistant: Here are some spicy dishes you can try at Ming House:
+
+- 82. Hot & Spicy Beef ($14.75)
+- L26. Hot & Spicy Chicken or Beef (Chicken $10.25, Beef $10.25) — served with pork fried rice and choice of one egg roll or one can of soda
+- C15. Hot & Spicy Chicken ($11.95) — served with pork fried rice and one egg roll
+- 68. Hot & Spicy Chicken ($14.45) — served with a side of white rice
+- 101. Hot & Spicy Shrimp ($14.75)
+- 79. Hunan Beef ($14.75)
+- 78. Szechuan Beef ($14.75)
+- 113. Eggplant w. Garlic Sauce ($10.35) (vegetarian)
+
+If you want, I can provide more spicy options or details about these dishes.
+
+
+Customer: No lunch specials.
+
+--- CURRENT MENU CONSTRAINTS ---
+category=None group_type=None protein=None spicy=None exclude=['lunch special'] persistent_exclude=[] min_price=None max_price=None size=None option=None menu_number=None dish_name=None similar_to=None
+
+--- EFFECTIVE MENU CONSTRAINTS ---
+category=None group_type=None protein=None spicy=True exclude=['lunch special'] persistent_exclude=[] min_price=None max_price=None size=None option=None menu_number=None dish_name=None similar_to=None
+
+--- CHROMA WHERE ---
+{'spicy': True}
+
+ MENU SCORES
+INFO SCORES
+
+--- No lunch specials. ---
+
+FOLLOW-UP:
+True
+
+ACTIVE MENU ITEM:
+None
+
+ACTIVE INFORMATION TOPIC:
+None
+
+ROUTE:
+both
+
+ORIGINAL QUERY:
+No lunch specials.
+
+REWRITTEN QUERY:
+Previous customer question: Show me something spicy.. 
+Customer follow-up: No lunch specials.
+
+RAW MENU RESULTS:
+score=0.47053540000000005
+Menu number: C15
+Name: Hot & Spicy Chicken
+Category: Special Combination Plates
+Proteins: chicken
+Spicy: Yes
+Available sizes and prices:
+- Price: $11.95
+
+score=0.44522284999999995
+Menu number: 82
+Name: Hot & Spicy Beef
+Category: Beef
+Proteins: beef
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.75
+
+score=0.44468695
+Menu number: 68
+Name: Hot & Spicy Chicken
+Category: Poultry
+Proteins: chicken
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.45
+
+score=0.44163810000000003
+Menu number: S6
+Name: Beef w. Orange Flavor
+Category: Chefs Specialties
+Proteins: beef
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.85
+
+score=0.436913
+Menu number: S9
+Name: Triple Delight w. Garlic Sauce
+Category: Chefs Specialties
+Proteins: beef, chicken, shrimp
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.35
+
+score=0.4307668
+Menu number: 22
+Name: Hot & Sour Soup
+Category: Soup
+Proteins: None
+Spicy: Yes
+Available sizes and prices:
+- (Pt): $3.45
+- (Qt): $5.75
+
+score=0.42934715999999995
+Menu number: D1
+Name: General Tsos Chicken: Crab Rangoons: Chicken Wings
+Category: All Day Special
+Proteins: chicken, imitation crab meat
+Spicy: Yes
+Available sizes and prices:
+- Price: $12.65
+
+score=0.42897403
+Menu number: E2
+Name: General Tsos Chicken: Crab Rangoon
+Category: All Day Special
+Proteins: chicken, imitation crab meat
+Spicy: Yes
+Available sizes and prices:
+- Price: $10.85
+
+score=0.42747957000000003
+Menu number: D15
+Name: Chicken w. Garlic Sauce: Chicken Wings: Boneless Ribs
+Category: All Day Special
+Proteins: chicken, pork
+Spicy: Yes
+Available sizes and prices:
+- Price: $12.65
+
+
+FILTERED MENU RESULTS:
+score=0.47053540000000005
+Menu number: C15
+Name: Hot & Spicy Chicken
+Category: Special Combination Plates
+Proteins: chicken
+Spicy: Yes
+Available sizes and prices:
+- Price: $11.95
+
+score=0.44522284999999995
+Menu number: 82
+Name: Hot & Spicy Beef
+Category: Beef
+Proteins: beef
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.75
+
+score=0.44468695
+Menu number: 68
+Name: Hot & Spicy Chicken
+Category: Poultry
+Proteins: chicken
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.45
+
+score=0.44163810000000003
+Menu number: S6
+Name: Beef w. Orange Flavor
+Category: Chefs Specialties
+Proteins: beef
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.85
+
+score=0.436913
+Menu number: S9
+Name: Triple Delight w. Garlic Sauce
+Category: Chefs Specialties
+Proteins: beef, chicken, shrimp
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.35
+
+score=0.4307668
+Menu number: 22
+Name: Hot & Sour Soup
+Category: Soup
+Proteins: None
+Spicy: Yes
+Available sizes and prices:
+- (Pt): $3.45
+- (Qt): $5.75
+
+score=0.42934715999999995
+Menu number: D1
+Name: General Tsos Chicken: Crab Rangoons: Chicken Wings
+Category: All Day Special
+Proteins: chicken, imitation crab meat
+Spicy: Yes
+Available sizes and prices:
+- Price: $12.65
+
+score=0.42897403
+Menu number: E2
+Name: General Tsos Chicken: Crab Rangoon
+Category: All Day Special
+Proteins: chicken, imitation crab meat
+Spicy: Yes
+Available sizes and prices:
+- Price: $10.85
+
+score=0.42747957000000003
+Menu number: D15
+Name: Chicken w. Garlic Sauce: Chicken Wings: Boneless Ribs
+Category: All Day Special
+Proteins: chicken, pork
+Spicy: Yes
+Available sizes and prices:
+- Price: $12.65
+
+
+RAW INFO RESULTS:
+score=0.4725231
+Source: faq
+Topic: customization
+Title: Can you make a dish less spicy?
+Text: Ming House customization information.
+Question: Can you make a dish less spicy?
+Answer: Some dishes may be adjusted to be less spicy. Please call the restaurant to confirm whether a particular dish can be modified.
+
+score=0.47235439999999995
+Source: menu_information
+Topic: lunch_specials
+Title: Lunch Specials
+Text: Ming House Lunch Specials menu information.
+Lunch Specials are served with pork fried rice and a choice between one egg roll or one can of soda. Lunch Specials are served only during lunch time from the time of opening to 3:00 PM.
+
+score=0.4422425
+Source: menu_information
+Topic: all_day_specials
+Title: All Day Specials
+Text: Ming House All Day Specials menu information.
+All Day Specials have two types. There is a D# type with 3 sides with pork fried rice. There is a E# type with 2 sides with pork fried rice.
+
+score=0.40081120000000003
+Source: menu_information
+Topic: chef_specialties
+Title: Chef's Specialties
+Text: Ming House Chef's Specialties menu information.
+Chef's Specialties are served with a side of white rice. One size
+
+
+FILTERED INFO RESULTS:
+score=0.4725231
+Source: faq
+Topic: customization
+Title: Can you make a dish less spicy?
+Text: Ming House customization information.
+Question: Can you make a dish less spicy?
+Answer: Some dishes may be adjusted to be less spicy. Please call the restaurant to confirm whether a particular dish can be modified.
+
+score=0.47235439999999995
+Source: menu_information
+Topic: lunch_specials
+Title: Lunch Specials
+Text: Ming House Lunch Specials menu information.
+Lunch Specials are served with pork fried rice and a choice between one egg roll or one can of soda. Lunch Specials are served only during lunch time from the time of opening to 3:00 PM.
+
+score=0.4422425
+Source: menu_information
+Topic: all_day_specials
+Title: All Day Specials
+Text: Ming House All Day Specials menu information.
+All Day Specials have two types. There is a D# type with 3 sides with pork fried rice. There is a E# type with 2 sides with pork fried rice.
+
+score=0.40081120000000003
+Source: menu_information
+Topic: chef_specialties
+Title: Chef's Specialties
+Text: Ming House Chef's Specialties menu information.
+Chef's Specialties are served with a side of white rice. One size
+
+Assistant: As per the Ming House menu, there are no Lunch Specials available that are spicy.
+
+However, here are spicy options from other categories:
+
+- 82. Hot & Spicy Beef ($14.75) - Beef category
+- 68. Hot & Spicy Chicken ($14.45) - Poultry category, served with a side of white rice
+- C15. Hot & Spicy Chicken ($11.95) - Special Combination Plates, served with pork fried rice and one egg roll
+- S6. Beef w. Orange Flavor ($14.85) - Chef's Specialties, served with a side of white rice
+- S9. Triple Delight w. Garlic Sauce ($14.35) - Chef's Specialties, served with a side of white rice
+- D1. General Tsos Chicken: Crab Rangoons: Chicken Wings ($12.65) - All Day Special
+- E2. General Tsos Chicken: Crab Rangoon ($10.85) - All Day Special
+- D15. Chicken w. Garlic Sauce: Chicken Wings: Boneless Ribs ($12.65) - All Day Special
+- 22. Hot & Sour Soup (Pt $3.45, Qt $5.75) - Soup category
+
+Let me know if you want details about any of these dishes or more spicy choices!
+
+
+Customer: Show me something cheap.
+
+--- CURRENT MENU CONSTRAINTS ---
+category=None group_type=None protein=None spicy=None exclude=[] persistent_exclude=[] min_price=None max_price=None size=None option=None menu_number=None dish_name=None similar_to=None
+
+--- EFFECTIVE MENU CONSTRAINTS ---
+category=None group_type=None protein=None spicy=None exclude=[] persistent_exclude=[] min_price=None max_price=None size=None option=None menu_number=None dish_name=None similar_to=None
+
+--- CHROMA WHERE ---
+None
+
+ MENU SCORES
+INFO SCORES
+
+--- Show me something cheap. ---
+
+FOLLOW-UP:
+True
+
+ACTIVE MENU ITEM:
+None
+
+ACTIVE INFORMATION TOPIC:
+None
+
+ROUTE:
+both
+
+ORIGINAL QUERY:
+Show me something cheap.
+
+REWRITTEN QUERY:
+Show me something cheap.
+
+RAW MENU RESULTS:
+score=0.26950467
+Menu number: O2
+Name: Made Crisp Noodles
+Category: Other
+Proteins: None
 Spicy: No
 Available sizes and prices:
-- (Pt): $10.45
-- (Qt): $14.75
+- -1: $1.00
 
-score=0.52171
+score=0.26378214
+Menu number: 56
+Name: Chicken w. Bean Curd
+Category: Poultry
+Proteins: chicken
+Spicy: No
+Available sizes and prices:
+- (Pt): $9.95
+- (Qt): $14.45
+
+score=0.25620469999999995
+Menu number: 109
+Name: Bean Curd Home Style
+Category: Vegetable
+Proteins: None
+Spicy: No
+Available sizes and prices:
+- Price: $10.35
+
+score=0.25289399999999995
+Menu number: A2
+Name: Fried Half Chicken
+Category: American Dishes
+Proteins: chicken
+Spicy: No
+Available sizes and prices:
+- [w. French Fries]: $11.45
+- [w. Plain Fried Rice]: $11.45
+- [w. Pork Fried Rice]: $11.85
+- [w. Chicken Fried Rice]: $11.85
+- [w. Vegetable Fried Rice]: $11.85
+- [w. Beef Fried Rice]: $12.25
+- [w. Shrimp Fried Rice]: $12.25
+
+score=0.25144219999999995
 Menu number: 74
 Name: Beef w. Chinese Vegetable
 Category: Beef
@@ -590,90 +1551,431 @@ Available sizes and prices:
 - (Pt): $10.45
 - (Qt): $14.75
 
-score=0.52059364
-Menu number: S6
-Name: Beef w. Orange Flavor
-Category: Chefs Specialties
-Proteins: beef
-Spicy: Yes
-Available sizes and prices:
-- Price: $14.85
-
-score=0.51681602
-Menu number: 84
-Name: Beef w. Eggplant
-Category: Beef
-Proteins: beef
+score=0.2496935
+Menu number: 114
+Name: Sauteed String Beans
+Category: Vegetable
+Proteins: None
 Spicy: No
 Available sizes and prices:
-- Price: $14.75
+- Price: $10.35
 
-score=0.51405963
-Menu number: L19
-Name: Beef w. Mixed Vegetable
+score=0.2489424
+Menu number: 59
+Name: Chicken w. Black Bean Sauce
+Category: Poultry
+Proteins: chicken
+Spicy: No
+Available sizes and prices:
+- (Pt): $9.95
+- (Qt): $14.45
+
+score=0.24876810000000005
+Menu number: 71
+Name: Chicken w. String Beans
+Category: Poultry
+Proteins: chicken
+Spicy: No
+Available sizes and prices:
+- Price: $14.45
+
+score=0.24744564000000002
+Menu number: 23
+Name: Vegetable & Bean Curd Soup
+Category: Soup
+Proteins: None
+Spicy: No
+Available sizes and prices:
+- (Pt): $3.45
+- (Qt): $5.75
+
+score=0.24731800000000004
+Menu number: 50
+Name: Pork w. Snow Peas
+Category: Pork
+Proteins: pork
+Spicy: No
+Available sizes and prices:
+- (Pt): $9.35
+- (Qt): $12.95
+
+score=0.24714844999999996
+Menu number: 86
+Name: Shrimp w. Bean Curd
+Category: Shrimp
+Proteins: shrimp
+Spicy: No
+Available sizes and prices:
+- (Pt): $10.45
+- (Qt): $14.75
+
+score=0.24665709999999996
+Menu number: L10
+Name: Shrimp w. Chinese Vegetable
 Category: Lunch Special
-Proteins: beef
+Proteins: shrimp
 Spicy: No
 Available sizes and prices:
 - Price: $10.25
 
-score=0.5137363699999999
-Menu number: 82
-Name: Hot & Spicy Beef
-Category: Beef
-Proteins: beef
-Spicy: Yes
-Available sizes and prices:
-- Price: $14.75
-
-score=0.5118032699999999
-Menu number: 80
-Name: Beef w. Garlic Sauce
-Category: Beef
-Proteins: beef
-Spicy: Yes
-Available sizes and prices:
-- Price: $14.75
-
-score=0.49218976000000003
-Menu number: 78
-Name: Szechuan Beef
-Category: Beef
-Proteins: beef
-Spicy: Yes
-Available sizes and prices:
-- Price: $14.75
-
-score=0.48469549999999995
-Menu number: L5
-Name: Beef w. Broccoli
-Category: Lunch Special
-Proteins: beef
+score=0.24621179999999998
+Menu number: 55
+Name: Pork w. Mixed Vegetable
+Category: Pork
+Proteins: pork
 Spicy: No
 Available sizes and prices:
-- Price: $10.25
+- (Pt): $9.35
+- (Qt): $12.95
 
-score=0.48311293
-Menu number: C11
-Name: Beef w. Broccoli
-Category: Special Combination Plates
-Proteins: beef
+score=0.24601907
+Menu number: 89
+Name: Shrimp w. Snow Peas
+Category: Shrimp
+Proteins: shrimp
 Spicy: No
 Available sizes and prices:
-- Price: $11.95
+- (Pt): $10.45
+- (Qt): $14.75
 
-score=0.47591554999999997
-Menu number: 79
-Name: Hunan Beef
-Category: Beef
-Proteins: beef
-Spicy: Yes
+score=0.24553009999999997
+Menu number: O3
+Name: White Rice
+Category: Other
+Proteins: None
+Spicy: No
 Available sizes and prices:
-- Price: $14.75
+- (Sm): $3.00
+- (Lg): $4.50
 
 
 FILTERED MENU RESULTS:
-score=0.54278293
+
+RAW INFO RESULTS:
+score=0.19983697
+Source: faq
+Topic: delivery
+Title: Is there a delivery fee?
+Text: Ming House delivery information.
+Question: Is there a delivery fee?
+Answer: The delivery fee is usually $2.00, but it may vary depending on distance, weather, or holidays.
+
+score=0.19127613
+Source: faq
+Topic: minimum_order
+Title: Is there a minimum order?
+Text: Ming House minimum order information.
+Question: Is there a minimum order?
+Answer: There is no minimum for pickup or dine-in orders. The delivery minimum is $15.00. The minimum for credit card, debit card, or tap-to-pay purchases is $10.00.
+
+score=0.18847139999999996
+Source: menu_information
+Topic: all_day_specials
+Title: All Day Specials
+Text: Ming House All Day Specials menu information.
+All Day Specials have two types. There is a D# type with 3 sides with pork fried rice. There is a E# type with 2 sides with pork fried rice.
+
+score=0.1831001
+Source: dish_description
+Topic: mei_fun
+Title: Mei Fun
+Text: What is Mei Fun?
+Mei Fun description: Mei Fun are the thin, white, rice noodles
+
+
+FILTERED INFO RESULTS:
+Assistant: The retrieved context does not contain specific pricing information for all menu items to identify the cheapest options. Could you please specify a category or type of dish you are interested in? I can then help you find affordable choices from those.
+
+
+Customer: reset
+Assistant: Conversation memory cleared.
+Customer: I don't eat beef.
+
+--- CURRENT MENU CONSTRAINTS ---
+category=None group_type=None protein=None spicy=None exclude=[] persistent_exclude=['beef'] min_price=None max_price=None size=None option=None menu_number=None dish_name=None similar_to=None
+
+--- EFFECTIVE MENU CONSTRAINTS ---
+category=None group_type=None protein=None spicy=None exclude=['beef'] persistent_exclude=['beef'] min_price=None max_price=None size=None option=None menu_number=None dish_name=None similar_to=None
+
+--- CHROMA WHERE ---
+None
+
+ MENU SCORES
+INFO SCORES
+
+--- I don't eat beef. ---
+
+FOLLOW-UP:
+False
+
+ACTIVE MENU ITEM:
+None
+
+ACTIVE INFORMATION TOPIC:
+None
+
+ROUTE:
+menu
+
+ORIGINAL QUERY:
+I don't eat beef.
+
+REWRITTEN QUERY:
+I don't eat beef.
+
+RAW MENU RESULTS:
+
+FILTERED MENU RESULTS:
+
+RAW INFO RESULTS:
+
+FILTERED INFO RESULTS:
+Assistant: Since you don't eat beef, I can help you find menu options without beef. However, I would need to know more about what kind of dishes or flavors you prefer—such as poultry, seafood, vegetarian, or specific types of Chinese dishes—to make good suggestions. Could you please let me know your preferences?
+
+
+Customer: Show me something spicy.
+
+--- CURRENT MENU CONSTRAINTS ---
+category=None group_type=None protein=None spicy=True exclude=[] persistent_exclude=[] min_price=None max_price=None size=None option=None menu_number=None dish_name=None similar_to=None
+
+--- EFFECTIVE MENU CONSTRAINTS ---
+category=None group_type=None protein=None spicy=True exclude=['beef'] persistent_exclude=[] min_price=None max_price=None size=None option=None menu_number=None dish_name=None similar_to=None
+
+--- CHROMA WHERE ---
+{'spicy': True}
+
+ MENU SCORES
+INFO SCORES
+
+--- Show me something spicy. ---
+
+FOLLOW-UP:
+True
+
+ACTIVE MENU ITEM:
+None
+
+ACTIVE INFORMATION TOPIC:
+None
+
+ROUTE:
+menu
+
+ORIGINAL QUERY:
+Show me something spicy.
+
+REWRITTEN QUERY:
+Previous customer question: I don't eat beef.. 
+Customer follow-up: Show me something spicy.
+
+RAW MENU RESULTS:
+score=0.46452373
+Menu number: L26
+Name: Hot & Spicy Chicken or Beef
+Category: Lunch Special
+Proteins: beef, chicken
+Spicy: Yes
+Available sizes and prices:
+- (Chicken): $10.25
+
+score=0.39752483000000005
+Menu number: 68
+Name: Hot & Spicy Chicken
+Category: Poultry
+Proteins: chicken
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.45
+
+score=0.39132639999999996
+Menu number: 110
+Name: Szechuan Tofu
+Category: Vegetable
+Proteins: None
+Spicy: Yes
+Available sizes and prices:
+- Price: $10.35
+
+score=0.38932323
+Menu number: L24
+Name: Hunan Chicken or Beef
+Category: Lunch Special
+Proteins: beef, chicken
+Spicy: Yes
+Available sizes and prices:
+- (Chicken): $10.25
+
+score=0.38920639999999995
+Menu number: C15
+Name: Hot & Spicy Chicken
+Category: Special Combination Plates
+Proteins: chicken
+Spicy: Yes
+Available sizes and prices:
+- Price: $11.95
+
+score=0.38147175
+Menu number: 110A
+Name: Mapo Tofu
+Category: Vegetable
+Proteins: pork
+Spicy: Yes
+Available sizes and prices:
+- Price: $10.35
+
+score=0.37104285000000004
+Menu number: S12
+Name: Chicken w. Orange Flavor
+Category: Chefs Specialties
+Proteins: chicken
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.05
+
+score=0.3671955
+Menu number: 54
+Name: Hunan Pork
+Category: Pork
+Proteins: pork
+Spicy: Yes
+Available sizes and prices:
+- Price: $12.95
+
+
+FILTERED MENU RESULTS:
+score=0.46452373
+Menu number: L26
+Name: Hot & Spicy Chicken or Beef
+Category: Lunch Special
+Proteins: beef, chicken
+Spicy: Yes
+Available sizes and prices:
+- (Chicken): $10.25
+
+score=0.39752483000000005
+Menu number: 68
+Name: Hot & Spicy Chicken
+Category: Poultry
+Proteins: chicken
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.45
+
+score=0.39132639999999996
+Menu number: 110
+Name: Szechuan Tofu
+Category: Vegetable
+Proteins: None
+Spicy: Yes
+Available sizes and prices:
+- Price: $10.35
+
+score=0.38932323
+Menu number: L24
+Name: Hunan Chicken or Beef
+Category: Lunch Special
+Proteins: beef, chicken
+Spicy: Yes
+Available sizes and prices:
+- (Chicken): $10.25
+
+score=0.38920639999999995
+Menu number: C15
+Name: Hot & Spicy Chicken
+Category: Special Combination Plates
+Proteins: chicken
+Spicy: Yes
+Available sizes and prices:
+- Price: $11.95
+
+score=0.38147175
+Menu number: 110A
+Name: Mapo Tofu
+Category: Vegetable
+Proteins: pork
+Spicy: Yes
+Available sizes and prices:
+- Price: $10.35
+
+score=0.37104285000000004
+Menu number: S12
+Name: Chicken w. Orange Flavor
+Category: Chefs Specialties
+Proteins: chicken
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.05
+
+score=0.3671955
+Menu number: 54
+Name: Hunan Pork
+Category: Pork
+Proteins: pork
+Spicy: Yes
+Available sizes and prices:
+- Price: $12.95
+
+
+RAW INFO RESULTS:
+
+FILTERED INFO RESULTS:
+Assistant: Here are some spicy options without beef for you:
+
+- L26. Hot & Spicy Chicken (Lunch Special) - $10.25
+  Served with pork fried rice and a choice of one egg roll or one can of soda.
+
+- 68. Hot & Spicy Chicken (Poultry) - $14.45
+  Served with a side of white rice.
+
+- 110. Szechuan Tofu (Vegetable) - $10.35
+
+- L24. Hunan Chicken (Lunch Special) - $10.25
+  Served with pork fried rice and a choice of one egg roll or one can of soda.
+
+- C15. Hot & Spicy Chicken (Special Combination Plates) - $11.95
+  Served with pork fried rice and one egg roll.
+
+- S12. Chicken w. Orange Flavor (Chefs Specialties) - $14.05
+
+Would you like to know more about any of these dishes?
+
+
+Customer: Show me something with beef.
+
+--- CURRENT MENU CONSTRAINTS ---
+category=None group_type=None protein='beef' spicy=None exclude=[] persistent_exclude=[] min_price=None max_price=None size=None option=None menu_number=None dish_name=None similar_to=None
+
+--- EFFECTIVE MENU CONSTRAINTS ---
+category=None group_type=None protein='beef' spicy=None exclude=[] persistent_exclude=[] min_price=None max_price=None size=None option=None menu_number=None dish_name=None similar_to=None
+
+--- CHROMA WHERE ---
+None
+
+ MENU SCORES
+INFO SCORES
+
+--- Show me something with beef. ---
+
+FOLLOW-UP:
+True
+
+ACTIVE MENU ITEM:
+None
+
+ACTIVE INFORMATION TOPIC:
+None
+
+ROUTE:
+menu
+
+ORIGINAL QUERY:
+Show me something with beef.
+
+REWRITTEN QUERY:
+Show me something with beef.
+
+RAW MENU RESULTS:
+score=0.51231575
 Menu number: 81
 Name: Beef w. Mixed Vegetable
 Category: Beef
@@ -683,7 +1985,7 @@ Available sizes and prices:
 - (Pt): $10.45
 - (Qt): $14.75
 
-score=0.53700703
+score=0.5063573699999999
 Menu number: 76
 Name: Beef w. Snow Peas
 Category: Beef
@@ -693,17 +1995,7 @@ Available sizes and prices:
 - (Pt): $10.45
 - (Qt): $14.75
 
-score=0.53002673
-Menu number: 77
-Name: Beef w. Mushrooms
-Category: Beef
-Proteins: beef
-Spicy: No
-Available sizes and prices:
-- (Pt): $10.45
-- (Qt): $14.75
-
-score=0.5285126
+score=0.5047714
 Menu number: 85
 Name: Beef w. Bean Curd
 Category: Beef
@@ -712,7 +2004,7 @@ Spicy: No
 Available sizes and prices:
 - Price: $14.75
 
-score=0.5278086
+score=0.4993309
 Menu number: 83
 Name: Beef w. Broccoli
 Category: Beef
@@ -722,7 +2014,17 @@ Available sizes and prices:
 - (Pt): $10.45
 - (Qt): $14.75
 
-score=0.52171
+score=0.49762916999999995
+Menu number: 77
+Name: Beef w. Mushrooms
+Category: Beef
+Proteins: beef
+Spicy: No
+Available sizes and prices:
+- (Pt): $10.45
+- (Qt): $14.75
+
+score=0.4952584
 Menu number: 74
 Name: Beef w. Chinese Vegetable
 Category: Beef
@@ -732,7 +2034,7 @@ Available sizes and prices:
 - (Pt): $10.45
 - (Qt): $14.75
 
-score=0.52059364
+score=0.49379134
 Menu number: S6
 Name: Beef w. Orange Flavor
 Category: Chefs Specialties
@@ -741,34 +2043,7 @@ Spicy: Yes
 Available sizes and prices:
 - Price: $14.85
 
-score=0.51681602
-Menu number: 84
-Name: Beef w. Eggplant
-Category: Beef
-Proteins: beef
-Spicy: No
-Available sizes and prices:
-- Price: $14.75
-
-score=0.51405963
-Menu number: L19
-Name: Beef w. Mixed Vegetable
-Category: Lunch Special
-Proteins: beef
-Spicy: No
-Available sizes and prices:
-- Price: $10.25
-
-score=0.5137363699999999
-Menu number: 82
-Name: Hot & Spicy Beef
-Category: Beef
-Proteins: beef
-Spicy: Yes
-Available sizes and prices:
-- Price: $14.75
-
-score=0.5118032699999999
+score=0.48696995
 Menu number: 80
 Name: Beef w. Garlic Sauce
 Category: Beef
@@ -777,7 +2052,34 @@ Spicy: Yes
 Available sizes and prices:
 - Price: $14.75
 
-score=0.49218976000000003
+score=0.48684775999999996
+Menu number: L19
+Name: Beef w. Mixed Vegetable
+Category: Lunch Special
+Proteins: beef
+Spicy: No
+Available sizes and prices:
+- Price: $10.25
+
+score=0.48620843999999996
+Menu number: 82
+Name: Hot & Spicy Beef
+Category: Beef
+Proteins: beef
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.75
+
+score=0.48426086
+Menu number: 84
+Name: Beef w. Eggplant
+Category: Beef
+Proteins: beef
+Spicy: No
+Available sizes and prices:
+- Price: $14.75
+
+score=0.46889793999999996
 Menu number: 78
 Name: Szechuan Beef
 Category: Beef
@@ -786,7 +2088,7 @@ Spicy: Yes
 Available sizes and prices:
 - Price: $14.75
 
-score=0.48469549999999995
+score=0.45935524000000005
 Menu number: L5
 Name: Beef w. Broccoli
 Category: Lunch Special
@@ -795,7 +2097,7 @@ Spicy: No
 Available sizes and prices:
 - Price: $10.25
 
-score=0.48311293
+score=0.4575291
 Menu number: C11
 Name: Beef w. Broccoli
 Category: Special Combination Plates
@@ -804,53 +2106,211 @@ Spicy: No
 Available sizes and prices:
 - Price: $11.95
 
-score=0.47591554999999997
-Menu number: 79
-Name: Hunan Beef
+score=0.4516346
+Menu number: C9
+Name: Beef w. Chinese Vegetable
+Category: Special Combination Plates
+Proteins: beef
+Spicy: No
+Available sizes and prices:
+- Price: $11.95
+
+
+FILTERED MENU RESULTS:
+score=0.51231575
+Menu number: 81
+Name: Beef w. Mixed Vegetable
+Category: Beef
+Proteins: beef
+Spicy: No
+Available sizes and prices:
+- (Pt): $10.45
+- (Qt): $14.75
+
+score=0.5063573699999999
+Menu number: 76
+Name: Beef w. Snow Peas
+Category: Beef
+Proteins: beef
+Spicy: No
+Available sizes and prices:
+- (Pt): $10.45
+- (Qt): $14.75
+
+score=0.5047714
+Menu number: 85
+Name: Beef w. Bean Curd
+Category: Beef
+Proteins: beef
+Spicy: No
+Available sizes and prices:
+- Price: $14.75
+
+score=0.4993309
+Menu number: 83
+Name: Beef w. Broccoli
+Category: Beef
+Proteins: beef
+Spicy: No
+Available sizes and prices:
+- (Pt): $10.45
+- (Qt): $14.75
+
+score=0.49762916999999995
+Menu number: 77
+Name: Beef w. Mushrooms
+Category: Beef
+Proteins: beef
+Spicy: No
+Available sizes and prices:
+- (Pt): $10.45
+- (Qt): $14.75
+
+score=0.4952584
+Menu number: 74
+Name: Beef w. Chinese Vegetable
+Category: Beef
+Proteins: beef
+Spicy: No
+Available sizes and prices:
+- (Pt): $10.45
+- (Qt): $14.75
+
+score=0.49379134
+Menu number: S6
+Name: Beef w. Orange Flavor
+Category: Chefs Specialties
+Proteins: beef
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.85
+
+score=0.48696995
+Menu number: 80
+Name: Beef w. Garlic Sauce
 Category: Beef
 Proteins: beef
 Spicy: Yes
 Available sizes and prices:
 - Price: $14.75
 
+score=0.48684775999999996
+Menu number: L19
+Name: Beef w. Mixed Vegetable
+Category: Lunch Special
+Proteins: beef
+Spicy: No
+Available sizes and prices:
+- Price: $10.25
+
+score=0.48620843999999996
+Menu number: 82
+Name: Hot & Spicy Beef
+Category: Beef
+Proteins: beef
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.75
+
+score=0.48426086
+Menu number: 84
+Name: Beef w. Eggplant
+Category: Beef
+Proteins: beef
+Spicy: No
+Available sizes and prices:
+- Price: $14.75
+
+score=0.46889793999999996
+Menu number: 78
+Name: Szechuan Beef
+Category: Beef
+Proteins: beef
+Spicy: Yes
+Available sizes and prices:
+- Price: $14.75
+
+score=0.45935524000000005
+Menu number: L5
+Name: Beef w. Broccoli
+Category: Lunch Special
+Proteins: beef
+Spicy: No
+Available sizes and prices:
+- Price: $10.25
+
+score=0.4575291
+Menu number: C11
+Name: Beef w. Broccoli
+Category: Special Combination Plates
+Proteins: beef
+Spicy: No
+Available sizes and prices:
+- Price: $11.95
+
+score=0.4516346
+Menu number: C9
+Name: Beef w. Chinese Vegetable
+Category: Special Combination Plates
+Proteins: beef
+Spicy: No
+Available sizes and prices:
+- Price: $11.95
+
 
 RAW INFO RESULTS:
 
 FILTERED INFO RESULTS:
-Assistant: Here are some dishes with beef from Ming House:
+Assistant: Here are some Beef dishes available at Ming House:
 
 - 81. Beef w. Mixed Vegetable
-  - Pt: $10.45
-  - Qt: $14.75
+  - (Pt): $10.45
+  - (Qt): $14.75
+
 - 76. Beef w. Snow Peas
-  - Pt: $10.45
-  - Qt: $14.75
-- 77. Beef w. Mushrooms
-  - Pt: $10.45
-  - Qt: $14.75
+  - (Pt): $10.45
+  - (Qt): $14.75
+
 - 85. Beef w. Bean Curd - $14.75
+
 - 83. Beef w. Broccoli
-  - Pt: $10.45
-  - Qt: $14.75
+  - (Pt): $10.45
+  - (Qt): $14.75
+
+- 77. Beef w. Mushrooms
+  - (Pt): $10.45
+  - (Qt): $14.75
+
 - 74. Beef w. Chinese Vegetable
-  - Pt: $10.45
-  - Qt: $14.75
-- S6. Beef w. Orange Flavor (spicy) - $14.85
-- 84. Beef w. Eggplant - $14.75
+  - (Pt): $10.45
+  - (Qt): $14.75
+
+- S6. Beef w. Orange Flavor (Spicy) - $14.85
+
+- 80. Beef w. Garlic Sauce (Spicy) - $14.75
+
+- L19. Beef w. Mixed Vegetable (Lunch Special)
+  - $10.25
+  - Served with pork fried rice and a choice of one egg roll or one can of soda.
+
 - 82. Hot & Spicy Beef - $14.75
-- 80. Beef w. Garlic Sauce (spicy) - $14.75
-- 78. Szechuan Beef (spicy) - $14.75
-- 79. Hunan Beef (spicy) - $14.75
 
-For lunch specials with beef:
+- 84. Beef w. Eggplant - $14.75
 
-- L19. Beef w. Mixed Vegetable - $10.25 (served with pork fried rice and one egg roll or one can of soda)
-- L5. Beef w. Broccoli - $10.25 (served with pork fried rice and one egg roll or one can of soda)
+- 78. Szechuan Beef (Spicy) - $14.75
 
-For special combination plates:
+- L5. Beef w. Broccoli (Lunch Special)
+  - $10.25
+  - Served with pork fried rice and a choice of one egg roll or one can of soda.
 
-- C11. Beef w. Broccoli - $11.95 (served with pork fried rice and one egg roll)
+- C11. Beef w. Broccoli (Special Combination Plate)
+  - $11.95
+  - Served with pork fried rice and one egg roll.
 
-Let me know if you want suggestions or details about any of these!
+- C9. Beef w. Chinese Vegetable (Special Combination Plate)
+  - $11.95
+  - Served with pork fried rice and one egg roll.
+
+Please let me know if you'd like more details or recommendations!
 
 

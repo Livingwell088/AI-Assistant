@@ -58,7 +58,7 @@ class MingHouseAssistant:
         self.active_info_topic: str | None = None
 
         self.active_menu_constraints: MenuConstraints | None = None
-        self.persistent_menu_prferences: MenuConstraints | None = None
+        self.persistent_menu_preferences: MenuConstraints | None = None
 
 
     def debug_results(self, label, results):
@@ -471,6 +471,7 @@ class MingHouseAssistant:
                 or constraints.menu_number is not None
                 or constraints.dish_name is not None
                 or constraints.exclude
+                or constraints.persistent_exclude
                 or constraints.similar_to is not None
             )
         )
@@ -739,7 +740,8 @@ class MingHouseAssistant:
         self.active_menu_subject = None
         self.active_menu_item = None
         self.active_menu_constraints = None
-        self.persistent_menu_prferences = None
+        self.persistent_menu_preferences = None
+        
 
 
     def extract_menu_constraints(self, query: str) -> MenuConstraints:
@@ -759,6 +761,7 @@ class MingHouseAssistant:
     - group_type
     - protein
     - exclude
+    - persistent_exclude
     - spicy
     - min_price
     - max_price
@@ -799,11 +802,39 @@ class MingHouseAssistant:
     - "Fried Half Chicken with Pork Fried Rice" -> dish_name = "Fried Half Chicken", option = "Pork Fried Rice"
 
     Exclusion Rules:
-    - exclude contains anything the customer explicitly does not want.
-    - "I don't eat beef" -> exclude = ["beef"]
-    - "No lunch specials" -> exclude = ["lunch special"]
-    - "Anything except shrimp fried rice" -> exclude = ["shrimp fried rice"]
-    - "No spicy dishes" should use spicy = false, not exclude = ["spicy"].
+    - exclude contains temporary exclusions for the current menu search.
+    - persistent_exclude contains longer-lived customer food preferences or restrictions.
+
+    Use persistent_exclude when the customer describes something they generally
+    do not eat, cannot eat, dislike, avoid, or are allergic to.
+
+    - "I don't eat beef"
+    -> persistent_exclude = ["beef"]
+
+    - "I don't like broccoli"
+    -> persistent_exclude = ["broccoli"]
+
+    - "I'm allergic to peanuts"
+    -> persistent_exclude = ["peanuts"]
+
+    - "I avoid pork"
+    -> persistent_exclude = ["pork"]
+
+    Use exclude when the customer is only narrowing the current search.
+    
+
+    - "No lunch specials"
+    -> exclude = ["lunch special"]
+
+    - "Anything except shrimp fried rice"
+    -> exclude = ["shrimp fried rice"]
+
+    - "Show me chicken, but not the combination plates"
+    -> exclude = ["combination plates"]
+
+    Do not put the same exclusion in both fields.
+    "No spicy dishes" should use spicy = false rather than either exclusion field.
+
     
     Similar to Rules:
     - dish_name is the dish the customer is directly asking about.
@@ -1227,14 +1258,25 @@ class MingHouseAssistant:
                     return False
 
             elif normalized in proteins:
-                valid_options = [
+                if len(proteins) == 1:
+                    return False
+                
+                protein_options = [
                     option for option in options
+                    if any(protein in option for protein in proteins)
+                ]
+
+                if not protein_options:
+                    return False
+
+                valid_options = [
+                    option for option in protein_options
                     if normalized not in option
                 ]
 
                 if not valid_options:
                     return False
-
+                
                 continue
 
             # If name has the exclusion
@@ -1509,27 +1551,16 @@ class MingHouseAssistant:
     def update_persistent_preferences(self, current: MenuConstraints) -> None:
         """Saves longer-lived customer preferences"""
 
-        if self.persistent_menu_prferences is None:
-            self.persistent_menu_prferences = MenuConstraints()
+        if self.persistent_menu_preferences is None:
+            self.persistent_menu_preferences = MenuConstraints()
 
         # Add new exclusions
-        if current.exclude:
-            self.persistent_menu_prferences.exclude = list({
-                *self.persistent_menu_prferences.exclude,
-                *current.exclude
+        if current.persistent_exclude:
+            self.persistent_menu_preferences.persistent_exclude = list({
+                *self.persistent_menu_preferences.persistent_exclude,
+                *current.persistent_exclude
             })
 
-        # Expliciting requesting something of a previous exclusion
-        # if current.protein:
-        #     requested_protein = (
-        #         current.protein.strip().lower()
-        #     )
-
-        #     self.persistent_menu_prferences.exclude = [
-        #         exclusion 
-        #         for exclusion in self.persistent_menu_prferences.exclude
-        #         if exclusion.strip().lower() != requested_protein
-        #     ]
 
         positive_values = set()
 
@@ -1557,10 +1588,10 @@ class MingHouseAssistant:
 
         # Remove persistent exclusions contradicted
         # by an explicit positive request.
-        self.persistent_menu_prferences.exclude = [
+        self.persistent_menu_preferences.persistent_exclude = [
             exclusion
             for exclusion
-            in self.persistent_menu_prferences.exclude
+            in self.persistent_menu_preferences.persistent_exclude
             if (
                 exclusion.strip().lower()
                 not in positive_values
@@ -1569,18 +1600,18 @@ class MingHouseAssistant:
             )
         ]
 
-        
+
 
     def apply_persistent_preferences(self, constraints: MenuConstraints) -> MenuConstraints:
         """Apply persistent customer preferences to a menu request"""
 
-        if self.persistent_menu_prferences is None:
+        if self.persistent_menu_preferences is None:
             return constraints
 
         merged = constraints.model_copy(deep=True)
 
         merged.exclude = list({
-            *self.persistent_menu_prferences.exclude,
+            *self.persistent_menu_preferences.persistent_exclude,
             *merged.exclude    
         })
 

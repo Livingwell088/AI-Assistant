@@ -192,9 +192,23 @@ def test_current():
         # "What's similar to General Tso's Chicken?",
         # "What's a good first-time order?"
 
-        "Show me combination plates with no beef.",
-        "Show me spicy lunch specials with no beef.",
-        "Show me something with beef"
+        # "Show me combination plates with no beef.",
+        # "Show me spicy lunch specials with no beef.",
+        # "Show me something with beef"
+
+        "I'm looking for something spicy.",
+        "I don't eat beef.",
+        "Show me something cheap.",
+        "reset",
+        "Show me something spicy.",
+        "No lunch specials.",
+        "Show me something cheap.",
+        "reset",
+        "I don't eat beef.",
+        "Show me something spicy.",
+        "Show me something with beef."
+
+
     ]
     # main_test(questions)
     # print()
