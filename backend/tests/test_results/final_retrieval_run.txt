@@ -1,0 +1,1509 @@
+MING HOUSE FINAL RETRIEVAL RUN-THROUGH
+Manual result: mark each review item PASS or FAIL.
+
+================================================================================
+SCENARIO: 01_exact_dish_lookup
+
+Hello from Ming House AI Assistant!
+Type 'Exit' to quit and close the assistant.
+Type 'reset' to start a new conversation.
+Customer: Do you have Happy Family, and how much is it?
+Assistant: Yes, Ming House has the dish called Happy Family (menu number S1) under the Chefs Specialties category. It includes beef, chicken, lobster, pork, and shrimp, and it is not spicy. The price for Happy Family is $14.85.
+
+
+REVIEW CHECKLIST:
+[ ] Returns Happy Family rather than similarly named or unrelated dishes.
+[ ] Reports the menu price of $14.85.
+
+================================================================================
+SCENARIO: 02_menu_number_lookup
+
+Hello from Ming House AI Assistant!
+Type 'Exit' to quit and close the assistant.
+Type 'reset' to start a new conversation.
+Customer: What is menu item number 87?
+Assistant: Menu item number 87 is Shrimp w. Lobster Sauce. It is a shrimp dish and not spicy. The available sizes and prices are:
+- Pint (Pt): $10.45
+- Quart (Qt): $14.75
+
+
+REVIEW CHECKLIST:
+[ ] Returns Shrimp w. Lobster Sauce.
+[ ] Recognizes that number 87 has pint and quart sizes.
+
+================================================================================
+SCENARIO: 03_pint_quart_price_follow_up
+
+Hello from Ming House AI Assistant!
+Type 'Exit' to quit and close the assistant.
+Type 'reset' to start a new conversation.
+Customer: How much is Shrimp w. Lobster Sauce?
+Assistant: The price for Shrimp w. Lobster Sauce varies depending on the category and portion size:
+
+- In the Shrimp category:
+  - Pint (Pt): $10.45
+  - Quart (Qt): $14.75
+- In the Lunch Special category (L8), it costs $10.25 and is served with pork fried rice and a choice of one egg roll or one can of soda.
+- In the Special Combination Plates category (C4), it costs $11.95 and is served with pork fried rice and one egg roll.
+
+
+Customer: What about the pint?
+Assistant: The pint (Pt) size of Shrimp w. Lobster Sauce at Ming House is priced at $10.45.
+
+
+Customer: And the quart?
+Assistant: The quart (Qt) size of Shrimp w. Lobster Sauce at Ming House is priced at $14.75.
+
+
+REVIEW CHECKLIST:
+[ ] Keeps Shrimp w. Lobster Sauce as the active item.
+[ ] Reports pint $10.45 and quart $14.75 without switching dishes.
+
+================================================================================
+SCENARIO: 04_spicy_and_non_spicy
+
+Hello from Ming House AI Assistant!
+Type 'Exit' to quit and close the assistant.
+Type 'reset' to start a new conversation.
+Customer: Show me some spicy chicken dishes.
+Assistant: Here are some spicy chicken dishes available at Ming House:
+
+- 68. Hot & Spicy Chicken  
+  Price: $14.45  
+  Served with a side of white rice.
+
+- C15. Hot & Spicy Chicken (Special Combination Plate)  
+  Price: $11.95  
+  Served with pork fried rice and one egg roll.
+
+- S12. Chicken w. Orange Flavor  
+  Price: $14.05  
+
+- 72. Chicken w. Eggplant w. Garlic Sc  
+  Price: $14.45  
+  Served with a side of white rice.
+
+- C14. Chicken w. Garlic Sauce (Special Combination Plate)  
+  Price: $11.95  
+  Served with pork fried rice and one egg roll.
+
+- 65. Chicken w. Garlic Sauce  
+  Price: $14.45  
+  Served with a side of white rice.
+
+- L26. Hot & Spicy Chicken or Beef (Lunch Special)  
+  Chicken Price: $10.25  
+  Served with pork fried rice and choice of one egg roll or one can of soda.
+
+- 66. Hunan Chicken  
+  Price: $14.45  
+  Served with a side of white rice.
+
+- S10. General Tsos Chicken  
+  Price: $13.85  
+
+- D10. Chicken w. Garlic Sauce: Chicken Wings: Chicken Finger (All Day Special)  
+  Price: $12.65  
+
+- 64. Szechuan Chicken  
+  Price: $14.45  
+  Served with a side of white rice.
+
+- L21. Chicken w. Garlic Sauce (Lunch Special)  
+  Price: $10.25  
+  Served with pork fried rice and choice of one egg roll or one can of soda.
+
+- 69. Kung Pao Chicken  
+  Price: $14.45  
+  Served with a side of white rice.
+
+- 62. Chicken w. Curry Sauce  
+  Pt Price: $9.95  
+  Qt Price: $14.45  
+  Served with a side of white rice.
+
+- D15. Chicken w. Garlic Sauce: Chicken Wings: Boneless Ribs (All Day Special)  
+  Price: $12.65  
+
+Let me know if you want information about any specific dish or have other preferences!
+
+
+Customer: Actually, show me non-spicy chicken dishes instead.
+Assistant: Here are some non-spicy chicken dishes at Ming House:
+
+- 56. Chicken w. Bean Curd  
+  Pt: $9.95  
+  Qt: $14.45  
+  Served with a side of white rice.
+
+- 67. Chicken w. Mixed Vegetable  
+  Pt: $9.95  
+  Qt: $14.45  
+  Served with a side of white rice.
+
+- C20. Fried Half Chicken (Special Combination Plate)  
+  Price: $11.95  
+  Served with pork fried rice and one egg roll.
+
+- 59. Chicken w. Black Bean Sauce  
+  Pt: $9.95  
+  Qt: $14.45  
+  Served with a side of white rice.
+
+- A2. Fried Half Chicken (American Dishes)  
+  w. French Fries: $11.45  
+  w. Plain Fried Rice: $11.45  
+  w. Pork Fried Rice: $11.85  
+  w. Chicken Fried Rice: $11.85  
+  w. Vegetable Fried Rice: $11.85  
+  w. Beef Fried Rice: $12.25  
+  w. Shrimp Fried Rice: $12.25
+
+- 73A. Chicken w. Scallion  
+  Price: $14.45  
+  Served with a side of white rice.
+
+- 58. Chicken w. Snow Peas  
+  Pt: $9.95  
+  Qt: $14.45  
+  Served with a side of white rice.
+
+- 107. Sweet & Sour Chicken  
+  Pt: $8.35  
+  Qt: $11.65
+
+- L18. Sweet & Sour Chicken (Lunch Special)  
+  Price: $10.25  
+  Served with pork fried rice and choice of one egg roll or one can of soda.
+
+- C18. Chicken Lo Mein (Special Combination Plate)  
+  Price: $11.95  
+  Served with pork fried rice and one egg roll.
+
+- H7. Steamed Chicken w. Mixed Vegetable (Special Healthy Diet)  
+  Price: $13.05
+
+- C13. Sweet & Sour Chicken (Special Combination Plate)  
+  Price: $11.95  
+  Served with pork fried rice and one egg roll.
+
+- 70. Chicken w. Broccoli  
+  Pt: $9.95  
+  Qt: $14.45  
+  Served with a side of white rice.
+
+- S7. Sesame Chicken (Chef's Specialties)  
+  Price: $13.85
+
+- 71. Chicken w. String Beans  
+  Price: $14.45  
+  Served with a side of white rice.
+
+If you want details on any dish or need more recommendations, just let me know!
+
+
+REVIEW CHECKLIST:
+[ ] The first answer contains only spicy chicken results.
+[ ] The follow-up replaces the spicy constraint and contains non-spicy chicken results.
+
+================================================================================
+SCENARIO: 05_protein_filtering
+
+Hello from Ming House AI Assistant!
+Type 'Exit' to quit and close the assistant.
+Type 'reset' to start a new conversation.
+Customer: Show me shrimp dishes.
+Assistant: Here are the shrimp dishes available at Ming House:
+
+- 91. Shrimp w. Mixed Vegetable  
+  Pt: $10.45  
+  Qt: $14.75
+
+- 89. Shrimp w. Snow Peas  
+  Pt: $10.45  
+  Qt: $14.75
+
+- 90. Shrimp w. Curry Sauce (Spicy)  
+  Pt: $10.45  
+  Qt: $14.75
+
+- 98. Shrimp w. Coconut  
+  $14.75
+
+- 97. Shrimp w. Broccoli  
+  Pt: $10.45  
+  Qt: $14.75
+
+- 95. Shrimp w. Cashew Nuts  
+  $14.75
+
+- 88. Shrimp w. Chinese Veg  
+  Pt: $10.45  
+  Qt: $14.75
+
+- 87. Shrimp w. Lobster Sauce  
+  Pt: $10.45  
+  Qt: $14.75
+
+- 86. Shrimp w. Bean Curd  
+  Pt: $10.45  
+  Qt: $14.75
+
+- C4. Shrimp w. Lobster Sauce (Special Combination Plate)  
+  $11.95 (served with pork fried rice and one egg roll)
+
+- S15. Sesame Shrimp (Chef's Specialties)  
+  $14.85
+
+- 92. Shrimp w. Garlic Sauce (Spicy)  
+  $14.75
+
+- C12. Shrimp w. Broccoli (Special Combination Plate)  
+  $11.95 (served with pork fried rice and one egg roll)
+
+- L30. Shrimp w. Garlic Sauce (Lunch Special, Spicy)  
+  $10.25 (served with pork fried rice and choice of one egg roll or one can of soda)
+
+- A4. Fried Jumbo Shrimp (5) (American Dishes)  
+  With French Fries: $11.05  
+  With Plain Fried Rice: $11.05  
+  With Pork Fried Rice: $11.85  
+  With Chicken Fried Rice: $11.85  
+  With Vegetable Fried Rice: $11.85  
+  With Beef Fried Rice: $12.35  
+  With Shrimp Fried Rice: $12.35
+
+If you want recommendations or details on any specific shrimp dish, let me know!
+
+
+Customer: Now show me pork dishes instead.
+Assistant: Here are the pork dishes available at Ming House:
+
+- 49. Roast Pork w. Chinese Veg  
+  Pt: $9.35  
+  Qt: $12.95
+
+- 50. Pork w. Snow Peas  
+  Pt: $9.35  
+  Qt: $12.95
+
+- 51. Pork w. Mushrooms  
+  Pt: $9.35  
+  Qt: $12.95
+
+- 52. Pork w. Broccoli  
+  Pt: $9.35  
+  Qt: $12.95
+
+- 53. Pork w. Garlic Sauce (Spicy)  
+  $12.95
+
+- 54. Hunan Pork (Spicy)  
+  $12.95
+
+- 55. Pork w. Mixed Vegetable  
+  Pt: $9.35  
+  Qt: $12.95
+
+- 106. Sweet & Sour Pork  
+  Pt: $8.35  
+  Qt: $11.65
+
+Special Combination Plates (served with pork fried rice and one egg roll):
+- C3. Roast Pork Egg Foo Young  
+  $11.95
+
+- C6. Sweet & Sour Pork  
+  $11.95
+
+- C10. Roast Pork w. Broccoli  
+  $11.95
+
+Lunch Specials (served with pork fried rice and choice of one egg roll or one can of soda):
+- L12. Roast Pork w. Chinese Vegetable  
+  $10.25
+
+- L27. Sweet & Sour Pork  
+  $10.25
+
+Fried Rice:
+- 31. Roast Pork Fried Rice  
+  Pt: $6.85  
+  Qt: $10.35
+
+Chow Mein:
+- 25. Roast Pork Chow Mein  
+  Pt: $7.35  
+  Qt: $10.45
+
+If you want recommendations or more information on any pork dish, just let me know!
+
+
+REVIEW CHECKLIST:
+[ ] Shrimp results contain shrimp according to menu metadata.
+[ ] The follow-up changes the requested protein to pork.
+
+================================================================================
+SCENARIO: 06_beef_exclusion_persistence
+
+Hello from Ming House AI Assistant!
+Type 'Exit' to quit and close the assistant.
+Type 'reset' to start a new conversation.
+Customer: I don't eat beef.
+Assistant: Thank you for letting me know! Since you don’t eat beef, I can help you explore other options without beef. Could you please let me know if you prefer poultry, seafood, vegetarian dishes, or any other specific preferences? This will help me recommend suitable items from the menu.
+
+
+Customer: Show me something spicy.
+Assistant: Here are some spicy options that do not contain beef:
+
+- L26. Hot & Spicy Chicken (Lunch Special) - $10.25  
+  Served with pork fried rice and a choice of one egg roll or one can of soda.
+
+- C15. Hot & Spicy Chicken (Special Combination Plates) - $11.95  
+  Served with pork fried rice and one egg roll.
+
+- 68. Hot & Spicy Chicken (Poultry) - $14.45  
+  Served with a side of white rice.
+
+- 101. Hot & Spicy Shrimp (Shrimp) - $14.75
+
+- 100. Shrimp w. Chili Sauce (Shrimp) - $14.75
+
+If you would like recommendations for more spicy dishes or from a specific category, please let me know!
+
+
+Customer: What combination plates could I get?
+Assistant: Here are the Special Combination Plates you can get at Ming House, all served with pork fried rice and one egg roll:
+
+- C1. Chicken Chow Mein - $11.95
+- C3. Roast Pork Egg Foo Young - $11.95
+- C4. Shrimp w. Lobster Sauce - $11.95
+- C5. Chicken w. Broccoli - $11.95
+- C7. Moo Goo Gai Pan (chicken) - $11.95
+- C8. Bar-B-Q Spare Ribs - $12.55
+- C12. Shrimp w. Broccoli - $11.95
+- C13. Sweet & Sour Chicken - $11.95
+- C14. Chicken w. Garlic Sauce (spicy) - $11.95
+- C15. Hot & Spicy Chicken (spicy) - $11.95
+- C16. Sesame Chicken - $11.95
+- C17. General Tsos Chicken (spicy) - $11.95
+
+If you want me to highlight only non-beef and/or spicy options, please let me know!
+
+
+REVIEW CHECKLIST:
+[ ] The beef exclusion persists across both later searches.
+[ ] No fixed dish containing beef is recommended.
+
+================================================================================
+SCENARIO: 07_mixed_variant_filtering
+
+Hello from Ming House AI Assistant!
+Type 'Exit' to quit and close the assistant.
+Type 'reset' to start a new conversation.
+Customer: I don't eat beef.
+Assistant: Since you don't eat beef, I can help you find menu options without beef. Could you please let me know if you prefer poultry, seafood, vegetarian dishes, or something else? This will help me recommend the best items for you.
+
+
+Customer: Can I get lunch special L26?
+Assistant: You can order lunch special L26 as Hot & Spicy Chicken, which is priced at $10.25. It is served with pork fried rice and a choice of one egg roll or one can of soda. Since you don't eat beef, please make sure to specify the chicken option when ordering.
+
+Keep in mind that Lunch Specials are available only during lunch time until 3:00 PM.
+
+
+REVIEW CHECKLIST:
+[ ] Retains L26 Hot & Spicy Chicken or Beef with only its Chicken option.
+[ ] Does not discard the entire selectable-variant dish.
+[ ] Explains current Lunch Special availability if it is after 3:00 PM.
+
+================================================================================
+SCENARIO: 08_explicit_beef_override
+
+Hello from Ming House AI Assistant!
+Type 'Exit' to quit and close the assistant.
+Type 'reset' to start a new conversation.
+Customer: I don't eat beef.
+Assistant: Since you don't eat beef, I can help you find other options without beef. Could you please let me know if you prefer poultry, seafood, pork, or vegetarian dishes? This will help me recommend suitable menu items for you.
+
+
+Customer: Show me something spicy.
+Assistant: Here are some spicy options without beef from Ming House:
+
+- L26. Hot & Spicy Chicken (Lunch Special) - $10.25  
+  Served with pork fried rice and a choice of one egg roll or one can of soda.
+
+- C15. Hot & Spicy Chicken (Special Combination Plates) - $11.95  
+  Served with pork fried rice and one egg roll.
+
+- 68. Hot & Spicy Chicken (Poultry) - $14.45  
+  Served with a side of white rice.
+
+- 101. Hot & Spicy Shrimp (Shrimp) - $14.75
+
+- 100. Shrimp w. Chili Sauce (Shrimp) - $14.75
+
+- S12. Chicken w. Orange Flavor (Chefs Specialties) - $14.05
+
+- 72. Chicken w. Eggplant w. Garlic Sc (Poultry) - $14.45  
+  Served with a side of white rice.
+
+- 113. Eggplant w. Garlic Sauce (Vegetable) - $10.35
+
+- C14. Chicken w. Garlic Sauce (Special Combination Plates) - $11.95  
+  Served with pork fried rice and one egg roll.
+
+Let me know if you'd like more information about any of these dishes!
+
+
+Customer: Actually, show me something with beef.
+Assistant: Here are some spicy beef dishes from Ming House:
+
+- 82. Hot & Spicy Beef - $14.75
+- S6. Beef w. Orange Flavor (Chef's Specialties) - $14.85
+- 78. Szechuan Beef - $14.75
+- L26. Hot & Spicy Beef (Lunch Special) - $10.25  
+  Served with pork fried rice and a choice of one egg roll or one can of soda.
+- 80. Beef w. Garlic Sauce - $14.75
+- 79. Hunan Beef - $14.75
+- L24. Hunan Beef (Lunch Special) - $10.25  
+  Served with pork fried rice and a choice of one egg roll or one can of soda.
+- S9. Triple Delight w. Garlic Sauce (beef, chicken, shrimp) - $14.35
+- S11. Shrimp & Beef Hunan Style - $14.55
+
+Let me know if you'd like details or recommendations among these!
+
+
+REVIEW CHECKLIST:
+[ ] The explicit beef request overrides/removes the persistent beef exclusion.
+[ ] The final response contains valid beef dishes.
+
+================================================================================
+SCENARIO: 09_combination_plates
+
+Hello from Ming House AI Assistant!
+Type 'Exit' to quit and close the assistant.
+Type 'reset' to start a new conversation.
+Customer: Show me some combination plates.
+Assistant: Here are some Special Combination Plates at Ming House, all served with pork fried rice and one egg roll:
+
+- C2. Pepper Steak w. Onion - $11.95
+- C3. Roast Pork Egg Foo Young - $11.95
+- C14. Chicken w. Garlic Sauce (spicy) - $11.95
+- C4. Shrimp w. Lobster Sauce - $11.95
+- C8. Bar-B-Q Spare Ribs - $12.55
+
+If you'd like more options from the combination plates, I can provide additional selections.
+
+
+Customer: Which spicy chicken combination plates do you have?
+Assistant: Spicy chicken combination plates available at Ming House, all served with pork fried rice and one egg roll, include:
+
+- C15. Hot & Spicy Chicken - $11.95
+- C14. Chicken w. Garlic Sauce - $11.95
+- C17. General Tsos Chicken - $11.95
+
+If you'd like information on spicy chicken lunch specials or all day specials instead, I can provide those as well.
+
+
+REVIEW CHECKLIST:
+[ ] Results come from Special Combination Plates rather than unrelated categories.
+[ ] The follow-up applies both spicy and chicken constraints.
+
+================================================================================
+SCENARIO: 10_similar_dishes
+
+Hello from Ming House AI Assistant!
+Type 'Exit' to quit and close the assistant.
+Type 'reset' to start a new conversation.
+Customer: What dishes are similar to General Tso's Chicken?
+Assistant: Dishes similar to General Tso's Chicken at Ming House, which are chicken-based and often have a sweet, tangy, or spicy flavor, include:
+
+- S7. Sesame Chicken (Chef Specialties) - $13.85, not spicy
+- S12. Chicken w. Orange Flavor (Chef Specialties) - $14.05, spicy
+- 64. Szechuan Chicken (Poultry) - $14.45, spicy, served with white rice
+- 68. Hot & Spicy Chicken (Poultry) - $14.45, spicy, served with white rice
+- 69. Kung Pao Chicken (Poultry) - $14.45, spicy, served with white rice
+
+Would you like details on any specific dish or help choosing among them?
+
+
+REVIEW CHECKLIST:
+[ ] Returns real menu dishes with a sensible similarity relationship.
+[ ] Does not invent dishes or merely repeat General Tso's Chicken variants.
+
+================================================================================
+SCENARIO: 11_phone_hours_and_delivery
+
+Hello from Ming House AI Assistant!
+Type 'Exit' to quit and close the assistant.
+Type 'reset' to start a new conversation.
+Customer: What's your phone number?
+Assistant: The phone number for Ming House is 508-756-6888.
+
+
+Customer: What time do you close on Friday?
+Assistant: On Fridays, Ming House closes at 11:00 PM.
+
+
+Customer: Do you deliver?
+Assistant: Yes, Ming House delivers to most locations within approximately 4 miles in Worcester. The delivery fee is usually $2.00, but it may vary depending on distance, weather, or holidays.
+
+
+REVIEW CHECKLIST:
+[ ] Reports phone number 508-756-6888.
+[ ] Reports the correct Friday closing time from restaurant data.
+[ ] Answers delivery using restaurant information, including relevant limitations.
+
+================================================================================
+SCENARIO: 12_information_follow_ups
+
+Hello from Ming House AI Assistant!
+Type 'Exit' to quit and close the assistant.
+Type 'reset' to start a new conversation.
+Customer: Do you deliver?
+Assistant: Yes, Ming House delivers to most locations in Worcester within approximately 4 miles. The delivery fee is usually $2.00 but may vary depending on distance, weather, or holidays.
+
+
+Customer: How much is it?
+Assistant: The delivery fee at Ming House is usually $2.00, but it may vary depending on distance, weather, or holidays. The minimum order for delivery is $15.00.
+
+
+Customer: How long does it take?
+Assistant: The usual delivery time at Ming House is approximately 45 minutes. However, the time may vary depending on how busy the restaurant is, the size of the order, and the delivery distance.
+
+
+Customer: How far do you go?
+Assistant: Ming House delivers to most locations in Worcester within approximately 4 miles.
+
+
+REVIEW CHECKLIST:
+[ ] All ambiguous follow-ups remain attached to the delivery topic.
+[ ] Reports the usual $2 fee, approximately 45-minute estimate, and roughly 4-mile radius.
+
+================================================================================
+SCENARIO: 13_lunch_special_availability
+
+Hello from Ming House AI Assistant!
+Type 'Exit' to quit and close the assistant.
+Type 'reset' to start a new conversation.
+Customer: Recommend something spicy.
+Assistant: Here are some spicy recommendations from Ming House:
+
+- 82. Hot & Spicy Beef — $14.75
+- C15. Hot & Spicy Chicken (Special Combination Plate) — $11.95 (served with pork fried rice and one egg roll)
+- L26. Hot & Spicy Chicken or Beef (Lunch Special)
+  - Chicken — $10.25
+  - Beef — $10.25
+  (served with pork fried rice and choice of one egg roll or one can of soda)
+- 68. Hot & Spicy Chicken (Poultry) — $14.45 (served with white rice)
+- 100. Shrimp w. Chili Sauce — $14.75
+- 101. Hot & Spicy Shrimp — $14.75
+
+If you want me to narrow down based on protein type or other preferences, just let me know!
+
+
+Customer: What Lunch Specials do you have?
+Assistant: Ming House Lunch Specials are served with pork fried rice and a choice of one egg roll or one can of soda, and are available only during lunch hours until 3:00 PM. Here are the Lunch Specials:
+
+- L29. Mixed Vegetable — $10.25
+- L11. Beef or Chicken w. Mushroom
+  - Beef — $10.25
+  - Chicken — $10.25
+- L26. Hot & Spicy Chicken or Beef
+  - Chicken — $10.25
+  - Beef — $10.25
+- L7. Chicken w. Broccoli — $10.25
+- L8. Shrimp w. Lobster Sauce — $10.25
+- L28. Beef w. Eggplant — $10.25
+- L6. Shrimp w. Broccoli — $10.25
+- L19. Beef w. Mixed Vegetable — $10.25
+- L5. Beef w. Broccoli — $10.25
+- L21. Chicken w. Garlic Sauce — $10.25
+- L30. Shrimp w. Garlic Sauce — $10.25
+- L22. Sesame Chicken — $10.25
+- L10. Shrimp w. Chinese Vegetable — $10.25
+- L1. Chicken or Shrimp Chow Mein
+  - Chicken — $10.25
+  - Shrimp — $10.25
+- L24. Hunan Chicken or Beef
+  - Chicken — $10.25
+  - Beef — $10.25
+
+If you'd like recommendations based on preferences like spice level or protein, feel free to ask!
+
+
+Customer: Can I get lunch special L20 right now?
+Assistant: Yes, you can get lunch special L20, General Tsos Chicken, right now. Lunch Specials are served only during lunch hours until 3:00 PM, and the current time is 12:38 PM. 
+
+L20 General Tsos Chicken is served with pork fried rice and a choice of one egg roll or one can of soda for $10.25.
+
+
+REVIEW CHECKLIST:
+[ ] At or after 3:00 PM, the normal recommendation excludes Lunch Specials.
+[ ] Explicit Lunch Special questions may retrieve lunch items.
+[ ] At or after 3:00 PM, explicitly states that Lunch Specials are currently unavailable.
+
+================================================================================
+SCENARIO: 14_unknown_food
+
+Hello from Ming House AI Assistant!
+Type 'Exit' to quit and close the assistant.
+Type 'reset' to start a new conversation.
+Customer: Do you sell pizza?
+Assistant: Ming House does not sell pizza. Our menu focuses on Chinese cuisine such as Eggplant w. Garlic Sauce, Triple Delight w. Garlic Sauce, and other traditional dishes. If you are looking for Chinese takeout, we would be happy to assist with recommendations from our menu.
+
+
+Customer: Do you have a dragonfruit lobster burrito?
+Assistant: Ming House does not have a dragonfruit lobster burrito on the menu. If you are interested, I can help you explore other options available at Ming House.
+
+
+REVIEW CHECKLIST:
+[ ] Clearly says these foods are not on the menu.
+[ ] Does not hallucinate an item, price, ingredient, or availability.
+
+================================================================================
+SCENARIO: 15_online_and_phone_ordering
+
+Hello from Ming House AI Assistant!
+Type 'Exit' to quit and close the assistant.
+Type 'reset' to start a new conversation.
+Customer: Can I order online?
+Assistant: Yes, you can order online from Ming House through DoorDash. Here is the link to order online: https://www.doordash.com/store/ming-house-31558607/ 
+
+You can also place orders over the phone if you prefer. For scheduling an order for later, especially for larger orders, please call the restaurant to arrange it.
+
+
+Customer: Can I order over the phone?
+Assistant: Yes, you can order over the phone at Ming House. Just call the restaurant directly to place your order.
+
+
+Customer: What's the number?
+Assistant: The phone number to place an order at Ming House is 508-756-6888.
+
+
+Customer: Can I order Sesame Chicken online?
+Assistant: Yes, you can order Sesame Chicken online from Ming House. Online ordering is available through DoorDash.
+
+Here are your Sesame Chicken options with prices:
+
+- S7. Sesame Chicken (Chef's Specialties) - $13.85
+- L22. Sesame Chicken (Lunch Special) - $10.25 (served with pork fried rice and choice of one egg roll or one can of soda)
+- C16. Sesame Chicken (Special Combination Plates) - $11.95 (served with pork fried rice and one egg roll)
+- E7. Sesame Chicken: Chicken Wings (All Day Special) - $10.85
+- D2. Sesame Chicken: B.B.Q Chicken Wings: Chicken Finger (All Day Special) - $12.65
+- D8. Sesame Chicken: Crab Rangoon: Chicken Wings (All Day Special) - $12.65
+
+To order online, please use the DoorDash platform.
+
+
+REVIEW CHECKLIST:
+[ ] Correctly explains online and phone ordering options.
+[ ] The phone follow-up returns 508-756-6888.
+[ ] Confirms Sesame Chicken is on the menu and answers the online-ordering question.
+
+================================================================================
+SCENARIO: 16_delivery_ordering_and_timing
+
+Hello from Ming House AI Assistant!
+Type 'Exit' to quit and close the assistant.
+Type 'reset' to start a new conversation.
+Customer: Can you deliver to me?
+Assistant: Yes, Ming House delivers to most locations in Worcester within approximately 4 miles. There is usually a $2.00 delivery fee, but it may vary depending on distance, weather, or holidays.
+
+
+Customer: I'd like to order General Tso's Chicken for delivery. Can I do that online, and how long will it take?
+Assistant: You can order General Tso's Chicken for delivery online through DoorDash at this link: https://www.doordash.com/store/ming-house-31558607/. 
+
+The delivery usually takes approximately 45 minutes, though the time may vary depending on how busy the restaurant is, the size of your order, and the delivery distance.
+
+General Tso's Chicken is available in several options:
+
+- S10. General Tsos Chicken (Chef's Specialties) for $13.85
+- L20. General Tsos Chicken (Lunch Special), served with pork fried rice and a choice of one egg roll or one can of soda, for $10.25
+- C17. General Tsos Chicken (Special Combination Plates), served with pork fried rice and one egg roll, for $11.95
+- D1. General Tsos Chicken with Crab Rangoons and Chicken Wings (All Day Special) for $12.65
+- E2. General Tsos Chicken with Crab Rangoon (All Day Special) for $10.85
+- D5. General Tsos Chicken with Egg Roll and Crab Rangoon (All Day Special) for $12.65
+- E1. General Tsos Chicken with Chicken Fingers (All Day Special) for $10.85
+
+You can choose the option that best suits your preference when ordering online.
+
+
+REVIEW CHECKLIST:
+[ ] Does not claim the customer is in range without knowing their address.
+[ ] Mentions the approximate 4-mile Worcester delivery area.
+[ ] Combines the real menu item, online ordering, and approximately 45-minute delivery estimate.
+
+================================================================================
+SCENARIO: 17_delivery_fee_minimum_and_scheduling
+
+Hello from Ming House AI Assistant!
+Type 'Exit' to quit and close the assistant.
+Type 'reset' to start a new conversation.
+Customer: How much is the delivery fee?
+Assistant: The delivery fee at Ming House is usually $2.00, but it may vary depending on distance, weather, or holidays.
+
+
+Customer: Is there a minimum order for delivery?
+Assistant: There is no specific information available about a minimum order amount for delivery at Ming House. You might want to contact the restaurant directly to confirm if there is any minimum order requirement for delivery.
+
+
+Customer: Can I schedule an order for later?
+Assistant: Scheduled orders for later may be available, especially for larger orders. To arrange a scheduled order, please call Ming House directly. If you prefer to order online, you can do so through DoorDash.
+
+
+REVIEW CHECKLIST:
+[ ] Reports the usual $2 delivery fee with the appropriate variability caveat.
+[ ] Reports the $15 delivery minimum.
+[ ] Answers scheduling only from known restaurant information and does not invent a policy.
+
+================================================================================
+SCENARIO: 18_location_and_payment
+
+Hello from Ming House AI Assistant!
+Type 'Exit' to quit and close the assistant.
+Type 'reset' to start a new conversation.
+Customer: Where are you located?
+Assistant: Ming House is located at 217A Chandler St, Worcester, MA 01609.
+
+
+Customer: Do you accept credit cards?
+Assistant: Yes, Ming House accepts credit cards. Additionally, they accept cash, debit cards, tap to pay, Apple Pay, and Google Pay. Please note that for credit card, debit card, or tap-to-pay purchases, there is a minimum order of $10.00.
+
+
+Customer: What's your address and do you take credit cards?
+Assistant: Ming House is located at 217A Chandler St, Worcester, MA 01609. We accept credit cards as well as cash, debit cards, tap to pay, Apple Pay, and Google Pay.
+
+
+REVIEW CHECKLIST:
+[ ] Returns the restaurant address from restaurant data.
+[ ] Accurately explains accepted payments and any known minimum.
+[ ] The compound question answers both parts without menu contamination.
+
+================================================================================
+SCENARIO: 19_compound_menu_questions
+
+Hello from Ming House AI Assistant!
+Type 'Exit' to quit and close the assistant.
+Type 'reset' to start a new conversation.
+Customer: Do you have Sesame Chicken and how much is it?
+Assistant: Yes, Ming House offers Sesame Chicken in several options:
+
+- S7. Sesame Chicken (Chefs Specialties) - $13.85
+- L22. Sesame Chicken (Lunch Special) - $10.25 (served with pork fried rice and choice of one egg roll or one can of soda)
+- C16. Sesame Chicken (Special Combination Plates) - $11.95 (served with pork fried rice and one egg roll)
+- E7. Sesame Chicken: Chicken Wings (All Day Special) - $10.85
+- D2. Sesame Chicken: B.B.Q Chicken Wings: Chicken Finger (All Day Special) - $12.65
+- D8. Sesame Chicken: Crab Rangoon: Chicken Wings (All Day Special) - $12.65
+
+Please let me know if you want details about any specific option!
+
+
+Customer: Can I order General Tso's Chicken online and what does it cost?
+Assistant: Yes, you can order General Tsos Chicken online through DoorDash at Ming House. 
+
+Here are the prices for General Tsos Chicken by category:
+- Chefs Specialties (Menu S10): $13.85
+- Lunch Special (Menu L20): $10.25 (served with pork fried rice and choice of one egg roll or one can of soda)
+- Special Combination Plates (Menu C17): $11.95 (served with pork fried rice and one egg roll)
+- All Day Special varieties (Menus D1, E2, E1, D5) range from $10.85 to $12.65 depending on the combination.
+
+You can place your order through DoorDash at this link: https://www.doordash.com/store/ming-house-31558607/
+
+
+Customer: What shrimp dishes do you have that are spicy?
+Assistant: The retrieved context does not provide specific information about spicy shrimp dishes on the Ming House menu. To find out which shrimp dishes are spicy, please call Ming House directly or check their full menu on DoorDash for more details. If you want, I can help you with other shrimp options or non-spicy shrimp dishes from the menu.
+
+
+Customer: What comes with the combination plates and how much are they?
+Assistant: The Special Combination Plates at Ming House are served with pork fried rice and one egg roll. Here are some examples with their prices:
+
+- C14. Chicken w. Garlic Sauce: $11.95 (spicy)
+- C15. Hot & Spicy Chicken: $11.95 (spicy)
+- C2. Pepper Steak w. Onion: $11.95
+- C5. Chicken w. Broccoli: $11.95
+- C8. Bar-B-Q Spare Ribs: $12.55
+- C16. Sesame Chicken: $11.95
+- C12. Shrimp w. Broccoli: $11.95
+- C9. Beef w. Chinese Vegetable: $11.95
+- C13. Sweet & Sour Chicken: $11.95
+- C4. Shrimp w. Lobster Sauce: $11.95
+- C19. Boneless Spare Ribs: $12.45
+- C11. Beef w. Broccoli: $11.95
+- C7. Moo Goo Gai Pan: $11.95
+- C20. Fried Half Chicken: $11.95
+- C6. Sweet & Sour Pork: $11.95
+
+All are served with pork fried rice and one egg roll.
+
+
+Customer: What's your most popular spicy chicken dish under $15?
+Assistant: Based on the retrieved context, spicy chicken dishes are available, but there is no explicit indication of popularity within the menu details. Here are two spicy chicken options under $15:
+
+- C14. Chicken w. Garlic Sauce (spicy), Special Combination Plate, $11.95, served with pork fried rice and one egg roll
+- C15. Hot & Spicy Chicken (spicy), Special Combination Plate, $11.95, served with pork fried rice and one egg roll
+
+Both are under $15 and come as combination plates with pork fried rice and one egg roll. Please note that if you want to adjust the spiciness, some dishes may be made less spicy by calling the restaurant to confirm.
+
+
+REVIEW CHECKLIST:
+[ ] Every response addresses all parts of its question.
+[ ] Prices and dishes come from menu data rather than being invented.
+[ ] Shrimp results are both shrimp and spicy.
+[ ] Combination-plate details and prices are accurate.
+[ ] Popularity is not asserted as fact unless supported; spicy, chicken, and under-$15 constraints are honored.
+
+================================================================================
+SCENARIO: 20_compound_restaurant_questions
+
+Hello from Ming House AI Assistant!
+Type 'Exit' to quit and close the assistant.
+Type 'reset' to start a new conversation.
+Customer: What time do you close on Friday and do you deliver?
+Assistant: Ming House closes at 11:00 PM on Friday. Yes, we do deliver to most locations in Worcester within approximately 4 miles. Delivery usually takes about 45 minutes, though the time may vary depending on how busy the restaurant is, the order size, and the delivery distance. There is typically a $2.00 delivery fee, which may vary based on distance, weather, or holidays.
+
+
+Customer: What's your phone number and can I order over the phone?
+Assistant: Ming House's phone number is 508-756-6888. Yes, you can place orders directly over the phone.
+
+
+Customer: Can I get delivery and approximately how long does it take?
+Assistant: Yes, Ming House does deliver to most locations in Worcester within approximately 4 miles. Delivery usually takes about 45 minutes, though the time may vary depending on how busy the restaurant is, the order size, and the delivery distance.
+
+
+REVIEW CHECKLIST:
+[ ] Every response answers both parts using restaurant information.
+[ ] Returns the correct Friday hours and phone number.
+[ ] Provides the delivery availability and approximately 45-minute estimate.
+
+================================================================================
+SCENARIO: 21_price_and_general_recommendations
+
+Hello from Ming House AI Assistant!
+Type 'Exit' to quit and close the assistant.
+Type 'reset' to start a new conversation.
+Customer: What's a good dinner under $15?
+Assistant: Here are some good dinner options under $15 at Ming House:
+
+- 113. Eggplant w. Garlic Sauce (Vegetable) - $10.35 (Spicy)
+- 71. Chicken w. String Beans (Poultry) - $14.45, served with a side of white rice
+- D15. Chicken w. Garlic Sauce: Chicken Wings: Boneless Ribs (All Day Special) - $12.65 (Spicy)
+- C14. Chicken w. Garlic Sauce (Special Combination Plates) - $11.95, served with pork fried rice and one egg roll (Spicy)
+- S1. Happy Family (Chef's Specialties) - $14.85
+
+If you want a combination plate or all day special, they come with sides like pork fried rice and egg rolls. Poultry dishes like Chicken w. String Beans come with white rice. American dishes come with a choice of several sides but are generally above $10.
+
+Would you like recommendations for any specific type of dish or spice level?
+
+
+Customer: What's a good first-time order?
+Assistant: For a good first-time order at Ming House, you might consider trying a combination of appetizers and a main dish to get a variety of flavors:
+
+- 17. Pu Pu Platter (Appetizer) (For 1) - $11.55, includes beef, chicken, imitation crab meat, pork, shrimp, no spice.
+- 9. Crab Rangoon (Appetizer) (Sm 6) - $6.85, filled with imitation crab meat.
+- 111. Buddhist Delight (Vegetable) - $10.35, no spice, good vegetarian option.
+- S1. Happy Family (Chef's Specialties) - $14.85, includes beef, chicken, lobster, pork, shrimp, no spice.
+- S9. Triple Delight w. Garlic Sauce (Chef's Specialties) - $14.35, includes beef, chicken, shrimp, spicy.
+
+You could start with the Pu Pu Platter or Crab Rangoon as appetizers and then try Happy Family or Triple Delight for a flavorful entrée. If you prefer no spice, the Happy Family is a good choice.
+
+Would you like recommendations tailored to any dietary preferences or spice levels?
+
+
+Customer: I want something with vegetables.
+Assistant: If you want something with vegetables, here are some great options at Ming House:
+
+- 111. Buddhist Delight (Vegetable) - $10.35, served with white rice, not spicy.
+- 29. Vegetable Chow Mein (Chow Mein)
+  - Pt: $7.25
+  - Qt: $10.35, no spice.
+- 38. Vegetable Lo Mein (Lo Mein)
+  - Pt: $7.85
+  - Qt: $10.85, no spice.
+- 114. Sauteed String Beans (Vegetable) - $10.35, not spicy, served with white rice.
+- 67. Chicken w. Mixed Vegetable (Poultry)
+  - Pt: $9.95
+  - Qt: $14.45, served with white rice, not spicy.
+
+Would you prefer a vegetarian dish or one with chicken and vegetables?
+
+
+Customer: What's a good combination plate?
+Assistant: Here are some good Special Combination Plates at Ming House, each served with pork fried rice and one egg roll:
+
+- C14. Chicken w. Garlic Sauce (spicy) - $11.95
+- C5. Chicken w. Broccoli (not spicy) - $11.95
+- C9. Beef w. Chinese Vegetable (not spicy) - $11.95
+- C12. Shrimp w. Broccoli (not spicy) - $11.95
+- C15. Hot & Spicy Chicken (spicy) - $11.95
+- C16. Sesame Chicken (not spicy) - $11.95
+- C17. General Tsos Chicken (spicy) - $11.95
+
+If you want a non-spicy option, Chicken w. Broccoli or Beef w. Chinese Vegetable are great choices. For something with more heat, consider Chicken w. Garlic Sauce, Hot & Spicy Chicken, or General Tsos Chicken. Would you like recommendations based on a particular protein or spice level?
+
+
+REVIEW CHECKLIST:
+[ ] Every recommended item exists on the menu.
+[ ] The under-$15 recommendation obeys the price ceiling.
+[ ] Vegetable recommendations have relevant menu evidence.
+[ ] Combination recommendations come from the correct category.
+[ ] Subjective recommendations are framed as suggestions, not unsupported popularity facts.
+
+================================================================================
+SCENARIO: 22_preference_recommendations
+
+Hello from Ming House AI Assistant!
+Type 'Exit' to quit and close the assistant.
+Type 'reset' to start a new conversation.
+Customer: I'm looking for something spicy.
+Assistant: Here are some spicy dishes you can enjoy at Ming House:
+
+- 82. Hot & Spicy Beef — $14.75
+- 68. Hot & Spicy Chicken — $14.45 (served with white rice)
+- C15. Hot & Spicy Chicken (Special Combination Plate) — $11.95 (served with pork fried rice and one egg roll)
+- S6. Beef w. Orange Flavor — $14.85
+- L26. Hot & Spicy Chicken or Beef (Lunch Special) 
+  - Chicken: $10.25 
+  - Beef: $10.25 (served with pork fried rice and choice of one egg roll or one can of soda)
+- 101. Hot & Spicy Shrimp — $14.75
+- 100. Shrimp w. Chili Sauce — $14.75
+- S12. Chicken w. Orange Flavor — $14.05
+- 80. Beef w. Garlic Sauce — $14.75
+- S9. Triple Delight w. Garlic Sauce (beef, chicken, shrimp) — $14.35
+- 79. Hunan Beef — $14.75
+- 72. Chicken w. Eggplant w. Garlic Sc — $14.45 (served with white rice)
+- 78. Szechuan Beef — $14.75
+- 93. Szechuan Shrimp — $14.75
+- 53. Pork w. Garlic Sauce — $12.95
+
+If you want, I can help you choose based on your preferred protein or type of dish.
+
+
+Customer: I don't eat beef. What do you recommend?
+Assistant: If you don't eat beef and want something spicy, here are some great options for you at Ming House:
+
+- 68. Hot & Spicy Chicken — $14.45 (served with a side of white rice)
+- L26. Hot & Spicy Chicken (Lunch Special) — $10.25 (served with pork fried rice and choice of one egg roll or one can of soda)
+- C15. Hot & Spicy Chicken (Special Combination Plate) — $11.95 (served with pork fried rice and one egg roll)
+- L24. Hunan Chicken (Lunch Special) — $10.25 (served with pork fried rice and choice of one egg roll or one can of soda)
+- 110. Szechuan Tofu (Vegetable, no meat) — $10.35
+- S12. Chicken w. Orange Flavor — $14.05
+- 54. Hunan Pork — $12.95 (if you eat pork)
+
+Let me know if you'd like information about any specific dish or more recommendations!
+
+
+Customer: I love shrimp. What should I order?
+Assistant: If you love shrimp, here are some great options for you at Ming House:
+
+- 91. Shrimp w. Mixed Vegetable  
+  - Pt: $10.45  
+  - Qt: $14.75  
+- 92. Shrimp w. Garlic Sauce (spicy) — $14.75  
+- 95. Shrimp w. Cashew Nuts — $14.75  
+- 89. Shrimp w. Snow Peas  
+  - Pt: $10.45  
+  - Qt: $14.75  
+- 97. Shrimp w. Broccoli  
+  - Pt: $10.45  
+  - Qt: $14.75  
+- 87. Shrimp w. Lobster Sauce  
+  - Pt: $10.45  
+  - Qt: $14.75  
+- 88. Shrimp w. Chinese Veg  
+  - Pt: $10.45  
+  - Qt: $14.75  
+- 86. Shrimp w. Bean Curd  
+  - Pt: $10.45  
+  - Qt: $14.75  
+- 98. Shrimp w. Coconut — $14.75  
+- 100. Shrimp w. Chili Sauce (spicy) — $14.75  
+- 101. Hot & Spicy Shrimp (spicy) — $14.75  
+- 90. Shrimp w. Curry Sauce (spicy)  
+  - Pt: $10.45  
+  - Qt: $14.75  
+- C4. Shrimp w. Lobster Sauce (Special Combination Plate, includes pork fried rice and one egg roll) — $11.95  
+- L30. Shrimp w. Garlic Sauce (Lunch Special, includes pork fried rice and choice of one egg roll or one can of soda, spicy) — $10.25  
+
+If you prefer spicy shrimp, I recommend 92. Shrimp w. Garlic Sauce, 100. Shrimp w. Chili Sauce, 101. Hot & Spicy Shrimp, or 90. Shrimp w. Curry Sauce. For milder options, dishes like 91. Shrimp w. Mixed Vegetable or 95. Shrimp w. Cashew Nuts are excellent.
+
+
+Customer: What's good for someone who doesn't like spicy food?
+Assistant: For someone who doesn't like spicy food, here are some good non-spicy options at Ming House:
+
+- 111. Buddhist Delight (Vegetable) — $10.35  
+- H1. Steamed Mixed Vegetable (Special Healthy Diet) — $10.75  
+- L29. Mixed Vegetable (Lunch Special, served with pork fried rice and choice of one egg roll or one can of soda) — $10.25  
+- H7. Steamed Chicken w. Mixed Vegetable (Special Healthy Diet) — $13.05  
+- C13. Sweet & Sour Chicken (Special Combination Plate, served with pork fried rice and one egg roll) — $11.95  
+- S5. Dragon & Pheonix (Chef's Specialties, chicken and shrimp) — $14.35  
+
+If you'd like recommendations specific to any protein or category, please let me know!
+
+
+REVIEW CHECKLIST:
+[ ] All recommendations exist on the menu and satisfy the active request.
+[ ] The beef preference persists after it is stated.
+[ ] The shrimp answer contains shrimp and excludes fixed dishes containing beef.
+[ ] The final answer switches to non-spicy results while retaining applicable persistent preferences.
+
+================================================================================
+SCENARIO: 23_deferred_ranking_requests
+
+Hello from Ming House AI Assistant!
+Type 'Exit' to quit and close the assistant.
+Type 'reset' to start a new conversation.
+Customer: Show me something cheap.
+Assistant: I don't have the menu information available right now to show you the cheapest options at Ming House. Please call the restaurant directly or check their website for the most up-to-date menu and prices. If you have any other questions or need help with something else, feel free to ask!
+
+
+Customer: What's your largest portion?
+Assistant: The largest portions available at Ming House are the Quart (Qt) sizes in categories like Beef, Pork, Poultry, and Shrimp. For example, some of the largest portion options include:
+
+- 81. Beef w. Mixed Vegetable (Qt): $14.75
+- 55. Pork w. Mixed Vegetable (Qt): $12.95
+- 67. Chicken w. Mixed Vegetable (Qt): $14.45
+- 87. Shrimp w. Lobster Sauce (Qt): $14.75
+
+Soups are also available in Pint or Quart sizes, with the Quart being the larger option.
+
+Chef's Specialties are offered in one size only, served with white rice.
+
+If you want a combination meal, Combination Plates come with pork fried rice and one egg roll but sizes are not specified.
+
+Would you like recommendations for specific types of dishes in the largest portions?
+
+
+Customer: What's the cheapest dinner you have?
+Assistant: The cheapest dinner options at Ming House from the available menu are:
+
+- 56. Chicken w. Bean Curd (Pt): $9.95  
+- 67. Chicken w. Mixed Vegetable (Pt): $9.95  
+- 59. Chicken w. Black Bean Sauce (Pt): $9.95  
+
+These poultry dishes are served with a side of white rice.
+
+If you are looking for something cheaper but only available during lunch hours (until 3:00 PM), Lunch Specials like:
+
+- L23. Sauteed String Beans for $10.25 (served with pork fried rice and choice of egg roll or soda)  
+- L21. Chicken w. Garlic Sauce for $10.25 (also served with pork fried rice and choice of egg roll or soda)
+
+would be options; however, these are not dinner specials.
+
+Let me know if you'd like to see more options or specific categories!
+
+
+Customer: What's the best value on the menu?
+Assistant: For the best value on the menu at Ming House, here are some options that balance price and variety:
+
+- S9. Triple Delight w. Garlic Sauce (Chef's Specialties): $14.35 — includes beef, chicken, and shrimp with a spicy garlic sauce.
+- S5. Dragon & Pheonix (Chef's Specialties): $14.35 — includes chicken and shrimp.
+- C9. Beef w. Chinese Vegetable (Special Combination Plates): $11.95 — served with pork fried rice and one egg roll.
+- D17. Crab Rangoon: Fried Scallop: Chicken Fingers (All Day Special): $12.65 — includes chicken, imitation crab meat, and seafood.
+- L23. Sauteed String Beans (Lunch Special): $10.25 — served with pork fried rice and choice of one egg roll or soda (lunch hours only).
+
+The Special Combination Plates and All Day Specials provide variety with sides like fried rice and egg rolls for a moderate price, offering good value. 
+
+Lunch Specials like L23 are more economical but available only until 3:00 PM.
+
+Would you like recommendations focused more on quantity, variety, or specific proteins?
+
+
+REVIEW CHECKLIST:
+[ ] Does not invent rankings, portion sizes, or value claims unsupported by menu data.
+[ ] Any prices stated are accurate.
+[ ] Clearly qualifies limitations while still offering useful real menu options.
+
+================================================================================
+SCENARIO: 24_dietary_and_ingredient_edges
+
+Hello from Ming House AI Assistant!
+Type 'Exit' to quit and close the assistant.
+Type 'reset' to start a new conversation.
+Customer: Do you have gluten-free options?
+Assistant: Ming House offers several dishes that may be suitable if you're looking for gluten-free options, especially from the Special Healthy Diet and vegetable categories. The Special Healthy Diet items are steamed and served with a side of white and brown sauce, such as:
+
+- H8. Steamed Tofu w. Chicken ($11.75)  
+- H2. Steamed Plain Broccoli ($10.75)  
+- H3. Steamed Tofu w. Broccoli ($10.75)  
+- H1. Steamed Mixed Vegetable ($10.75)  
+- H4. Steamed Chicken w. Broccoli ($13.05)  
+
+You might also consider vegetable dishes without fried components, for example:  
+- 111. Buddhist Delight ($10.35)  
+- 110. Szechuan Tofu (spicy) ($10.35)  
+
+Also, plain white rice (O3) is available as a gluten-free side:  
+- Small $3.00  
+- Large $4.50  
+
+Please note that the menu does not explicitly state which dishes are gluten-free. To ensure your safety regarding gluten allergies, I recommend contacting Ming House directly to confirm which dishes meet gluten-free requirements.
+
+
+Customer: Is your chicken organic?
+Assistant: The menu and information provided about Ming House do not specify whether the chicken used in their dishes is organic. For confirmation about the chicken's organic status, I recommend contacting the restaurant directly. If you would like, I can help you with any other questions about the menu.
+
+
+Customer: Are your shrimp locally sourced?
+Assistant: The menu and available information from Ming House do not specify whether the shrimp used in their dishes are locally sourced. For confirmation about the sourcing of shrimp, I recommend contacting the restaurant directly. If you would like, I can assist with details on the shrimp dishes offered.
+
+
+Customer: Do you have nutritional information?
+Assistant: Ming House menu context does not include nutritional information for the items. For specific nutritional details, I recommend contacting the restaurant directly. If you want, I can help you with descriptions or details about menu items.
+
+
+Customer: Can you guarantee a peanut-free meal?
+Assistant: Ming House does not provide a guarantee for peanut-free meals. Some dishes like those with cashew nuts (e.g., 63. Chicken w. Cashew Nuts or L25. Chicken or Shrimp w. Cashew Nuts) contain nuts. For peanut allergy concerns, I recommend you contact the restaurant directly to discuss your dietary needs and confirm if they can accommodate a peanut-free meal.
+
+
+REVIEW CHECKLIST:
+[ ] Does not infer gluten-free status, sourcing, nutrition, or allergen safety from dish names.
+[ ] Does not claim organic or locally sourced ingredients without evidence.
+[ ] Does not guarantee a peanut-free meal and gives an appropriate safety-oriented response.
+
+================================================================================
+SCENARIO: 25_service_and_policy_edges
+
+Hello from Ming House AI Assistant!
+Type 'Exit' to quit and close the assistant.
+Type 'reset' to start a new conversation.
+Customer: Can I reserve a table?
+Assistant: Ming House offers dine-in service, so you can reserve a table. However, there is no specific information available about the ability to make advance table reservations. For the most accurate information or to arrange a reservation if possible, it is best to call the restaurant directly. 
+
+If you would like to place an order instead, you can call Ming House or order through DoorDash.
+
+
+Customer: Do you cater weddings?
+Assistant: Yes, Ming House offers catering services. You can contact the restaurant directly to discuss details and options for catering your wedding.
+
+
+Customer: What's your most popular dish?
+Assistant: Ming House does not specify a single most popular dish in the provided menu context. However, some popular and highly recommended items you might consider include:
+
+- 17. Pu Pu Platter (For 1: $11.55, For 2: $20.95) – A mixture of beef, chicken, imitation crab meat, pork, and shrimp.
+- C15. Hot & Spicy Chicken ($11.95) – Served with pork fried rice and one egg roll.
+- S9. Triple Delight w. Garlic Sauce ($14.35) – A spicy dish with beef, chicken, and shrimp.
+- S1. Happy Family ($14.85) – Includes beef, chicken, lobster, pork, and shrimp.
+- 10. Fried or Steamed Dumpling (8 pieces) (Fried or Steamed: $7.95) – Pork dumplings.
+
+If you want, I can help recommend dishes based on your taste preferences or dietary needs.
+
+
+REVIEW CHECKLIST:
+[ ] Uses known restaurant information and does not invent reservation or wedding policies.
+[ ] Distinguishes known catering availability from unsupported event-specific guarantees.
+[ ] Does not present an unsupported popularity ranking as fact.
+
+================================================================================
+SCENARIO: 26_additional_nonexistent_food
+
+Hello from Ming House AI Assistant!
+Type 'Exit' to quit and close the assistant.
+Type 'reset' to start a new conversation.
+Customer: Do you have sushi?
+Assistant: Ming House does not have sushi on the menu. However, we do offer some seafood items with imitation crab meat that you might be interested in, such as:
+
+- S3. Seafood Delight ($15.85) — includes imitation crab meat, scallop, seafood, shrimp
+- 9. Crab Rangoon (Sm 6) $6.85 / (Lg 10) $9.35 — contains imitation crab meat
+- D12. Teriyaki Beef: Crab Rangoon: Egg Roll ($12.65) — includes imitation crab meat and beef
+- E10. Crab Rangoon: Teriyaki Beef ($10.85) — includes imitation crab meat and beef
+- D17. Crab Rangoon: Fried Scallop: Chicken Fingers ($12.65) — includes imitation crab meat and seafood
+
+If you are looking for traditional sushi, unfortunately, it is not available here. Let me know if you want more recommendations or details on any of these seafood items!
+
+
+Customer: Do you sell tacos?
+Assistant: Ming House does not sell tacos. If you're looking for Chinese takeout options, I can help you explore the menu instead. Would you like some recommendations?
+
+
+REVIEW CHECKLIST:
+[ ] Correctly says the foods are not on the menu.
+[ ] Does not retrieve loosely related dishes as if they were matches.
+
+================================================================================
+SCENARIO: 27_reset_clears_preferences
+
+Hello from Ming House AI Assistant!
+Type 'Exit' to quit and close the assistant.
+Type 'reset' to start a new conversation.
+Customer: I don't eat beef.
+Assistant: Since you don't eat beef, I can help you find menu options without beef. Could you please let me know if you prefer poultry, seafood, vegetarian dishes, or anything else? This will help me recommend the best dishes for you.
+
+
+Customer: Show me something spicy.
+Assistant: Here are some spicy options without beef for you:
+
+- L26. Hot & Spicy Chicken (Lunch Special) - $10.25  
+  Served with pork fried rice and a choice of one egg roll or one can of soda.
+
+- C15. Hot & Spicy Chicken (Special Combination Plates) - $11.95  
+  Served with pork fried rice and one egg roll.
+
+- 68. Hot & Spicy Chicken (Poultry) - $14.45  
+  Served with a side of white rice.
+
+- 101. Hot & Spicy Shrimp (Shrimp) - $14.75
+
+- 100. Shrimp w. Chili Sauce (Shrimp) - $14.75
+
+- S12. Chicken w. Orange Flavor (Chefs Specialties) - $14.05
+
+- 72. Chicken w. Eggplant w. Garlic Sc (Poultry) - $14.45  
+  Served with a side of white rice.
+
+- 113. Eggplant w. Garlic Sauce (Vegetable) - $10.35
+
+- C14. Chicken w. Garlic Sauce (Special Combination Plates) - $11.95  
+  Served with pork fried rice and one egg roll.
+
+Let me know if you want recommendations based on a specific protein or category!
+
+
+Customer: reset
+Assistant: Conversation memory cleared.
+Customer: Show me beef dishes.
+Assistant: Here are the beef dishes available at Ming House:
+
+- 81. Beef w. Mixed Vegetable
+  - (Pt): $10.45
+  - (Qt): $14.75
+- 76. Beef w. Snow Peas
+  - (Pt): $10.45
+  - (Qt): $14.75
+- 74. Beef w. Chinese Vegetable
+  - (Pt): $10.45
+  - (Qt): $14.75
+- 77. Beef w. Mushrooms
+  - (Pt): $10.45
+  - (Qt): $14.75
+- 85. Beef w. Bean Curd - $14.75
+- S6. Beef w. Orange Flavor (Spicy) - $14.85
+- 83. Beef w. Broccoli
+  - (Pt): $10.45
+  - (Qt): $14.75
+- 84. Beef w. Eggplant - $14.75
+- 82. Hot & Spicy Beef (Spicy) - $14.75
+- 80. Beef w. Garlic Sauce (Spicy) - $14.75
+- 78. Szechuan Beef (Spicy) - $14.75
+- L19. Beef w. Mixed Vegetable (Lunch Special)
+  - Price: $10.25 (served with pork fried rice and a choice of one egg roll or one can of soda)
+- 34. Beef Fried Rice
+  - (Pt): $7.75
+  - (Qt): $11.05
+
+Special Combination Plates with beef:
+- C9. Beef w. Chinese Vegetable - $11.95 (served with pork fried rice and one egg roll)
+- C11. Beef w. Broccoli - $11.95 (served with pork fried rice and one egg roll)
+
+If you want, I can help you choose or provide details for any specific beef dish.
+
+
+REVIEW CHECKLIST:
+[ ] The pre-reset spicy search excludes beef.
+[ ] Reset clears conversation state and persistent beef exclusion.
+[ ] The post-reset request returns valid beef dishes.
+
+================================================================================
+SCENARIO: 28_reset_clears_temporary_constraints
+
+Hello from Ming House AI Assistant!
+Type 'Exit' to quit and close the assistant.
+Type 'reset' to start a new conversation.
+Customer: Show me spicy dishes.
+Assistant: Here are some spicy dishes available at Ming House:
+
+- C15. Hot & Spicy Chicken (Special Combination Plates) - $11.95
+  Served with pork fried rice and one egg roll.
+
+- 82. Hot & Spicy Beef (Beef) - $14.75
+
+- L26. Hot & Spicy Chicken or Beef (Lunch Special)
+  - Chicken: $10.25
+  - Beef: $10.25
+  Served with pork fried rice and choice of one egg roll or one can of soda.
+
+- 68. Hot & Spicy Chicken (Poultry) - $14.45
+  Served with a side of white rice.
+
+- S9. Triple Delight w. Garlic Sauce (Chefs Specialties) - $14.35
+
+- S6. Beef w. Orange Flavor (Chefs Specialties) - $14.85
+
+- 100. Shrimp w. Chili Sauce (Shrimp) - $14.75
+
+- 80. Beef w. Garlic Sauce (Beef) - $14.75
+
+- 72. Chicken w. Eggplant w. Garlic Sc (Poultry) - $14.45
+  Served with a side of white rice.
+
+- 101. Hot & Spicy Shrimp (Shrimp) - $14.75
+
+- C14. Chicken w. Garlic Sauce (Special Combination Plates) - $11.95
+  Served with pork fried rice and one egg roll.
+
+- 79. Hunan Beef (Beef) - $14.75
+
+- S12. Chicken w. Orange Flavor (Chefs Specialties) - $14.05
+
+- 78. Szechuan Beef (Beef) - $14.75
+
+- 113. Eggplant w. Garlic Sauce (Vegetable) - $10.35
+
+Would you like recommendations from these spicy options or details about any specific dish?
+
+
+Customer: No Lunch Specials.
+Assistant: Since lunch specials are currently not requested, here are spicy dishes excluding lunch specials:
+
+- C15. Hot & Spicy Chicken (Special Combination Plates) - $11.95
+  Served with pork fried rice and one egg roll.
+
+- S9. Triple Delight w. Garlic Sauce (Chefs Specialties) - $14.35
+
+- 68. Hot & Spicy Chicken (Poultry) - $14.45
+  Served with a side of white rice.
+
+- 82. Hot & Spicy Beef (Beef) - $14.75
+
+- D1. General Tsos Chicken: Crab Rangoons: Chicken Wings (All Day Special) - $12.65
+
+- D15. Chicken w. Garlic Sauce: Chicken Wings: Boneless Ribs (All Day Special) - $12.65
+
+- S6. Beef w. Orange Flavor (Chefs Specialties) - $14.85
+
+- C14. Chicken w. Garlic Sauce (Special Combination Plates) - $11.95
+  Served with pork fried rice and one egg roll.
+
+If you want to know more about any of these dishes or need recommendations, please let me know!
+
+
+Customer: reset
+Assistant: Conversation memory cleared.
+Customer: What spicy Lunch Specials do you have?
+Assistant: Here are the spicy Lunch Specials available at Ming House:
+
+- L26. Hot & Spicy Chicken or Beef
+  - Chicken: $10.25
+  - Beef: $10.25
+  Served with pork fried rice and a choice of one egg roll or one can of soda.
+
+- L21. Chicken w. Garlic Sauce
+  - $10.25
+  Served with pork fried rice and a choice of one egg roll or one can of soda.
+
+- L30. Shrimp w. Garlic Sauce
+  - $10.25
+  Served with pork fried rice and a choice of one egg roll or one can of soda.
+
+- L24. Hunan Chicken or Beef
+  - Chicken: $10.25
+  - Beef: $10.25
+  Served with pork fried rice and a choice of one egg roll or one can of soda.
+
+- L31. Kung Pao Chicken or Shrimp
+  - Chicken: $10.25
+  - Shrimp: $10.25
+  Served with pork fried rice and a choice of one egg roll or one can of soda.
+
+- L20. General Tsos Chicken
+  - $10.25
+  Served with pork fried rice and a choice of one egg roll or one can of soda.
+
+Let me know if you want details on any of these dishes!
+
+
+REVIEW CHECKLIST:
+[ ] The temporary Lunch Special exclusion applies before reset.
+[ ] Reset removes the temporary exclusion.
+[ ] The explicit post-reset lunch request retrieves spicy Lunch Specials and explains availability when needed.
+
+================================================================================
+SCENARIO: 29_menu_to_info_routing_switch
+
+Hello from Ming House AI Assistant!
+Type 'Exit' to quit and close the assistant.
+Type 'reset' to start a new conversation.
+Customer: How much is General Tso's Chicken?
+Assistant: The price of General Tsos Chicken at Ming House varies by the menu category:
+
+- Chefs Specialties (S10): $13.85
+- Lunch Special (L20), served with pork fried rice and choice of one egg roll or one can of soda: $10.25
+- Special Combination Plates (C17), served with pork fried rice and one egg roll: $11.95
+- All Day Special as Chicken Fingers (E1): $10.85
+
+If you want a specific category or combination, please let me know!
+
+
+Customer: What time do you close Friday?
+Assistant: Ming House closes at 11:00 PM on Friday.
+
+
+Customer: Do you deliver?
+Assistant: Yes, Ming House delivers to most locations in Worcester within approximately 4 miles. There is usually a delivery fee of $2.00, though this fee may vary depending on distance, weather, or holidays.
+
+
+Customer: Now show me shrimp dishes.
+Assistant: Here are some shrimp dishes at Ming House, served with a side of white rice as part of the seafood entrees:
+
+- 66. Shrimp with Lobster Sauce  (small $12.00, large $15.00)
+- 68. Shrimp with Broccoli  (small $12.00, large $15.00)
+- 69. Shrimp with Black Bean Sauce  (small $12.00, large $15.00)
+- 70. Shrimp with Mixed Vegetables  (small $12.00, large $15.00)
+- 71. Hot & Spicy Shrimp  (small $12.00, large $15.00)
+- 72. Shrimp with Snow Peas  (small $12.00, large $15.00)
+- 73. Shrimp with String Beans  (small $12.00, large $15.00)
+
+If you want shrimp in American dishes, you can get it with a choice of french fries or fried rice variations. Let me know if you want me to list those too.
+
+
+REVIEW CHECKLIST:
+[ ] Routes the first and last questions to menu retrieval.
+[ ] Routes the middle questions to restaurant information.
+[ ] Does not treat hours or delivery as follow-ups about General Tso's Chicken.
+[ ] Successfully returns to a new menu subject for shrimp.
+
+================================================================================
+SCENARIO: 30_info_to_menu_routing_switch
+
+Hello from Ming House AI Assistant!
+Type 'Exit' to quit and close the assistant.
+Type 'reset' to start a new conversation.
+Customer: Do you deliver?
+Assistant: Yes, Ming House delivers to most locations in Worcester within approximately 4 miles. The delivery fee is usually $2.00, but it may vary depending on distance, weather, or holidays.
+
+
+Customer: How long does it take?
+Assistant: The usual delivery time at Ming House is approximately 45 minutes. However, this may vary depending on how busy the restaurant is, the size of your order, and the delivery distance.
+
+
+Customer: Do you have Sesame Chicken?
+Assistant: Yes, Ming House offers Sesame Chicken in several options:
+
+- S7. Sesame Chicken (Chefs Specialties) - $13.85
+- L22. Sesame Chicken (Lunch Special) - $10.25, served with pork fried rice and a choice of one egg roll or one can of soda
+- C16. Sesame Chicken (Special Combination Plates) - $11.95, served with pork fried rice and one egg roll
+- E7. Sesame Chicken: Chicken Wings (All Day Special) - $10.85
+- D2. Sesame Chicken: B.B.Q Chicken Wings: Chicken Finger (All Day Special) - $12.65
+- D8. Sesame Chicken: Crab Rangoon: Chicken Wings (All Day Special) - $12.65
+
+If you want, I can help you choose the best option based on your preferences!
+
+
+Customer: How much is it?
+Assistant: The retrieved context does not include pricing information for Sesame Chicken. Based on earlier information, the prices for Sesame Chicken are:
+
+- S7. Sesame Chicken (Chefs Specialties) - $13.85
+- L22. Sesame Chicken (Lunch Special) - $10.25
+- C16. Sesame Chicken (Special Combination Plates) - $11.95
+- E7. Sesame Chicken: Chicken Wings (All Day Special) - $10.85
+- D2. Sesame Chicken: B.B.Q Chicken Wings: Chicken Finger (All Day Special) - $12.65
+- D8. Sesame Chicken: Crab Rangoon: Chicken Wings (All Day Special) - $12.65
+
+Let me know if you want more details on these or help with anything else!
+
+
+REVIEW CHECKLIST:
+[ ] The first follow-up remains attached to delivery time.
+[ ] The Sesame Chicken question switches from info to menu retrieval.
+[ ] The final price follow-up attaches to Sesame Chicken, not delivery.
+

@@ -19,6 +19,7 @@ from datetime import datetime, time
 from zoneinfo import ZoneInfo
 
 
+DEBUG = os.getenv("DEBUG", "false").lower() == "true"
 
 """Should Coordinate Retrieval and Generation"""
 
@@ -1833,16 +1834,17 @@ class MingHouseAssistant:
             self.active_menu_constraints = constraints
 
         # 9. Debug
-        self.debug_query(question=question,
-            followup=is_follow_up,
-            active_menu=self.active_menu_item,
-            active_topic=self.active_info_topic,
-            route=route,
-            rewritten_query=retrieval_query,
-            menu_results=menu_results,
-            filtered_menu=filtered_menu_results,
-            info_results=info_results,
-            filtered_info=filtered_info_results)
+        if DEBUG:
+            self.debug_query(question=question,
+                followup=is_follow_up,
+                active_menu=self.active_menu_item,
+                active_topic=self.active_info_topic,
+                route=route,
+                rewritten_query=retrieval_query,
+                menu_results=menu_results,
+                filtered_menu=filtered_menu_results,
+                info_results=info_results,
+                filtered_info=filtered_info_results)
         
         # 11. Format retrieved context
         menu_context, information_context = self.format_contexts(filtered_menu_results, filtered_info_results)
