@@ -43,3 +43,19 @@ reports success.
 
 Do not run an indexing command as part of normal API startup. Back up the
 `ai-assistant_chroma-data` volume before rebuilding a production index.
+
+## Production API sessions
+
+The initial production API uses bounded, process-local session storage. Set:
+
+- `SESSION_TTL_MINUTES=60`
+- `MAX_SESSIONS=1000`
+
+Run exactly one API worker while sessions are stored in memory:
+
+- `uv run uvicorn ming_house_ai.api:app --host 0.0.0.0 --port 8001 --workers 1`
+
+Sessions expire after inactivity, the least-recently-used inactive session is
+evicted at capacity, and requests for the same session are serialized. A
+backend restart intentionally clears all conversations. Use shared session
+storage before adding API workers or backend replicas.
