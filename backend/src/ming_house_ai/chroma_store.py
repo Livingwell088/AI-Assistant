@@ -2,6 +2,7 @@ import os
 from pathlib import Path
 
 import chromadb
+from chromadb.errors import NotFoundError
 from chromadb.api.models.Collection import Collection
 from chromadb.utils.embedding_functions import OpenAIEmbeddingFunction
 from dotenv import find_dotenv, load_dotenv
@@ -37,11 +38,19 @@ def create_chroma_client() -> chromadb.PersistentClient:
     
 
 def get_menu_collection() -> Collection:
-    """Return the Ming House menu collection"""
+    """Return the existing menu collection for runtime queries."""
 
     client = create_chroma_client()
-    # client.delete_collection(MENU_COLLECTION_NAME)
+    return client.get_collection(
+        name=MENU_COLLECTION_NAME,
+        embedding_function=openai_embedding_function,
+    )
 
+
+def get_or_create_menu_collection() -> Collection:
+    """Return or create the menu collection for explicit indexing jobs."""
+
+    client = create_chroma_client()
     return client.get_or_create_collection(
         name=MENU_COLLECTION_NAME,
         embedding_function=openai_embedding_function,
@@ -58,12 +67,22 @@ def reset_menu_collection() -> None:
 
     try:
         client.delete_collection(MENU_COLLECTION_NAME)
-    except Exception:
+    except NotFoundError:
         pass
 
 
 def get_info_collection() -> Collection:
-    """Return the Ming House Information collection"""
+    """Return the existing information collection for runtime queries."""
+
+    client = create_chroma_client()
+    return client.get_collection(
+        name=INFO_COLLECTION_NAME,
+        embedding_function=openai_embedding_function,
+    )
+
+
+def get_or_create_info_collection() -> Collection:
+    """Return or create the information collection for indexing jobs."""
 
     client = create_chroma_client()
 
@@ -84,13 +103,7 @@ def reset_info_collection() -> None:
 
     try:
         client.delete_collection(INFO_COLLECTION_NAME)
-    except Exception:
+    except NotFoundError:
         pass
 
 
-def main():
-    reset_menu_collection()
-    get_menu_collection()
-
-if __name__ == "__main__":
-    main()

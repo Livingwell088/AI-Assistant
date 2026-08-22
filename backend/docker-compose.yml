@@ -1,12 +1,25 @@
+name: ai-assistant
+
 services:
   chroma:
     image: chromadb/chroma:1.5.9
-    container_name: ming-house-chroma
     ports:
-      - "8000:8000"
+      - "127.0.0.1:8000:8000"
     volumes:
       - chroma-data:/data
     restart: unless-stopped
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - >-
+          bash -c "exec 3<>/dev/tcp/127.0.0.1/8000;
+          printf 'GET /api/v2/heartbeat HTTP/1.0\r\n\r\n' >&3;
+          grep -q '200 OK' <&3"
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
 
 volumes:
   chroma-data:
+    name: ai-assistant_chroma-data

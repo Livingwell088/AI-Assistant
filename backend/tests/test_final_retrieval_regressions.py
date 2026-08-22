@@ -43,6 +43,20 @@ def test_delivery_minimum_keeps_minimum_order_topic(
     }
 
 
+def test_context_filtering_does_not_write_debug_output(
+    assistant: MingHouseAssistant,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    assistant.filter_context(
+        [{"score": 0.7, "metadata": {}, "text": "Menu item"}],
+        [{"score": 0.7, "metadata": {}, "text": "Restaurant info"}],
+    )
+
+    captured = capsys.readouterr()
+    assert captured.out == ""
+    assert captured.err == ""
+
+
 def test_spicy_shrimp_is_a_new_broad_search(
     assistant: MingHouseAssistant,
 ) -> None:

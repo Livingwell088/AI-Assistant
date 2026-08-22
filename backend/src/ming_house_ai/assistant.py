@@ -583,8 +583,6 @@ class MingHouseAssistant:
             )
         )
 
-        print(f"\n MENU SCORES")
-
         if has_menu_constraints:
             # Since constraints narrowed the retrieval already
             # Use a set min score to reject obvious bad matches
@@ -600,7 +598,6 @@ class MingHouseAssistant:
             )
 
 
-        print(f"INFO SCORES")
         if explicit_info_topics:
             info_results = [
                 result
@@ -1905,15 +1902,6 @@ class MingHouseAssistant:
             menu_where = self.build_menu_where(constraints)
 
             
-        print("\n--- CURRENT MENU CONSTRAINTS ---")
-        print(current_constraints)
-
-        print("\n--- EFFECTIVE MENU CONSTRAINTS ---")
-        print(constraints)
-
-        print("\n--- CHROMA WHERE ---")
-        print(menu_where)
-
         # 6. Retrieve candidates
         # menu_results, info_results = self.retrieve_context(retrieval_query, route, menu_where, menu_top_k=15 if constraints else 5)
         if constraints and constraints.similar_to:

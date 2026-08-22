@@ -19,6 +19,9 @@ dependencies = [
 [tool.uv]
 package = true
 
+[project.scripts]
+ming-house-index = "ming_house_ai.index_data:main"
+
 [dependency-groups]
 dev = [
     "pytest>=8.4.2",

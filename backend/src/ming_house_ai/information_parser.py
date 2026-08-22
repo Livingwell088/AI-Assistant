@@ -6,7 +6,7 @@ from dotenv import load_dotenv
 
 import numpy as np
 
-from .chroma_store import get_info_collection
+from .chroma_store import get_info_collection, get_or_create_info_collection
 
 from .client import create_client
 from .prompts import SYSTEM_PROMPT
@@ -291,7 +291,7 @@ def build_menu_collection(
 ) -> int:
     """Store grouped menu items in Chroma"""
 
-    collection = get_info_collection()
+    collection = get_or_create_info_collection()
 
     ids: list[str] = []
     documents: list[str] = []

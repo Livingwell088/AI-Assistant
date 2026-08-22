@@ -10,7 +10,7 @@ import numpy as np
 
 from typing import Any
 
-from .chroma_store import get_menu_collection
+from .chroma_store import get_menu_collection, get_or_create_menu_collection
 
 
 from .client import create_client
@@ -244,7 +244,7 @@ def build_menu_collection(
 ) -> int:
     """Store grouped menu items in Chroma."""
 
-    collection = get_menu_collection()
+    collection = get_or_create_menu_collection()
 
     ids: list[str] = []
     documents: list[str] = []
