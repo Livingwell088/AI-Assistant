@@ -128,6 +128,109 @@ class MingHouseAssistant:
         return cleaned_question
 
 
+    def answer_deterministic_policy_question(self, question: str) -> str | None:
+        """Answer policy/limitation questions that must not rely on inference."""
+
+        normalized = " ".join(question.lower().split())
+
+        if re.search(r"\bdeliver(?:y)? to me\b", normalized):
+            return (
+                "Ming House delivers to most locations in Worcester within "
+                "approximately 4 miles. I can't confirm whether your address is "
+                "within the delivery area without its location, so please call "
+                "Ming House to confirm. The delivery fee is usually $2.00 but may "
+                "vary depending on distance, weather, or holidays."
+            )
+
+        if "schedule" in normalized and "order" in normalized:
+            return (
+                "Scheduled orders may be available, particularly for larger "
+                "orders. Please call Ming House to arrange one."
+            )
+
+        if "gluten-free" in normalized or "gluten free" in normalized:
+            return (
+                "The Ming House menu does not identify any items as gluten-free, "
+                "so I can't confirm or recommend a gluten-free dish. Please call "
+                "the restaurant to ask about ingredients, sauces, preparation, "
+                "and possible cross-contact."
+            )
+
+        if "reserv" in normalized and ("table" in normalized or "seat" in normalized):
+            return (
+                "Ming House offers dine-in service, but the available restaurant "
+                "information does not specify whether table reservations are "
+                "accepted. Please call the restaurant to confirm."
+            )
+
+        if "popular" in normalized or "best-selling" in normalized or "best selling" in normalized:
+            return (
+                "Ming House does not provide popularity or sales-ranking data, so "
+                "I can't identify a most popular dish. I can recommend dishes based "
+                "on your preferred protein, spice level, category, or price range."
+            )
+
+        if re.search(r"\bcheap\b", normalized):
+            return (
+                "What price range do you have in mind? I can recommend menu items "
+                "within a specific budget."
+            )
+
+        if "largest portion" in normalized:
+            return (
+                "For menu items offered in both pint and quart sizes, the quart is "
+                "the larger option. The menu does not provide comparable portion "
+                "measurements across all categories, so I can't identify one "
+                "overall largest portion."
+            )
+
+        return None
+
+
+    def starts_new_broad_menu_search(
+        self,
+        question: str,
+        constraints: MenuConstraints | None,
+    ) -> bool:
+        """Return whether a complete broad request should replace the active dish."""
+
+        if constraints is None:
+            return False
+
+        normalized = " ".join(question.lower().split())
+        has_broad_constraint = bool(
+            constraints.protein
+            or constraints.category
+            or constraints.group_type
+        )
+        broad_request_phrases = (
+            "show me",
+            "recommend",
+            "what should i order",
+            "what do you recommend",
+        )
+
+        asks_for_dishes = bool(
+            re.search(r"\b(?:what|which)\b.*\bdishes\b", normalized)
+        )
+
+        return has_broad_constraint and (
+            asks_for_dishes
+            or any(phrase in normalized for phrase in broad_request_phrases)
+        )
+
+
+    def preserve_explicit_dish_subject(
+        self,
+        constraints: MenuConstraints | None,
+        menu_results: list[dict],
+    ) -> None:
+        """Keep an explicitly named dish active across multi-version results."""
+
+        if constraints and constraints.dish_name and menu_results:
+            self.active_menu_subject = constraints.dish_name
+
+
     def is_follow_up_question(self, question: str) -> bool:
         """Determine whether the current question depends on recent context."""
 
@@ -1462,6 +1565,11 @@ class MingHouseAssistant:
         if "deliver" in q or "delivery" in q:
             topics.add("delivery")
 
+        # The minimum_order document contains both delivery and payment
+        # minimums, so retain it for explicit minimum questions.
+        if "minimum" in q:
+            topics.add("payment")
+
         if (
             "hours" in q
             or "open" in q
@@ -1693,6 +1801,13 @@ class MingHouseAssistant:
         # 1. Validate
         cleaned_question = self.validate_question(question)
 
+        deterministic_answer = self.answer_deterministic_policy_question(
+            cleaned_question
+        )
+        if deterministic_answer is not None:
+            self.save_turn(cleaned_question, deterministic_answer)
+            return deterministic_answer
+
         # 2. Determine whether this is a follow up question (depends on conversation memory)
         is_follow_up = self.is_follow_up_question(cleaned_question)        
 
@@ -1708,6 +1823,15 @@ class MingHouseAssistant:
 
         if route in {"menu", "both"}:
             current_constraints = self.extract_menu_constraints(cleaned_question)
+
+        starts_new_broad_search = self.starts_new_broad_menu_search(
+            cleaned_question,
+            current_constraints,
+        )
+
+        if starts_new_broad_search:
+            is_follow_up = False
+            is_constraint_improvement = False
 
         if current_constraints is not None:
             self.update_persistent_preferences(current_constraints)
@@ -1824,6 +1948,13 @@ class MingHouseAssistant:
 
         # 10. Update conversation state
         self.update_conversation_state(filtered_menu_results, filtered_info_results, is_follow_up)
+
+        # Named dishes can retrieve multiple category versions. Preserve the
+        # named subject so a later "How much is it?" performs fresh retrieval.
+        self.preserve_explicit_dish_subject(
+            constraints,
+            filtered_menu_results,
+        )
 
         # print("\n--- STATE AFTER UPDATE ---")
         # print("MENU SUBJECT:", self.active_menu_subject)
