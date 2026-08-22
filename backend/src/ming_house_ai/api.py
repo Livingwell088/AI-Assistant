@@ -1,5 +1,8 @@
 import os
+import asyncio
+import logging
 import time
+import traceback
 from collections.abc import Callable, Iterator
 from contextlib import contextmanager
 from dataclasses import dataclass, field
@@ -7,13 +10,21 @@ from threading import Lock
 from typing import Any
 from uuid import uuid4
 
-from fastapi import FastAPI, HTTPException
+from chromadb.errors import ChromaError
+from fastapi import FastAPI, HTTPException, Request
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
+from openai import OpenAIError
 from pydantic import BaseModel, Field
+from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from .assistant import MingHouseAssistant
 from .client import create_client
 
 from fastapi.middleware.cors import CORSMiddleware
+
+
+logger = logging.getLogger(__name__)
 
 
 app = FastAPI(
@@ -77,6 +88,23 @@ def positive_int_setting(name: str, default: int) -> int:
     return value
 
 
+def request_timeout_setting() -> float:
+    """Read an API deadline capped at ten seconds."""
+
+    raw_value = os.getenv("REQUEST_TIMEOUT_SECONDS", "10")
+    try:
+        value = float(raw_value)
+    except ValueError as error:
+        raise ValueError(
+            "REQUEST_TIMEOUT_SECONDS must be between 0 and 10"
+        ) from error
+
+    if not 0 < value <= 10:
+        raise ValueError("REQUEST_TIMEOUT_SECONDS must be between 0 and 10")
+
+    return value
+
+
 @dataclass
 class ChatSession:
     assistant: Any
@@ -87,6 +115,10 @@ class ChatSession:
 
 class SessionCapacityError(RuntimeError):
     """Raised when every stored session is currently active."""
+
+
+class RequestDeadlineExceeded(RuntimeError):
+    """Raised when an API operation exceeds its customer-facing deadline."""
 
 
 class SessionStore:
@@ -188,6 +220,126 @@ session_store = SessionStore(
     ttl_seconds=positive_int_setting("SESSION_TTL_MINUTES", 60) * 60,
     max_sessions=positive_int_setting("MAX_SESSIONS", 1_000),
 )
+REQUEST_TIMEOUT_SECONDS = request_timeout_setting()
+
+
+def error_response(status_code: int, detail: str) -> JSONResponse:
+    """Return a customer-safe error with an opaque support identifier."""
+
+    return JSONResponse(
+        status_code=status_code,
+        content={"detail": detail, "error_id": str(uuid4())},
+    )
+
+
+def log_unexpected_error(
+    request: Request,
+    error: Exception,
+    error_id: str,
+) -> None:
+    """Log trace locations without request data or raw exception messages."""
+
+    frames = " | ".join(
+        f"{frame.filename}:{frame.lineno} in {frame.name}"
+        for frame in traceback.extract_tb(error.__traceback__)
+    )
+    logger.error(
+        "Unhandled backend error error_id=%s method=%s path=%s "
+        "exception_type=%s traceback=%s",
+        error_id,
+        request.method,
+        request.url.path,
+        type(error).__name__,
+        frames,
+    )
+
+
+@app.exception_handler(RequestValidationError)
+async def request_validation_exception_handler(
+    request: Request,
+    error: RequestValidationError,
+) -> JSONResponse:
+    del request, error
+    return error_response(422, "Invalid request.")
+
+
+@app.exception_handler(StarletteHTTPException)
+async def http_exception_handler(
+    request: Request,
+    error: StarletteHTTPException,
+) -> JSONResponse:
+    del request
+    safe_details = {
+        400: "Invalid request.",
+        404: "Session not found.",
+        503: "The assistant is temporarily unavailable. Please try again.",
+    }
+    detail = safe_details.get(error.status_code, "The request could not be completed.")
+    return error_response(error.status_code, detail)
+
+
+@app.exception_handler(SessionCapacityError)
+async def session_capacity_exception_handler(
+    request: Request,
+    error: SessionCapacityError,
+) -> JSONResponse:
+    del request, error
+    return error_response(
+        503,
+        "The assistant is currently at capacity. Please try again.",
+    )
+
+
+@app.exception_handler(RequestDeadlineExceeded)
+async def request_deadline_exception_handler(
+    request: Request,
+    error: RequestDeadlineExceeded,
+) -> JSONResponse:
+    del request, error
+    return error_response(
+        504,
+        "The assistant took too long to respond. Please try again.",
+    )
+
+
+@app.exception_handler(OpenAIError)
+@app.exception_handler(ChromaError)
+async def dependency_exception_handler(
+    request: Request,
+    error: Exception,
+) -> JSONResponse:
+    error_id = str(uuid4())
+    logger.warning(
+        "Backend dependency unavailable error_id=%s method=%s path=%s "
+        "exception_type=%s",
+        error_id,
+        request.method,
+        request.url.path,
+        type(error).__name__,
+    )
+    return JSONResponse(
+        status_code=503,
+        content={
+            "detail": "The assistant is temporarily unavailable. Please try again.",
+            "error_id": error_id,
+        },
+    )
+
+
+@app.exception_handler(Exception)
+async def unexpected_exception_handler(
+    request: Request,
+    error: Exception,
+) -> JSONResponse:
+    error_id = str(uuid4())
+    log_unexpected_error(request, error, error_id)
+    return JSONResponse(
+        status_code=500,
+        content={
+            "detail": "The assistant could not process the request.",
+            "error_id": error_id,
+        },
+    )
 
 
 @app.get("/health")
@@ -198,7 +350,7 @@ def health_check() -> dict[str, str]:
 
 
 @app.post("/chat", response_model=ChatResponse)
-def chat(request: ChatRequest) -> ChatResponse:
+async def chat(request: ChatRequest) -> ChatResponse:
     """Send a message to the Ming House AI Assistant"""
 
     message = request.message.strip()
@@ -209,30 +361,20 @@ def chat(request: ChatRequest) -> ChatResponse:
             detail="Message cannot be empty."
         )
 
-    try:
+    def process_chat() -> tuple[str, str]:
         with session_store.use(request.session_id, create=True) as (
             session_id,
             assistant,
         ):
-            answer = assistant.ask(message)
+            return session_id, assistant.ask(message)
 
-    except ValueError as error:
-        raise HTTPException(
-            status_code=400,
-            detail=str(error)
-        ) from error
-
-    except SessionCapacityError as error:
-        raise HTTPException(
-            status_code=503,
-            detail="The assistant is currently at capacity. Please try again."
-        ) from error
-    
-    except Exception as error:
-        raise HTTPException(
-            status_code=500,
-            detail="The assistant could not process the message."
-        ) from error
+    try:
+        session_id, answer = await asyncio.wait_for(
+            asyncio.to_thread(process_chat),
+            timeout=REQUEST_TIMEOUT_SECONDS,
+        )
+    except TimeoutError as error:
+        raise RequestDeadlineExceeded from error
 
     return ChatResponse(
         session_id=session_id,
@@ -241,15 +383,23 @@ def chat(request: ChatRequest) -> ChatResponse:
 
 
 @app.post("/chat/reset")
-def reset_chat(request: ResetRequest) -> dict[str, str]:
+async def reset_chat(request: ResetRequest) -> dict[str, str]:
     """Reset one conversation session"""
 
-    try:
+    def process_reset() -> None:
         with session_store.use(request.session_id, create=False) as (
             _,
             assistant,
         ):
             assistant.clear_history()
+
+    try:
+        await asyncio.wait_for(
+            asyncio.to_thread(process_reset),
+            timeout=REQUEST_TIMEOUT_SECONDS,
+        )
+    except TimeoutError as error:
+        raise RequestDeadlineExceeded from error
     except KeyError:
         raise HTTPException(
             status_code=404,

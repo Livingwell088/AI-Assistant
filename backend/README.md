@@ -50,6 +50,7 @@ The initial production API uses bounded, process-local session storage. Set:
 
 - `SESSION_TTL_MINUTES=60`
 - `MAX_SESSIONS=1000`
+- `REQUEST_TIMEOUT_SECONDS=10`
 
 Run exactly one API worker while sessions are stored in memory:
 
