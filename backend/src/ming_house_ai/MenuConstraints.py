@@ -20,4 +20,5 @@ class MenuConstraints(BaseModel):
     dish_name: str | None = None
 
     similar_to: str | None = None
+    
 

@@ -15,6 +15,9 @@ from .prompts import SYSTEM_PROMPT
 from . import menu_parser
 from . import information_parser
 
+from datetime import datetime, time
+from zoneinfo import ZoneInfo
+
 
 
 """Should Coordinate Retrieval and Generation"""
@@ -595,9 +598,15 @@ class MingHouseAssistant:
     def build_model_input(self, cleaned_question: str, menu_context: str, information_context: str, is_follow_up: bool) -> list[dict[str, str]]:
         """Build the input for the AI model based on the current question and retrieved context."""
 
+        restaurant_time = self.get_restaurant_time()
+
+
         current_prompt = f"""
         
             Current Customer question: {cleaned_question}
+
+            Current Ming House local date/time:
+            {restaurant_time.strftime("%A, %B %d, %Y at %I:%M %p")}
         
             Retrieved Ming House menu context:
             {menu_context}
@@ -1617,6 +1626,49 @@ class MingHouseAssistant:
 
         return merged
 
+    def get_restaurant_time(self) -> datetime:
+        """Return the current time"""
+
+        return datetime.now(ZoneInfo("America/New_York"))
+
+    def lunch_available(self) -> bool:
+        """Return whether lunch is current available"""
+
+        now = self.get_restaurant_time()
+        return now.time() < time(15, 0)
+
+
+    def apply_availability_rules(self, results: list[dict]) -> list[dict]:
+        """Remove menu items that are not available"""
+
+        if self.lunch_available():
+            return results
+
+        return [
+            result for result in results
+            if result.get("metadata", {}).get("category") != "Lunch Special"
+        ]
+
+    def should_filter_unavailable(self, constraints: MenuConstraints | None) -> bool:
+
+        if constraints is None:
+            return True
+
+        category = self.normalize_category(constraints.category)
+
+        # If customer explicitly asked about lunch specials, leave them even if after lunch time
+        if category == "Lunch Special":
+            return False
+
+        return True
+
+    def apply_business_rules(self, results: list[dict], constraints: MenuConstraints | None) -> list[dict]:
+
+        results = self.apply_availability_rules(results, constraints)
+
+        return results
+    
+    
         
     def ask(self, question: str) -> str:
         """Send a customer question to the AI assistant and return the response."""
@@ -1706,7 +1758,7 @@ class MingHouseAssistant:
             else:
                 # New menu search
                 constraints = current_constraints
-
+                
             constraints = self.apply_persistent_preferences(constraints)
             
         if constraints is not None:
@@ -1746,6 +1798,8 @@ class MingHouseAssistant:
         if constraints is not None:
             menu_results = self.apply_menu_constraints(menu_results, constraints)
 
+        if self.should_filter_unavailable(constraints):
+            menu_results = self.apply_availability_rules(menu_results)
 
         # 8. Apply context filtering
         filtered_menu_results, filtered_info_results = self.filter_context(menu_results, info_results, constraints, explicit_info_topics)
