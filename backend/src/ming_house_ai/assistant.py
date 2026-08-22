@@ -1649,18 +1649,33 @@ class MingHouseAssistant:
             if result.get("metadata", {}).get("category") != "Lunch Special"
         ]
 
-    def should_filter_unavailable(self, constraints: MenuConstraints | None) -> bool:
+    def explicitly_requests_lunch(
+        self,
+        constraints: MenuConstraints | None,
+    ) -> bool:
+        """Return whether the customer explicitly requested a lunch item."""
 
         if constraints is None:
-            return True
+            return False
 
         category = self.normalize_category(constraints.category)
 
-        # If customer explicitly asked about lunch specials, leave them even if after lunch time
         if category == "Lunch Special":
-            return False
+            return True
 
-        return True
+        menu_number = re.sub(
+            r"\s+",
+            "",
+            constraints.menu_number or "",
+        ).upper()
+
+        return bool(re.fullmatch(r"L\d+", menu_number))
+
+    def should_filter_unavailable(
+        self,
+        constraints: MenuConstraints | None,
+    ) -> bool:
+        return not self.explicitly_requests_lunch(constraints)
 
     def apply_business_rules(self, results: list[dict], constraints: MenuConstraints | None) -> list[dict]:
 
