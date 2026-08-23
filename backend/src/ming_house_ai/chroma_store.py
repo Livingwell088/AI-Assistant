@@ -1,15 +1,13 @@
 import os
-from pathlib import Path
 
 import chromadb
 from chromadb.errors import NotFoundError
 from chromadb.api.models.Collection import Collection
 from chromadb.utils.embedding_functions import OpenAIEmbeddingFunction
-from dotenv import find_dotenv, load_dotenv
+from dotenv import load_dotenv
 
 load_dotenv()
 
-CHROMA_PATH = Path("data/chroma")
 MENU_COLLECTION_NAME = "ming_house_menu"
 INFO_COLLECTION_NAME = "ming_house_info"
 
@@ -18,19 +16,28 @@ openai_embedding_function = OpenAIEmbeddingFunction(
     model_name="text-embedding-3-small",
 )
 
-def create_chroma_client() -> chromadb.PersistentClient:
-    """Create a local persistent Chroma client (Now in Docker)"""
+def create_chroma_client():
+    """Create a Chroma Cloud client or fall back to local Docker Chroma."""
 
-    # CHROMA_PATH.mkdir(parents=True, exist_ok=True)
-
-    # return chromadb.PersistentClient(
-    #         path=str(CHROMA_PATH)
-    #     )
-
-    client = chromadb.HttpClient(
-        host=os.getenv("CHROMA_HOST", "localhost"),
-        port=int(os.getenv("CHROMA_PORT", "8000"))
-    )
+    api_key = os.getenv("CHROMA_API_KEY")
+    if api_key:
+        tenant = os.getenv("CHROMA_TENANT")
+        database = os.getenv("CHROMA_DATABASE")
+        if not tenant or not database:
+            raise RuntimeError(
+                "CHROMA_TENANT and CHROMA_DATABASE are required when "
+                "CHROMA_API_KEY is set"
+            )
+        client = chromadb.CloudClient(
+            api_key=api_key,
+            tenant=tenant,
+            database=database,
+        )
+    else:
+        client = chromadb.HttpClient(
+            host=os.getenv("CHROMA_HOST", "localhost"),
+            port=int(os.getenv("CHROMA_PORT", "8000")),
+        )
 
     client.heartbeat()
     return client

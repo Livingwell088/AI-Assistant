@@ -44,6 +44,19 @@ reports success.
 Do not run an indexing command as part of normal API startup. Back up the
 `ai-assistant_chroma-data` volume before rebuilding a production index.
 
+### Chroma Cloud
+
+Local development defaults to Docker Chroma using `CHROMA_HOST` and
+`CHROMA_PORT`. Production uses Chroma Cloud when `CHROMA_API_KEY` is set:
+
+- `CHROMA_API_KEY` — secret backend-only key
+- `CHROMA_TENANT` — Chroma Cloud tenant ID
+- `CHROMA_DATABASE=ming-house-production`
+
+Keep the deployed API key read-only and scoped to the production database.
+Use a separate read/write credential only while running the explicit indexing
+command. Never expose either key to the frontend.
+
 ## Production API sessions
 
 The initial production API uses bounded, process-local session storage. Set:

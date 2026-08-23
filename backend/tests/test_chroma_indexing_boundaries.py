@@ -38,3 +38,56 @@ def test_indexing_collection_access_can_create(monkeypatch) -> None:
         ("get_or_create", chroma_store.MENU_COLLECTION_NAME),
         ("get_or_create", chroma_store.INFO_COLLECTION_NAME),
     ]
+
+
+def test_cloud_client_is_used_when_api_key_is_configured(monkeypatch) -> None:
+    calls: list[dict[str, str]] = []
+    client = FakeClient()
+    client.heartbeat = lambda: None
+    monkeypatch.setenv("CHROMA_API_KEY", "test-key")
+    monkeypatch.setenv("CHROMA_TENANT", "test-tenant")
+    monkeypatch.setenv("CHROMA_DATABASE", "test-database")
+    monkeypatch.setattr(
+        chroma_store.chromadb,
+        "CloudClient",
+        lambda **kwargs: calls.append(kwargs) or client,
+    )
+
+    assert chroma_store.create_chroma_client() is client
+    assert calls == [
+        {
+            "api_key": "test-key",
+            "tenant": "test-tenant",
+            "database": "test-database",
+        }
+    ]
+
+
+def test_cloud_client_requires_tenant_and_database(monkeypatch) -> None:
+    monkeypatch.setenv("CHROMA_API_KEY", "test-key")
+    monkeypatch.delenv("CHROMA_TENANT", raising=False)
+    monkeypatch.delenv("CHROMA_DATABASE", raising=False)
+
+    try:
+        chroma_store.create_chroma_client()
+    except RuntimeError as exc:
+        assert "CHROMA_TENANT and CHROMA_DATABASE" in str(exc)
+    else:
+        raise AssertionError("Expected incomplete cloud configuration to fail")
+
+
+def test_local_http_client_remains_the_default(monkeypatch) -> None:
+    calls: list[dict[str, object]] = []
+    client = FakeClient()
+    client.heartbeat = lambda: None
+    monkeypatch.delenv("CHROMA_API_KEY", raising=False)
+    monkeypatch.setenv("CHROMA_HOST", "127.0.0.1")
+    monkeypatch.setenv("CHROMA_PORT", "8123")
+    monkeypatch.setattr(
+        chroma_store.chromadb,
+        "HttpClient",
+        lambda **kwargs: calls.append(kwargs) or client,
+    )
+
+    assert chroma_store.create_chroma_client() is client
+    assert calls == [{"host": "127.0.0.1", "port": 8123}]
