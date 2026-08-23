@@ -21,18 +21,10 @@ def create_chroma_client():
 
     api_key = os.getenv("CHROMA_API_KEY")
     if api_key:
-        tenant = os.getenv("CHROMA_TENANT")
-        database = os.getenv("CHROMA_DATABASE")
-        if not tenant or not database:
-            raise RuntimeError(
-                "CHROMA_TENANT and CHROMA_DATABASE are required when "
-                "CHROMA_API_KEY is set"
-            )
-        client = chromadb.CloudClient(
-            api_key=api_key,
-            tenant=tenant,
-            database=database,
-        )
+        # A key scoped to one Cloud database can resolve its tenant/database
+        # from the identity endpoint. Avoid explicit tenant validation because
+        # a least-privilege read-only key cannot access tenant admin metadata.
+        client = chromadb.CloudClient(api_key=api_key)
     else:
         client = chromadb.HttpClient(
             host=os.getenv("CHROMA_HOST", "localhost"),
