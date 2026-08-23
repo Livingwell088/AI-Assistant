@@ -8,14 +8,14 @@ import MessageBubble from "./MessageBubble";
 import Header from "./Header"
 // import background from "../assets/building.png"
 
-const ChatWindow = (props) => {
+const ChatWindow = () => {
 
-    const WELCOME_MESSAGE = {
+    const createWelcomeMessage = () => ({
                 id: crypto.randomUUID(),
                 role: "assistant",
                 content: "Hello from Ming House AI Assistant!\nIt is important to know that I am just an AI assistant and my answers may be wrong.\nType 'Exit' to quit and close the assistant.\nType 'reset' to start a new conversation.",
                 timestamp: Date.now(),
-                }
+                })
 
     const [messages, setMessages] = useState(() => {
         const storedMessages = localStorage.getItem("messages")
@@ -24,7 +24,7 @@ const ChatWindow = (props) => {
             return JSON.parse(storedMessages)
         }
 
-        return [WELCOME_MESSAGE]
+        return [createWelcomeMessage()]
     });
 
     const [input, setInput] = useState("");
@@ -34,8 +34,6 @@ const ChatWindow = (props) => {
     });
 
     const [isLoading, setIsLoading] = useState(false);
-    const [error, setError] = useState("");
-
     const submitMessage = async () => {
         // request = null
         if (isLoading) return;
@@ -69,10 +67,9 @@ const ChatWindow = (props) => {
                 
             setMessages(prev => [...prev, assistantMessage]);
 
-            }
+        }
         catch (error) {
-            console.error(error)
-            setError(error.message)
+            void error
 
             const assistantMessage = {
                     id: crypto.randomUUID(),
@@ -92,49 +89,29 @@ const ChatWindow = (props) => {
     }
 
     const resetChat = async () => {
+        const sessionToReset = sessionId
 
-        try {
-            if (sessionId) {
+        localStorage.removeItem("messages")
+        localStorage.removeItem("sessionId")
+        setSessionId(null)
+        setMessages([createWelcomeMessage()])
+
+        if (sessionToReset) {
+            try {
                 await chatApi.chatAPI.reset({
-                    session_id: sessionId
+                    session_id: sessionToReset
                 })
             }
-
-            localStorage.removeItem("messages")
-            localStorage.removeItem("sessionId")
-
-            setSessionId(null)
-            setMessages([WELCOME_MESSAGE])
-            setError("")
+            catch {
+                // Local reset is authoritative. The backend may have restarted,
+                // expired the session, or be temporarily unavailable.
+            }
         }
-
-        catch (error) {
-            console.error(error)
-            setError(error.message)
-        }
-        // const request = {"session_id": sessionId}
-        // chatApi.chatAPI.reset(request)
-        // .then(r => {
-        //     console.log(r)
-        //     setSessionId(r.session_id)
-        //     setMessages([{
-        //         ...WELCOME_MESSAGE,
-        //         id: crypto.randomUUID(),
-        //         timestamp: Date.now(),
-        //     }])
-
-
-        // })
-        // .catch((error) => {
-        //     console.log(error.message)
-        //     setError(error.message)
-        // })
     }
 
 
     useEffect(() => {
         localStorage.setItem("messages", JSON.stringify(messages))
-        console.log(messages)
     }, [messages])
 
     useEffect(() => {

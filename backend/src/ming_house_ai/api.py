@@ -118,18 +118,18 @@ def positive_int_setting(name: str, default: int) -> int:
 
 
 def request_timeout_setting() -> float:
-    """Read an API deadline capped at ten seconds."""
+    """Read an API deadline capped at thirty seconds."""
 
-    raw_value = os.getenv("REQUEST_TIMEOUT_SECONDS", "10")
+    raw_value = os.getenv("REQUEST_TIMEOUT_SECONDS", "30")
     try:
         value = float(raw_value)
     except ValueError as error:
         raise ValueError(
-            "REQUEST_TIMEOUT_SECONDS must be between 0 and 10"
+            "REQUEST_TIMEOUT_SECONDS must be between 0 and 30"
         ) from error
 
-    if not 0 < value <= 10:
-        raise ValueError("REQUEST_TIMEOUT_SECONDS must be between 0 and 10")
+    if not 0 < value <= 30:
+        raise ValueError("REQUEST_TIMEOUT_SECONDS must be between 0 and 30")
 
     return value
 

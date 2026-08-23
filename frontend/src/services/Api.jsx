@@ -10,7 +10,7 @@ const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 //             Accept: "application/json",
 //             "Content-Type": "application/json"
 //         },
-//         timeout: 10000
+//         timeout: 30000
 //     }
 //     axiosConfig.baseURL = API_BASE_URL;
 
@@ -19,7 +19,7 @@ const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
 const Api = axios.create({
     baseURL: API_BASE_URL,
-    timeout: 10000,
+    timeout: 30000,
     headers: {
         Accept: "application/json",
         "Content-Type": "application/json"
