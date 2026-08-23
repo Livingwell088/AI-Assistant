@@ -57,25 +57,45 @@ def test_cloud_client_is_used_when_api_key_is_configured(monkeypatch) -> None:
     assert calls == [
         {
             "api_key": "test-key",
+            "tenant": "test-tenant",
+            "database": "test-database",
         }
     ]
+    assert chroma_store.Client._validate_tenant_database is not None
 
 
-def test_scoped_cloud_key_does_not_require_tenant_admin_access(monkeypatch) -> None:
-    calls: list[dict[str, str]] = []
-    client = FakeClient()
-    client.heartbeat = lambda: None
+def test_cloud_client_requires_tenant_and_database(monkeypatch) -> None:
     monkeypatch.setenv("CHROMA_API_KEY", "test-key")
     monkeypatch.delenv("CHROMA_TENANT", raising=False)
     monkeypatch.delenv("CHROMA_DATABASE", raising=False)
+
+    try:
+        chroma_store.create_chroma_client()
+    except RuntimeError as exc:
+        assert "CHROMA_TENANT and CHROMA_DATABASE" in str(exc)
+    else:
+        raise AssertionError("Expected incomplete cloud configuration to fail")
+
+
+def test_cloud_admin_preflight_patch_is_restored_on_failure(monkeypatch) -> None:
+    monkeypatch.setenv("CHROMA_API_KEY", "test-key")
+    monkeypatch.setenv("CHROMA_TENANT", "test-tenant")
+    monkeypatch.setenv("CHROMA_DATABASE", "test-database")
+    original = chroma_store.Client._validate_tenant_database
     monkeypatch.setattr(
         chroma_store.chromadb,
         "CloudClient",
-        lambda **kwargs: calls.append(kwargs) or client,
+        lambda **kwargs: (_ for _ in ()).throw(RuntimeError("client failed")),
     )
 
-    assert chroma_store.create_chroma_client() is client
-    assert calls == [{"api_key": "test-key"}]
+    try:
+        chroma_store.create_chroma_client()
+    except RuntimeError as exc:
+        assert str(exc) == "client failed"
+    else:
+        raise AssertionError("Expected client construction to fail")
+
+    assert chroma_store.Client._validate_tenant_database is original
 
 
 def test_local_http_client_remains_the_default(monkeypatch) -> None:

@@ -54,8 +54,9 @@ Local development defaults to Docker Chroma using `CHROMA_HOST` and
 - `CHROMA_DATABASE=ming-house-production`
 
 Keep the deployed API key read-only and scoped to the production database.
-The SDK uses that single-database scope to resolve the tenant and database
-without requiring access to tenant administration metadata.
+The Chroma 1.5.9 client performs an unnecessary admin-only existence check at
+construction time. The application bypasses only that preflight; Chroma Cloud
+still authorizes every collection lookup and query using the scoped key.
 Use a separate read/write credential only while running the explicit indexing
 command. Never expose either key to the frontend.
 
