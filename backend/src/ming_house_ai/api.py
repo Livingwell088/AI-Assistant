@@ -26,6 +26,29 @@ from fastapi.middleware.cors import CORSMiddleware
 
 logger = logging.getLogger(__name__)
 
+LOCAL_CORS_ORIGINS = (
+    "http://localhost:5174",
+    "http://127.0.0.1:5174",
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+)
+
+
+def cors_origins() -> list[str]:
+    """Return explicit browser origins allowed to call the API."""
+
+    configured = os.getenv("CORS_ORIGINS")
+    if configured is None:
+        return list(LOCAL_CORS_ORIGINS)
+
+    origins = [origin.strip().rstrip("/") for origin in configured.split(",")]
+    origins = [origin for origin in origins if origin]
+    if not origins:
+        raise ValueError("CORS_ORIGINS must contain at least one origin")
+    if "*" in origins:
+        raise ValueError("CORS_ORIGINS must not use a wildcard")
+    return origins
+
 
 def configure_logging() -> str:
     """Configure privacy-safe process logging to stdout/stderr."""
@@ -66,12 +89,7 @@ app = FastAPI(
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "http://localhost:5174",
-        "http://127.0.0.1:5174",
-        "http://localhost:5173",
-        "http://127.0.0.1:5173",
-    ],
+    allow_origins=cors_origins(),
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

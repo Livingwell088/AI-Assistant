@@ -65,6 +65,7 @@ The initial production API uses bounded, process-local session storage. Set:
 - `MAX_SESSIONS=1000`
 - `REQUEST_TIMEOUT_SECONDS=30`
 - `LOG_LEVEL=INFO`
+- `CORS_ORIGINS=https://minghousema.com,https://www.minghousema.com`
 
 Run exactly one API worker while sessions are stored in memory:
 
