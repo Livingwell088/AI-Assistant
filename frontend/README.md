@@ -1,5 +1,13 @@
 # React + Vite
 
+## Environment
+
+- `VITE_API_BASE_URL` — backend URL without a trailing slash
+- `VITE_API_TIMEOUT_MS` — browser timeout; defaults to 70000 to allow a free
+  Render service to wake before the backend's own 30-second request limit
+
+Production uses `https://ming-house-ai-backend.onrender.com` as the API base.
+
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
 Currently, two official plugins are available:

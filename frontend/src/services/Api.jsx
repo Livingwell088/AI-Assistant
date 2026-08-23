@@ -2,24 +2,19 @@ import axios from "axios";
 
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
+const API_TIMEOUT_MS = Number(import.meta.env.VITE_API_TIMEOUT_MS ?? 70000);
 
-// function Api() {
+if (!API_BASE_URL) {
+    throw new Error("VITE_API_BASE_URL is required");
+}
 
-//     const axiosConfig = {
-//         headers: {
-//             Accept: "application/json",
-//             "Content-Type": "application/json"
-//         },
-//         timeout: 30000
-//     }
-//     axiosConfig.baseURL = API_BASE_URL;
-
-//     return axios.create(axiosConfig)
-// }
+if (!Number.isFinite(API_TIMEOUT_MS) || API_TIMEOUT_MS <= 0) {
+    throw new Error("VITE_API_TIMEOUT_MS must be a positive number");
+}
 
 const Api = axios.create({
     baseURL: API_BASE_URL,
-    timeout: 30000,
+    timeout: API_TIMEOUT_MS,
     headers: {
         Accept: "application/json",
         "Content-Type": "application/json"
