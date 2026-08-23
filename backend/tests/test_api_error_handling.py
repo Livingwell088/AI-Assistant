@@ -26,6 +26,11 @@ class SlowAssistant:
         return "late answer"
 
 
+class EchoAssistant:
+    def ask(self, message: str) -> str:
+        return message
+
+
 def client_for_error(monkeypatch, error: Exception) -> TestClient:
     store = SessionStore(
         lambda: FailingAssistant(error),
@@ -133,3 +138,31 @@ def test_slow_chat_returns_safe_gateway_timeout(monkeypatch) -> None:
 
     assert_safe_error(response, status_code=504)
     assert "late answer" not in response.text
+
+
+def test_success_logging_excludes_message_and_session_id(
+    monkeypatch,
+    caplog,
+) -> None:
+    secret_message = "private customer message"
+    secret_session_id = "private-session-id"
+    monkeypatch.setattr(
+        api,
+        "session_store",
+        SessionStore(EchoAssistant, ttl_seconds=60, max_sessions=10),
+    )
+    client = TestClient(api.app, raise_server_exceptions=False)
+
+    with caplog.at_level(logging.INFO, logger=api.__name__):
+        response = client.post(
+            "/chat",
+            json={
+                "message": secret_message,
+                "session_id": secret_session_id,
+            },
+        )
+
+    assert response.status_code == 200
+    assert "request_complete method=POST path=/chat status=200" in caplog.text
+    assert secret_message not in caplog.text
+    assert secret_session_id not in caplog.text

@@ -4,7 +4,7 @@ import logging
 import time
 import traceback
 from collections.abc import Callable, Iterator
-from contextlib import contextmanager
+from contextlib import asynccontextmanager, contextmanager
 from dataclasses import dataclass, field
 from threading import Lock
 from typing import Any
@@ -27,11 +27,40 @@ from fastapi.middleware.cors import CORSMiddleware
 logger = logging.getLogger(__name__)
 
 
+def configure_logging() -> str:
+    """Configure privacy-safe process logging to stdout/stderr."""
+
+    level_name = os.getenv("LOG_LEVEL", "INFO").upper()
+    if level_name not in {"DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"}:
+        raise ValueError("LOG_LEVEL must be a valid Python logging level")
+
+    logging.basicConfig(
+        level=getattr(logging, level_name),
+        format="%(asctime)s level=%(levelname)s logger=%(name)s %(message)s",
+    )
+    logger.setLevel(getattr(logging, level_name))
+    return level_name
+
+
+LOG_LEVEL = configure_logging()
+
+
+@asynccontextmanager
+async def lifespan(application: FastAPI):
+    del application
+    logger.info("application_start worker_mode=single log_level=%s", LOG_LEVEL)
+    try:
+        yield
+    finally:
+        logger.info("application_stop")
+
+
 app = FastAPI(
     title="Ming House AI Assistant API",
     docs_url="/docs",
     redoc_url="/redoc",
     openapi_url="/openapi.json",
+    lifespan=lifespan,
     # version="0.1.0",
 )
 
@@ -153,6 +182,12 @@ class SessionStore:
         ]
         for session_id in expired_ids:
             del self._sessions[session_id]
+        if expired_ids:
+            logger.info(
+                "sessions_expired count=%d active_sessions=%d",
+                len(expired_ids),
+                len(self._sessions),
+            )
 
     def _make_room(self) -> None:
         if len(self._sessions) < self._max_sessions:
@@ -164,6 +199,10 @@ class SessionStore:
             if session.active_requests == 0
         ]
         if not inactive_sessions:
+            logger.warning(
+                "session_capacity_rejected active_sessions=%d",
+                len(self._sessions),
+            )
             raise SessionCapacityError("All chat sessions are currently active")
 
         oldest_id, _ = min(
@@ -171,6 +210,10 @@ class SessionStore:
             key=lambda item: item[1].last_accessed,
         )
         del self._sessions[oldest_id]
+        logger.info(
+            "session_evicted reason=capacity active_sessions=%d",
+            len(self._sessions),
+        )
 
     @contextmanager
     def use(
@@ -197,6 +240,10 @@ class SessionStore:
                     last_accessed=now,
                 )
                 self._sessions[session_id] = session
+                logger.info(
+                    "session_created active_sessions=%d",
+                    len(self._sessions),
+                )
 
             session.active_requests += 1
 
@@ -223,12 +270,17 @@ session_store = SessionStore(
 REQUEST_TIMEOUT_SECONDS = request_timeout_setting()
 
 
-def error_response(status_code: int, detail: str) -> JSONResponse:
+def error_response(
+    status_code: int,
+    detail: str,
+    *,
+    error_id: str | None = None,
+) -> JSONResponse:
     """Return a customer-safe error with an opaque support identifier."""
 
     return JSONResponse(
         status_code=status_code,
-        content={"detail": detail, "error_id": str(uuid4())},
+        content={"detail": detail, "error_id": error_id or str(uuid4())},
     )
 
 
@@ -295,10 +347,19 @@ async def request_deadline_exception_handler(
     request: Request,
     error: RequestDeadlineExceeded,
 ) -> JSONResponse:
-    del request, error
+    del error
+    error_id = str(uuid4())
+    logger.warning(
+        "request_timeout error_id=%s method=%s path=%s timeout_seconds=%s",
+        error_id,
+        request.method,
+        request.url.path,
+        REQUEST_TIMEOUT_SECONDS,
+    )
     return error_response(
         504,
         "The assistant took too long to respond. Please try again.",
+        error_id=error_id,
     )
 
 
@@ -340,6 +401,34 @@ async def unexpected_exception_handler(
             "error_id": error_id,
         },
     )
+
+
+@app.middleware("http")
+async def request_logging_middleware(request: Request, call_next):
+    """Log request metadata and duration without bodies or identifiers."""
+
+    started_at = time.perf_counter()
+    try:
+        response = await call_next(request)
+    except Exception:
+        duration_ms = round((time.perf_counter() - started_at) * 1_000)
+        logger.error(
+            "request_failed method=%s path=%s duration_ms=%d",
+            request.method,
+            request.url.path,
+            duration_ms,
+        )
+        raise
+
+    duration_ms = round((time.perf_counter() - started_at) * 1_000)
+    logger.info(
+        "request_complete method=%s path=%s status=%d duration_ms=%d",
+        request.method,
+        request.url.path,
+        response.status_code,
+        duration_ms,
+    )
+    return response
 
 
 @app.get("/health")
@@ -405,6 +494,8 @@ async def reset_chat(request: ResetRequest) -> dict[str, str]:
             status_code=404,
             detail="Session not found."
         )
+
+    logger.info("session_reset")
 
     return {
         "session_id": request.session_id,

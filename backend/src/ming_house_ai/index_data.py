@@ -1,4 +1,7 @@
 import argparse
+import logging
+import os
+import time
 
 from . import information_parser, menu_parser
 from .chroma_store import (
@@ -7,6 +10,9 @@ from .chroma_store import (
     reset_info_collection,
     reset_menu_collection,
 )
+
+
+logger = logging.getLogger(__name__)
 
 
 def index_menu() -> int:
@@ -62,15 +68,30 @@ def parse_args() -> argparse.Namespace:
 
 
 def main() -> None:
+    logging.basicConfig(
+        level=getattr(logging, os.getenv("LOG_LEVEL", "INFO").upper(), logging.INFO),
+        format="%(asctime)s level=%(levelname)s logger=%(name)s %(message)s",
+    )
     args = parse_args()
 
     if args.target in {"menu", "all"}:
-        print(f"Menu index complete: {index_menu()} records")
+        started_at = time.perf_counter()
+        logger.info("index_start target=menu")
+        count = index_menu()
+        logger.info(
+            "index_complete target=menu records=%d duration_ms=%d",
+            count,
+            round((time.perf_counter() - started_at) * 1_000),
+        )
 
     if args.target in {"information", "all"}:
-        print(
-            "Information index complete: "
-            f"{index_information()} records"
+        started_at = time.perf_counter()
+        logger.info("index_start target=information")
+        count = index_information()
+        logger.info(
+            "index_complete target=information records=%d duration_ms=%d",
+            count,
+            round((time.perf_counter() - started_at) * 1_000),
         )
 
 
