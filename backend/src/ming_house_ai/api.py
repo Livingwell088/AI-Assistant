@@ -449,7 +449,7 @@ async def request_logging_middleware(request: Request, call_next):
     return response
 
 
-@app.get("/health")
+@app.api_route("/health", methods=["GET", "HEAD"])
 def health_check() -> dict[str, str]:
     return {
         "status": "ok"
